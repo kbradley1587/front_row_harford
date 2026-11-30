@@ -12,6 +12,8 @@
 # To test without sending: Actions tab -> "Weekly email" -> Run workflow -> leave
 # "send" unchecked. The preview HTML is attached to the run as an artifact.
 #
+# (Schedule re-registered 2026-11-30.)
+#
 # Required repository secret:  KIT_API_KEY   (Settings -> Secrets and variables -> Actions)
 # Optional repository variables: KIT_FROM_EMAIL, KIT_TEMPLATE_ID, SITE_URL
 
