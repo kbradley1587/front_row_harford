@@ -27,6 +27,7 @@ const SHOWS    = path.join(ROOT, 'shows.json');
 const PREVIEW  = path.join(ROOT, 'weekly-email-preview.html');
 const SITE_URL = (process.env.SITE_URL || 'https://frontrowmaryland.com').replace(/\/$/, '');
 const SEND     = process.argv.includes('--send');
+const NOTE     = (process.env.EMAIL_NOTE || '').trim();   // optional one-off message shown at the top
 
 const MONTH_INDEX = { jan:0, feb:1, mar:2, apr:3, may:4, jun:5, june:5, jul:6, july:6,
                       aug:7, sep:8, sept:8, oct:9, nov:10, dec:11 };
@@ -136,6 +137,7 @@ function render(shows, window) {
     <div style="font-size:15px;color:#c9c9d4;margin-top:6px;">${esc(rangeLabel)} · ${shows.length} production${shows.length === 1 ? '' : 's'} · ${counties.length} count${counties.length === 1 ? 'y' : 'ies'}</div>
   </td></tr>
   <tr><td style="padding:6px 28px 24px;">
+    ${NOTE ? `<div style="margin-top:22px;background:${bg};border-left:4px solid ${gold};border-radius:6px;padding:14px 16px;font-size:14px;line-height:1.55;color:${ink};">${esc(NOTE).replace(/\n/g, '<br>')}</div>` : ''}
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
       ${counties.map(countySection).join('')}
     </table>
@@ -210,7 +212,7 @@ async function sendViaKit(html, subject, previewText) {
   console.log(`Preview written to ${path.relative(ROOT, PREVIEW)}`);
 
   const counties = new Set(shows.map(s => s.countyLabel)).size;
-  const subject  = `This weekend on Maryland stages: ${shows.length} shows, ${label}`;
+  const subject  = (NOTE ? 'Updated: ' : '') + `This weekend on Maryland stages: ${shows.length} shows, ${label}`;
   const preview  = `${shows.length} productions in ${counties} counties — dates, times and tickets.`;
 
   if (SEND) await sendViaKit(html, subject, preview);

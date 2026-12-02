@@ -33,6 +33,10 @@ on:
         description: "Force a Thursday (YYYY-MM-DD) for testing; blank = upcoming Thursday"
         type: string
         default: ""
+      note:
+        description: "Optional one-off message shown at the top of the email (blank = none). Adds 'Updated:' to the subject."
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -46,6 +50,7 @@ jobs:
       KIT_FROM_EMAIL: ${{ vars.KIT_FROM_EMAIL }}
       KIT_TEMPLATE_ID: ${{ vars.KIT_TEMPLATE_ID }}
       WEEKEND_START: ${{ github.event.inputs.weekend_start }}
+      EMAIL_NOTE: ${{ github.event.inputs.note }}
     steps:
       - uses: actions/checkout@v4
 
