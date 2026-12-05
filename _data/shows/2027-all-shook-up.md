@@ -14,7 +14,7 @@ ticket_url: https://suburbanplayers.ludus.com/index.php
 performances:
   - weekday: Fri
     month: Feb
-    day: 13
+    day: 12
     time: 8:00PM
   - weekday: Sat
     month: Feb
@@ -51,5 +51,5 @@ performances:
   - weekday: Sat
     month: Feb
     day: 27
-    time: 5:30PM
+    time: 7:30PM
 ---
