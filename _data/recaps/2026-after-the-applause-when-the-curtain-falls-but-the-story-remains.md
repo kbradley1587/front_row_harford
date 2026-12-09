@@ -59,7 +59,7 @@ Much of the emotional weight of the production was carried by Fräulein Schneide
 
 Other notable performances included Andy Wentzel as Ernst Ludwig and Amy Tucker as Fräulein Kost and Fritzie.
 
-Another remarkable element of the production was the collective performance of the Kit Kat dancers: Rosie, Lulu, Frenchie, Texas and Helga.
+Another remarkable element of the production was the collective performance of the Kit Kat dancers: Rosie, Lulu, Frenchie, Texas and Helga. Brilliantly performed by April Burril (Rosie), Jess Langley (Lulu), Lise Geiger (Frenchie), Melissa Fazzino (Texas) and Arianna Costantini (Helga). 
 
 This talented ensemble embodied the fearless spirit of Rogue Swan. Their performances captured the uninhibited sensuality of the Kit Kat Club with confidence, authenticity and remarkable commitment. There is a particular kind of vulnerability required to inhabit these characters so freely, and these performers embraced it with courage and artistry.
 
