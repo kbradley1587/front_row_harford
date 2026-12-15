@@ -1,0 +1,25 @@
+name: FRM Discovery Test Seed
+
+on:
+  push:
+    branches:
+      - frm-discovery-integration
+    paths:
+      - .github/workflows/frm-discovery-test-seed.yml
+
+permissions:
+  contents: write
+
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Load test productions
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FRM_DISCOVERY_MODE: seed
+        run: node scripts/frm-discovery-scan.js
