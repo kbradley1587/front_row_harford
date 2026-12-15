@@ -1,0 +1,4 @@
+{
+  "comment": "Only add a source after documenting explicit permission for FRM to fetch, resize and publish its promotional artwork. Source URLs must be HTTPS. Empty by default; BookTix is not authorized.",
+  "sources": []
+}
