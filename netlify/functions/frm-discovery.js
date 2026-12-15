@@ -44,7 +44,7 @@ function makeHandler({env=process.env,githubFactory=createGithub}={}){
    const user=context?.clientContext?.user;const hdr=event.headers?.authorization||event.headers?.Authorization;
    // Netlify verifies the signed bearer JWT; never accept a client-provided email or decode an unverified JWT.
    if(!hdr?.startsWith('Bearer ')||!user?.email||!user?.sub)return reply(401,{error:'Sign in with your existing Netlify Identity administrator account.'});
-   if(user.email.toLowerCase()!==env.FRM_DISCOVERY_ADMIN_EMAIL.trim().toLowerCase())return reply(403,{error:'This account is not the authorized FRM discovery administrator.'});
+   if(user.email.trim().toLowerCase()!==env.FRM_DISCOVERY_ADMIN_EMAIL.trim().toLowerCase())return reply(403,{error:'Signed in as '+user.email+'. The configured administrator email does not match.'});
    if(!env.FRM_DISCOVERY_REPO||!env.FRM_DISCOVERY_GITHUB_TOKEN)return reply(503,{error:'Configure FRM_DISCOVERY_REPO and FRM_DISCOVERY_GITHUB_TOKEN in Netlify.'});
    const gh=githubFactory(env.FRM_DISCOVERY_REPO,env.FRM_DISCOVERY_GITHUB_TOKEN),isEnabled=env.FRM_DISCOVERY_PUBLISH_ENABLED==='true';
    const inbox=await gh.readInbox();if(!inbox)return reply(200,{candidates:[],baseline:[],publishEnabled:isEnabled,setup:'No inbox yet. In GitHub Actions, run FRM Discovery in seed mode.'});
