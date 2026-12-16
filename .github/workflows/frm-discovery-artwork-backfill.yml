@@ -249,7 +249,7 @@ jobs:
                   if img in checked: continue
                   checked.add(img)
                   if len(checked) > 8: break
-                  if image_ready(img): return img, source, 'ready'
+                  if supported_image(img): return img, source, 'reference found'
               if found: return '', '', 'matched image not retrievable by current Desk (host, size, robots or file type)'
               return '', '', 'no sufficiently identified image on official pages'
 
