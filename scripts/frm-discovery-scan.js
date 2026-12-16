@@ -20,8 +20,9 @@
  *
  * Environment:
  *   GITHUB_TOKEN, GITHUB_REPOSITORY   (provided by GitHub Actions)
- *   OPENAI_API_KEY                    (repository secret)
- *   FRM_DISCOVERY_MODEL               (optional repository variable)
+ *   ANTHROPIC_API_KEY                 (repository secret) — Claude reads pages and searches the web
+ *   FRM_CLAUDE_MODEL                  (optional repository variable, default claude-sonnet-5-5)
+ *   OPENAI_API_KEY / FRM_DISCOVERY_MODEL  — still works as a fallback if no Anthropic key is set
  *   FRM_DISCOVERY_MODE                watch | discover | both
  *   FRM_RESET_PENDING                 'true' clears all pending drafts before scanning
  */
@@ -36,7 +37,9 @@ const ROOT = path.resolve(__dirname, '..');
 const BRANCH = 'frm-discovery';
 const STATE_FILE = 'frm-watch-state.json';
 const UA = 'FrontRowMaryland-Discovery/2.0 (+https://frontrowmaryland.com; free community theater listings)';
-const MODEL = process.env.FRM_DISCOVERY_MODEL || 'gpt-6.3-astra';
+const CLAUDE_MODEL = process.env.FRM_CLAUDE_MODEL || 'claude-sonnet-5-5';
+const OPENAI_MODEL = process.env.FRM_DISCOVERY_MODEL || 'gpt-6.3-astra';
+const PROVIDER = process.env.ANTHROPIC_API_KEY ? 'claude' : process.env.OPENAI_API_KEY ? 'openai' : '';
 const MAX_HTML = 3 * 1024 * 1024;
 const MAX_IMAGE = 8 * 1024 * 1024;
 const MAX_AI_PAGES = 120;          // safety cap on AI page reads per run
@@ -74,7 +77,7 @@ function cleanURL(url, base) {
     if (u.protocol !== 'https:' && u.protocol !== 'http:') return '';
     if (u.username || u.password) return '';
     u.hash = '';
-    for (const k of [...u.searchParams.keys()]) if (/^utm_/i.test(k) || ['fbclid', 'gclid', '_gl', 'landingMessageSeen', 'priceCode'].includes(k)) u.searchParams.delete(k);
+    for (const k of [...u.searchParams.keys()]) if (/^utm_/i.test(k) || ['fbclid', 'gclid', '_gl', 'aff', 'landingMessageSeen', 'priceCode'].includes(k)) u.searchParams.delete(k);
     if (u.protocol === 'http:') u.protocol = 'https:';
     return u.href;
   } catch { return ''; }
@@ -114,29 +117,41 @@ function watchTargetsFor(url) {
 const watchPageFor = url => watchTargetsFor(url)?.url || '';
 
 // ───────────────────────── polite fetching ─────────────────────────
+// robots.txt, read the standard way: the most specific user-agent group applies,
+// '*' and '$' wildcards are honored, and the longest matching rule wins (Allow wins ties).
 const robotsCache = new Map();
+function parseRobots(txt) {
+  const groups = []; let cur = null, lastWasAgent = false;
+  for (const raw of txt.split(/\r?\n/)) {
+    const line = raw.replace(/#.*/, '').trim(); if (!line.includes(':')) continue;
+    const i = line.indexOf(':'); const key = line.slice(0, i).trim().toLowerCase(); const v = line.slice(i + 1).trim();
+    if (key === 'user-agent') { if (!lastWasAgent) groups.push(cur = { agents: [], rules: [] }); cur.agents.push(v.toLowerCase()); lastWasAgent = true; }
+    else { lastWasAgent = false; if (cur && (key === 'allow' || key === 'disallow') && v) cur.rules.push({ allow: key === 'allow', path: v }); }
+  }
+  const mine = groups.filter(g => g.agents.some(a => a !== '*' && 'frontrowmaryland-discovery'.includes(a)));
+  const chosen = mine.length ? mine : groups.filter(g => g.agents.includes('*'));
+  return chosen.flatMap(g => g.rules);
+}
+function robotsRuleMatches(rule, p) {
+  const re = '^' + rule.replace(/[.+?^{}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*').replace(/\\\$$|\$$/, '$');
+  try { return new RegExp(re).test(p); } catch { return false; }
+}
+function robotsVerdict(rules, p) {
+  let best = null;
+  for (const r of rules) if (robotsRuleMatches(r.path, p) && (!best || r.path.length > best.path.length || (r.path.length === best.path.length && r.allow))) best = r;
+  return !best || best.allow;
+}
 async function robotsAllows(url) {
   const u = new URL(url);
   if (!robotsCache.has(u.origin)) {
-    let rules = { allow: [], disallow: [] };
+    let rules = [];
     try {
       const r = await fetch(u.origin + '/robots.txt', { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(8000) });
-      if (r.ok) {
-        let applies = false;
-        for (const line of (await r.text()).split(/\r?\n/)) {
-          const [k, ...rest] = line.split(':'); const key = k.trim().toLowerCase(); const v = rest.join(':').trim();
-          if (key === 'user-agent') applies = v === '*' || UA.toLowerCase().includes(v.toLowerCase());
-          else if (applies && key === 'disallow' && v) rules.disallow.push(v);
-          else if (applies && key === 'allow' && v) rules.allow.push(v);
-        }
-      }
+      if (r.ok) rules = parseRobots(await r.text());
     } catch { /* unreachable robots.txt = no rules */ }
     robotsCache.set(u.origin, rules);
   }
-  const p = u.pathname + u.search;
-  const match = list => Math.max(-1, ...list.filter(r => p.startsWith(r.replace(/\*.*$/, ''))).map(r => r.length));
-  const { allow, disallow } = robotsCache.get(u.origin);
-  return match(disallow) <= match(allow);
+  return robotsVerdict(robotsCache.get(u.origin), u.pathname + u.search);
 }
 
 const lastHit = new Map();
@@ -145,11 +160,15 @@ async function getPage(url) {
   if (!url) return null;
   if (!(await robotsAllows(url))) return { blocked: 'robots.txt' };
   const host = new URL(url).hostname;
-  const wait = (lastHit.get(host) || 0) + 1200 - Date.now();
-  if (wait > 0) await sleep(wait);
-  lastHit.set(host, Date.now());
   try {
-    const r = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'text/html,application/xhtml+xml' }, redirect: 'follow', signal: AbortSignal.timeout(20000) });
+    let r;
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      const wait = (lastHit.get(host) || 0) + (attempt === 1 ? 3000 : 15000) - Date.now();
+      if (wait > 0) await sleep(wait);
+      lastHit.set(host, Date.now());
+      r = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'text/html,application/xhtml+xml' }, redirect: 'follow', signal: AbortSignal.timeout(20000) });
+      if (![403, 429, 503].includes(r.status)) break;
+    }
     if (!r.ok) return { error: 'HTTP ' + r.status };
     if (!/html/i.test(r.headers.get('content-type') || '')) return { error: 'not HTML' };
     const buf = Buffer.from(await r.arrayBuffer());
@@ -230,21 +249,65 @@ const RULES = [
   'notes: short factual caveats for the reviewer (missing times, sale dates). Do not copy marketing prose.',
 ].join('\n');
 
-async function openai(body) {
-  if (!process.env.OPENAI_API_KEY) throw Error('OPENAI_API_KEY is not set.');
-  for (let attempt = 1; attempt <= 3; attempt++) {
-    const r = await fetch('https://api.openai.com/v1/responses', {
-      method: 'POST', headers: { Authorization: 'Bearer ' + process.env.OPENAI_API_KEY, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ model: MODEL, store: false, ...body }), signal: AbortSignal.timeout(300000),
-    });
-    if (r.status === 429 || r.status >= 500) { await sleep(5000 * attempt); continue; }
-    if (!r.ok) throw Error('OpenAI request failed (' + r.status + '): ' + (await r.text()).slice(0, 300));
-    const d = await r.json();
-    if (d.status !== 'completed') throw Error('OpenAI response did not complete (' + d.status + ').');
-    const out = (d.output || []).filter(i => i.type === 'message').flatMap(i => i.content || []).filter(i => i.type === 'output_text').map(i => i.text).join('');
-    return { parsed: JSON.parse(out), raw: d };
+// Ask the AI for a list of candidates. Returns { candidates, visited } where visited is the
+// set of URLs the AI actually opened while web searching (empty when search is off).
+async function askForCandidates({ system, user, search = false, maxSearches = 12 }) {
+  return PROVIDER === 'claude' ? askClaude({ system, user, search, maxSearches }) : askOpenAI({ system, user, search, maxSearches });
+}
+
+async function postJSON(url, headers, body) {
+  for (let attempt = 1; attempt <= 4; attempt++) {
+    const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', ...headers }, body: JSON.stringify(body), signal: AbortSignal.timeout(300000) });
+    if (r.status === 429 || r.status === 529 || r.status >= 500) { await sleep(8000 * attempt); continue; }
+    if (!r.ok) throw Error('AI request failed (' + r.status + '): ' + (await r.text()).slice(0, 300));
+    return r.json();
   }
-  throw Error('OpenAI kept returning errors; try again later.');
+  throw Error('The AI service kept returning errors; try again later.');
+}
+
+async function askClaude({ system, user, search, maxSearches }) {
+  const submit = { name: 'submit_candidates', description: 'Submit the productions found. Call exactly once, at the end.', input_schema: listSchema };
+  const tools = [submit];
+  if (search) tools.unshift({ type: 'web_search_20250305', name: 'web_search', max_uses: maxSearches, user_location: { type: 'approximate', region: 'Maryland', country: 'US', timezone: 'America/New_York' } });
+  const messages = [{ role: 'user', content: user }];
+  const visited = new Set();
+  let nudged = false;
+  for (let turn = 0; turn < 6; turn++) {
+    const forceSubmit = !search || nudged;
+    const d = await postJSON('https://api.anthropic.com/v1/messages', { 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' }, {
+      model: CLAUDE_MODEL, max_tokens: 16000, system, messages, tools,
+      tool_choice: forceSubmit ? { type: 'tool', name: 'submit_candidates' } : { type: 'auto' },
+    });
+    for (const block of d.content || []) {
+      if (block.type === 'web_search_tool_result' && Array.isArray(block.content)) for (const r of block.content) if (r.url) visited.add(urlKey(r.url));
+      if (block.type === 'text') for (const c of block.citations || []) if (c.url) visited.add(urlKey(c.url));
+    }
+    const call = (d.content || []).find(b => b.type === 'tool_use' && b.name === 'submit_candidates');
+    if (call) return { candidates: Array.isArray(call.input?.candidates) ? call.input.candidates : [], visited };
+    messages.push({ role: 'assistant', content: d.content });
+    if (d.stop_reason === 'pause_turn') continue;                 // long search; let it keep going
+    messages.push({ role: 'user', content: 'Now call submit_candidates with everything you found.' });
+    nudged = true;
+  }
+  throw Error('Claude did not return a result.');
+}
+
+async function askOpenAI({ system, user, search, maxSearches }) {
+  const d = await postJSON('https://api.openai.com/v1/responses', { Authorization: 'Bearer ' + process.env.OPENAI_API_KEY }, {
+    model: OPENAI_MODEL, store: false, max_output_tokens: 7000,
+    ...(search ? { tools: [{ type: 'web_search' }], tool_choice: 'required', max_tool_calls: maxSearches, include: ['web_search_call.action.sources'] } : {}),
+    input: [{ role: 'developer', content: system }, { role: 'user', content: user }],
+    text: { format: { type: 'json_schema', name: 'frm_candidates', strict: true, schema: listSchema } },
+  });
+  if (d.status !== 'completed') throw Error('OpenAI response did not complete (' + d.status + ').');
+  const visited = new Set();
+  for (const item of d.output || []) {
+    if (item.type === 'web_search_call') for (const x of item.action?.sources || []) if (x.url) visited.add(urlKey(x.url));
+    if (item.type === 'message') for (const part of item.content || []) for (const a of part.annotations || []) if (a.url) visited.add(urlKey(a.url));
+  }
+  const out = (d.output || []).filter(i => i.type === 'message').flatMap(i => i.content || []).filter(i => i.type === 'output_text').map(i => i.text).join('');
+  const parsed = JSON.parse(out);
+  return { candidates: Array.isArray(parsed.candidates) ? parsed.candidates : [], visited };
 }
 
 function pageForAI(page) {
@@ -261,15 +324,11 @@ async function extractProductions(page, context, single) {
   const ask = single
     ? 'This is the event / ticket page for ONE production. Return it as a single candidate (or none if it is not an upcoming stage production).'
     : 'This is an organization\'s events / ticketing page. List every upcoming production on it.';
-  const { parsed } = await openai({
-    max_output_tokens: 6000,
-    input: [
-      { role: 'developer', content: 'You read Maryland theater web pages and extract listings for Front Row Maryland.\n' + RULES },
-      { role: 'user', content: 'Eastern date today: ' + FRM.today() + '.\n' + ask + '\nKnown about this organization (may help with county/venue; the page wins on conflicts): ' + JSON.stringify(context) + '\n\n' + pageForAI(page) },
-    ],
-    text: { format: { type: 'json_schema', name: 'frm_page_productions', strict: true, schema: listSchema } },
+  const { candidates } = await askForCandidates({
+    system: 'You read Maryland theater web pages and extract listings for Front Row Maryland.\n' + RULES,
+    user: 'Eastern date today: ' + FRM.today() + '.\n' + ask + '\nKnown about this organization (may help with county/venue; the page wins on conflicts): ' + JSON.stringify(context) + '\n\n' + pageForAI(page),
   });
-  return Array.isArray(parsed.candidates) ? parsed.candidates : [];
+  return candidates;
 }
 
 // ───────────────────────── candidates ─────────────────────────
@@ -344,13 +403,22 @@ function loadBaseline() {
 }
 
 function buildWatchList(shows, state) {
-  const pages = state.pages || {};
+  // Listed/manual pages are rebuilt from the site data every run (keeping each page's history);
+  // pages found by DISCOVER are carried over.
+  const old = state.pages || {};
+  const pages = {};
+  for (const [k, v] of Object.entries(old)) if (String(v.origin || '').startsWith('discovered')) pages[k] = v;
   const orgsOn = {};
   const add = (url, info, origin) => {
     const t = watchTargetsFor(url); if (!t) return;
     const key = urlKey(t.url);
     (orgsOn[key] = orgsOn[key] || new Set()).add(orgKey(info.organization || ''));
-    if (!pages[key]) pages[key] = { url: t.url, fallbacks: t.fallbacks, origin, organization: info.organization || '', county: info.county || '', venue: info.venue || '', city: info.city || '' };
+    if (!pages[key]) {
+      const h = old[key] || {};
+      pages[key] = { url: t.url, fallbacks: t.fallbacks, origin, organization: info.organization || '', county: info.county || '', venue: info.venue || '', city: info.city || '',
+        ...(h.fingerprint ? { fingerprint: h.fingerprint, last_changed: h.last_changed } : {}), ...(h.last_checked ? { last_checked: h.last_checked, last_result: h.last_result } : {}) };
+      if (h.url && h.url !== t.url && !h.fallbacks?.length) pages[key].url = h.url; // keep a working fallback we switched to
+    }
   };
   const thisYear = +FRM.today().slice(0, 4);
   // Most recent show per organization first, so its details win.
@@ -437,26 +505,18 @@ async function runDiscover(state, map, baseline, stats) {
     const names = group.map(k => k + ' (' + FRM.counties[k] + ')').join(', ');
     let result;
     try {
-      result = await openai({
-        tools: [{ type: 'web_search' }], tool_choice: 'required', max_tool_calls: 12, max_output_tokens: 7000,
-        include: ['web_search_call.action.sources'],
-        input: [
-          { role: 'developer', content: 'You research Maryland school and community theater for Front Row Maryland.\n' + RULES +
-            '\nThe source_url and ticket_url MUST be the producing organization\'s own website or its ticketing page (BookTix, Ludus, TicketLeap, Eventbrite event page, OnTheStage, SeatYourself, Cur8, etc.) — never a news site, blog, calendar aggregator, social media post or search-results page. Use news sites only as leads, then find the official page.' +
-            '\nPrioritize organizations NOT in the known list; only include a known organization if you found a production of theirs that is clearly new.' },
-          { role: 'user', content: 'Eastern date today: ' + FRM.today() + '. Search for upcoming productions in these Maryland counties: ' + names +
-            '.\nKnown organizations (already watched):\n' + knownOrgs.join('; ') + '\nReturn up to 12 candidates. detail_url = the production\'s own ticket/event page.' },
-        ],
-        text: { format: { type: 'json_schema', name: 'frm_discovery_candidates', strict: true, schema: listSchema } },
+      result = await askForCandidates({
+        search: true, maxSearches: 12,
+        system: 'You research Maryland school and community theater for Front Row Maryland.\n' + RULES +
+          '\nThe source_url and ticket_url MUST be the producing organization\'s own website or its ticketing page (BookTix, Ludus, TicketLeap, Eventbrite event page, OnTheStage, SeatYourself, Cur8, etc.) — never a news site, blog, calendar aggregator, social media post or search-results page. Use news sites only as leads, then find the official page.' +
+          '\nPrioritize organizations NOT in the known list; only include a known organization if you found a production of theirs that is clearly new.',
+        user: 'Eastern date today: ' + FRM.today() + '. Search the web for upcoming productions in these Maryland counties: ' + names +
+          '.\nKnown organizations (already watched):\n' + knownOrgs.join('; ') + '\nFind up to 12 candidates, then call submit_candidates. detail_url = the production\'s own ticket/event page.',
       });
     } catch (e) { log(' ✗ group ' + group[0] + '…: ' + e.message); stats.discoverErrors++; continue; }
-    const visited = new Set();
-    for (const item of result.raw.output || []) {
-      if (item.type === 'web_search_call') for (const s of item.action?.sources || []) if (s.url) visited.add(urlKey(s.url));
-      if (item.type === 'message') for (const part of item.content || []) for (const a of part.annotations || []) if (a.url) visited.add(urlKey(a.url));
-    }
+    const visited = result.visited;
     let n = 0;
-    for (const raw of result.parsed.candidates || []) {
+    for (const raw of result.candidates) {
       let c = clean(raw);
       if (!c || !group.includes(c.county)) continue;
       if (isAggregator(c.ticket_url)) continue;
@@ -558,6 +618,8 @@ async function fetchAndFit(url) {
 async function main() {
   const mode = process.env.FRM_DISCOVERY_MODE || 'watch';
   if (!['watch', 'discover', 'both'].includes(mode)) throw Error('FRM_DISCOVERY_MODE must be watch, discover or both.');
+  if (!PROVIDER) throw Error('No AI key is available to this run. Add ANTHROPIC_API_KEY under Settings → Secrets and variables → Actions → Secrets → New repository secret.');
+  log('AI: ' + (PROVIDER === 'claude' ? 'Claude (' + CLAUDE_MODEL + ')' : 'OpenAI (' + OPENAI_MODEL + ')'));
   const gh = createGithub(process.env.GITHUB_REPOSITORY, process.env.GITHUB_TOKEN);
   await gh.ensureBranch(BRANCH);
 
@@ -610,4 +672,4 @@ async function main() {
 }
 
 if (require.main === module) main().catch(e => { console.error('Scan failed: ' + e.message); process.exitCode = 1; });
-module.exports = { main, clean, cleanURL, watchPageFor, watchTargetsFor, parseHTML, pickArtwork, alreadyListed, sameProduction, mergeInto, buildWatchList, pageFingerprint, titleKey, isAggregator };
+module.exports = { main, parseRobots, robotsVerdict, clean, cleanURL, watchPageFor, watchTargetsFor, parseHTML, pickArtwork, alreadyListed, sameProduction, mergeInto, buildWatchList, pageFingerprint, titleKey, isAggregator };
