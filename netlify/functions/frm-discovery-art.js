@@ -6,7 +6,7 @@ const HOSTS=new Set([
  'static.wixstatic.com','booktixscarlet-cdn.s3.amazonaws.com',
  'images.squarespace-cdn.com','images.squarespace.com',
  'cdn.prod.website-files.com','uploads-ssl.webflow.com',
- 'i0.wp.com','i1.wp.com','i2.wp.com'
+ 'i0.wp.com','i1.wp.com','i2.wp.com','cdn.evbuc.com'
 ]);
 const MAX=2*1024*1024;
 const reply=(statusCode,body)=>({statusCode,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'},body:JSON.stringify(body)});

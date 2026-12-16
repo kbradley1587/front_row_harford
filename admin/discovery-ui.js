@@ -4,7 +4,7 @@ el('brand').src=logo;
 let records=[],baseline=[],selected=null,filter='pending',publishEnabled=false,busy=false,identityUser=null;
 const endpoint='/.netlify/functions/frm-discovery';
 const sourceImageEndpoint='/.netlify/functions/frm-discovery-art';
-const imageHosts=new Set(['static.wixstatic.com','booktixscarlet-cdn.s3.amazonaws.com','images.squarespace-cdn.com','images.squarespace.com','cdn.prod.website-files.com','uploads-ssl.webflow.com','i0.wp.com','i1.wp.com','i2.wp.com']);
+const imageHosts=new Set(['static.wixstatic.com','booktixscarlet-cdn.s3.amazonaws.com','images.squarespace-cdn.com','images.squarespace.com','cdn.prod.website-files.com','uploads-ssl.webflow.com','i0.wp.com','i1.wp.com','i2.wp.com','cdn.evbuc.com']);
 function officialImageURL(c){
  try{const u=new URL(c.artwork_url);return u.protocol==='https:'&&!u.username&&!u.password&&(!u.port||u.port==='443')&&imageHosts.has(u.hostname)?u.href:''}catch{return ''}
 }
