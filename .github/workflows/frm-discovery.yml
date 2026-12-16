@@ -66,4 +66,3 @@ jobs:
           FRM_DISCOVERY_MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || (github.event.schedule == '47 11 * * 1' && 'both' || 'watch') }}
           FRM_RESET_PENDING: ${{ github.event_name == 'workflow_dispatch' && inputs.reset_pending || 'false' }}
         run: node scripts/frm-discovery-scan.js
-

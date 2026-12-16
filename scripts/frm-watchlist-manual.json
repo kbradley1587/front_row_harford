@@ -1,0 +1,6 @@
+{
+  "_how_to_use": "Add any page you want checked for new shows that isn't already covered (a theater's 'Season' or 'Events' page, a school's ticket page). The scanner also watches every organization you've listed in the last two seasons automatically, plus new ones it discovers. Copy the example line, fill it in, and delete the example.",
+  "pages": [
+    { "url": "https://www.example.org/our-season", "organization": "EXAMPLE — delete this line", "county": "harford", "venue": "", "city": "" }
+  ]
+}

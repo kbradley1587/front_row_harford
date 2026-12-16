@@ -101,6 +101,13 @@ collections:
           - { label: "Charles County", value: "charles" }
           - { label: "Calvert County", value: "calvert" }
           - { label: "Queen Anne's County", value: "queen-annes" }
+          - { label: "Allegany County", value: "allegany" }
+          - { label: "Caroline County", value: "caroline" }
+          - { label: "Dorchester County", value: "dorchester" }
+          - { label: "Garrett County", value: "garrett" }
+          - { label: "Kent County", value: "kent" }
+          - { label: "Somerset County", value: "somerset" }
+          - { label: "Talbot County", value: "talbot" }
 
       - label: "Season"
         name: "season"
@@ -126,6 +133,7 @@ collections:
       - label: "Audience"
         name: "audience"
         widget: "select"
+        required: false
         options:
           - { label: "Family Friendly", value: "family" }
           - { label: "PG-13", value: "teen" }
@@ -141,6 +149,12 @@ collections:
         name: "ticket_url"
         widget: "string"
         hint: "One link used for both Get Tickets and View Details buttons"
+
+      - label: "Official announcement URL"
+        name: "source_url"
+        widget: "string"
+        required: false
+        hint: "Source verified during discovery; keep for reference."
 
       - label: "Performances"
         name: "performances"
