@@ -1,11 +1,11 @@
 'use strict';
-// Run only from the GitHub Actions runner on main. The scanner only writes the frm-discovery branch.
+// Run from the designated GitHub Actions branch. The scanner only writes the frm-discovery branch.
 const fs=require('node:fs'),path=require('node:path'),{execFileSync,spawnSync}=require('node:child_process'),crypto=require('node:crypto');
 const FRM=require('../admin/discovery-core.js');const {createGithub}=require('./frm-discovery-github.js');
 const ROOT=path.resolve(__dirname,'..');const branch='frm-discovery';
 const fields=['title','organization','venue','city','county','genre','season','audience','price','ticket_url','source_url','artwork_url','notes','address'];
 const schema={type:'object',additionalProperties:false,required:['candidates'],properties:{candidates:{type:'array',items:{type:'object',additionalProperties:false,required:[...fields,'performances'],properties:{...Object.fromEntries(fields.map(k=>[k,{type:'string'}])),performances:{type:'array',items:{type:'string'}}}}}}};
-const id=c=>crypto.createHash('sha256').update(FRM.norm(c.title)+'|'+FRM.norm(c.organization)+'|'+c.county+'|'+(c.performances?.slice().sort()[0]?.slice(0,4)||'unknown')).digest('hex').slice(0,24);
+const id=c=>crypto.createHash('sha256').update(FRM.norm(c.title)+'|'+FRM.norm(c.organization)+'|'+c.county+'|'+(c.performances?.slice().sort()[0]?.slice(0,10)||urlKey(c.source_url)||'unknown')).digest('hex').slice(0,24);
 const groups=[['allegany','garrett','washington','frederick','carroll','montgomery'],['baltimore-city','baltimore-county','harford','cecil','howard','anne-arundel'],['prince-georges','charles','calvert','st-marys','queen-annes','kent'],['caroline','dorchester','talbot','somerset','wicomico','worcester']];
 function urlKey(url){try{let u=new URL(url);u.hash='';for(const k of [...u.searchParams.keys()])if(/^utm_/i.test(k)||['fbclid','gclid','_gl'].includes(k))u.searchParams.delete(k);u.searchParams.sort();return u.href.replace(/\/$/,'')}catch{return ''}}
 function gatherSourceURLs(output){
@@ -50,23 +50,58 @@ async function searchGroup(keys,baseline) {
  const cs=parsed.candidates.map(c=>clean(c)).filter(Boolean).filter(c=>keys.includes(c.county)&&seen.has(urlKey(c.source_url)));
  console.log('Group '+keys.join(', ')+': '+cs.length+' source-matched candidate(s).');return cs;
 }
+// Match the same production even when a ticketing site uses a different producer label.
+function sameQueuedProduction(a,b){
+ const title=c=>FRM.norm(c.title).replace(/\b(the musical|a musical)\b/g,'').replace(/\s+/g,' ').trim();
+ if(!title(a)||title(a)!==title(b)||a.county!==b.county)return false;
+ const da=new Set((a.performances||[]).map(p=>p.slice(0,10)));
+ const db=new Set((b.performances||[]).map(p=>p.slice(0,10)));
+ const urls=c=>[urlKey(c.source_url),urlKey(c.ticket_url)].filter(Boolean);
+ const shared=urls(a).filter(u=>urls(b).includes(u));
+ // Exact BookTix event pages are single-production identifiers, not season homepages.
+ // If dates conflict in a single-event page within the same year, keep the earlier
+ // draft for review rather than treating a scanning error as a second production.
+ const exactEvent=shared.some(u=>{
+  try{const p=new URL(u);return (p.hostname==='booktix.com'||p.hostname.endsWith('.booktix.com'))&&/^\/dept\/[^/]+\/e\/[^/]+\/?$/.test(p.pathname)}catch{return false}
+ });
+ const sameYear=[...da].some(d=>[...db].some(e=>d.slice(0,4)===e.slice(0,4)));
+ if(da.size&&db.size&&![...da].some(d=>db.has(d))&&!(exactEvent&&sameYear))return false;
+ const match=(x,y)=>!!x&&x===y;
+ return shared.length>0||
+  match(FRM.norm(a.organization),FRM.norm(b.organization))||
+  match(FRM.norm(a.venue),FRM.norm(b.venue));
+}
+
 function merge(old,found,baseline){
- const map=new Map();for(const c of old?.candidates||[])if(c.id&&c.status&&(!c.performances?.length||c.performances.some(p=>p.slice(0,10)>=FRM.today())))map.set(c.id,c);
- for(const c of found){
-  if(FRM.duplicate(c,baseline).length)continue;
-  const y=(c.performances?.[0]||'').slice(0,4);
-  const same=[...map.values()].find(x=>FRM.norm(x.title)===FRM.norm(c.title)&&FRM.norm(x.organization)===FRM.norm(c.organization)&&x.county===c.county&&((x.performances?.[0]||'').slice(0,4)===y||!y||!x.performances?.length));
+ const map=new Map();
+ const history=(old?.candidates||[]).filter(c=>c.id&&c.status&&(!c.performances?.length||c.performances.some(p=>p.slice(0,10)>=FRM.today())));
+ // Preserve reviewed decisions before processing the pending queue.
+ for(const c of history.filter(c=>c.status!=='pending'))map.set(c.id,c);
+ function add(c){
+  if(FRM.duplicate(c,baseline).length)return;
+  const same=[...map.values()].find(x=>sameQueuedProduction(x,c));
   if(same){
-   if(same.status!=='pending')continue;
-   const updated={...same,...c,id:same.id,status:'pending'};
-   // Retain the last verified exact schedule if the new search found no dates.
-   if(!c.performances.length&&same.performances?.length)updated.performances=same.performances;
-   // Keep prepared artwork only if the verified URL has not changed.
-   if(c.artwork_url!==same.artwork_url)delete updated.prepared_art_path;
-   map.set(same.id,updated);
-  }else if(!map.has(c.id))map.set(c.id,c);
+   console.log('Duplicate matched: '+c.title+' | '+c.organization+' -> '+same.organization);
+   if(same.status==='pending'){
+    // Keep earlier information and ID; fill only missing fields.
+    const merged={...same};
+    for(const key of fields)if(!merged[key]&&c[key])merged[key]=c[key];
+    if(!merged.performances?.length&&c.performances?.length)merged.performances=c.performances;
+    else if(merged.performances?.length&&c.performances?.length){
+     const a=[...new Set(merged.performances)].sort().join('|');
+     const b=[...new Set(c.performances)].sort().join('|');
+     const warning='Another scan reported a different performance schedule; verify against the official announcement.';
+     if(a!==b&&!String(merged.notes||'').includes(warning))merged.notes=((merged.notes||'')+' '+warning).trim().slice(0,1500);
+    }
+    map.set(same.id,merged);
+   }
+   return;
+  }
+  if(!map.has(c.id))map.set(c.id,c);
  }
- return [...map.values()].filter(c=>c.status!=='pending'||!FRM.duplicate(c,baseline).length).slice(-200);
+ for(const c of history.filter(c=>c.status==='pending'))add(c);
+ for(const c of found)add(c);
+ return [...map.values()].slice(-200);
 }
 async function prepareArt(c,gh){
  if(c.prepared_art_path||c.status!=='pending'||!c.artwork_url)return;
