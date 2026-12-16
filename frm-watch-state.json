@@ -1,0 +1,1027 @@
+{
+ "updated_at": "2026-12-16T17:49:09.529Z",
+ "pages": {
+  "https://suburbanplayers.ludus.com/index.php": {
+   "url": "https://suburbanplayers.ludus.com/index.php",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Suburban Players",
+   "county": "baltimore-county",
+   "venue": "St. Demetrios Greek Orthodox Church",
+   "city": "Parkville, MD",
+   "last_checked": "2026-12-16T17:47:56.933Z",
+   "last_result": "HTTP 403"
+  },
+  "https://www.eventbrite.com/e/and-i-am-telling-you-dreamgirls-revue-tickets-2004320394254?aff=ebdsshcopyurl": {
+   "url": "https://www.eventbrite.com/e/and-i-am-telling-you-dreamgirls-revue-tickets-2004320394254?aff=ebdsshcopyurl",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Honestly Speaking, Inc.",
+   "county": "montgomery",
+   "venue": "Silver Spring Black Box Theatre",
+   "city": "Silver Spring, MD",
+   "last_checked": "2026-12-16T17:47:56.985Z",
+   "last_result": "blocked by robots.txt"
+  },
+  "https://uhsdrama.ludus.com/index.php": {
+   "url": "https://uhsdrama.ludus.com/index.php",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Urbana High School ",
+   "county": "frederick",
+   "venue": "Urbana High School Auditorium",
+   "city": "Ijamsville, MD",
+   "last_checked": "2026-12-16T17:47:57.072Z",
+   "last_result": "HTTP 403"
+  },
+  "https://oakdale.ludus.com/index.php": {
+   "url": "https://oakdale.ludus.com/index.php",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Oakdale Stage",
+   "county": "frederick",
+   "venue": "Oakdale High School Auditorium",
+   "city": "Ijamsville, MD",
+   "last_checked": "2026-12-16T17:47:57.148Z",
+   "last_result": "HTTP 403"
+  },
+  "https://harford.universitytickets.com/w/default.aspx": {
+   "url": "https://harford.universitytickets.com/w/default.aspx",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "",
+   "county": "harford",
+   "venue": "Chesapeake Theater - HCC",
+   "city": "Bel Air, MD",
+   "shared_venue_page": true,
+   "last_checked": "2026-12-16T17:47:57.220Z",
+   "last_result": "blocked by robots.txt"
+  },
+  "https://www.mdtheatre.org": {
+   "url": "https://www.mdtheatre.org/",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "",
+   "county": "washington",
+   "venue": "The Maryland Theatre",
+   "city": "Hagerstown, MD",
+   "shared_venue_page": true,
+   "last_checked": "2026-12-16T17:47:57.445Z",
+   "last_result": "HTTP 403"
+  },
+  "https://cur8.com/projects/24402": {
+   "url": "https://cur8.com/projects/24402",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Starlight Theatricals",
+   "county": "harford",
+   "venue": "Whiteford Playhouse ",
+   "city": "Whiteford, MD",
+   "last_checked": "2026-12-16T17:47:57.866Z",
+   "last_result": "AI error: OPENAI_API_KEY is not set."
+  },
+  "https://chesshakes.my.salesforce-sites.com/ticket": {
+   "url": "https://chesshakes.my.salesforce-sites.com/ticket/",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Chesapeake Shakespeare Company",
+   "county": "baltimore-city",
+   "venue": "Chesapeake Shakespeare Company Theatre",
+   "city": "Baltimore, MD",
+   "last_checked": "2026-12-16T17:47:58.821Z",
+   "last_result": "AI error: OPENAI_API_KEY is not set."
+  },
+  "https://tickets.olneytheatre.org/overview": {
+   "url": "https://tickets.olneytheatre.org/",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Olney Theatre Center",
+   "county": "montgomery",
+   "venue": "Mulitz-Gudesky Theatre Lab",
+   "city": "Olney, MD",
+   "last_checked": "2026-12-16T17:48:00.906Z",
+   "last_result": "AI error: OPENAI_API_KEY is not set."
+  },
+  "https://bowiecenter.org/events": {
+   "url": "https://bowiecenter.org/events/",
+   "fallbacks": [
+    "https://bowiecenter.org/event/",
+    "https://bowiecenter.org/events/",
+    "https://bowiecenter.org/"
+   ],
+   "origin": "listed",
+   "organization": "",
+   "county": "prince-georges",
+   "venue": "Bowie Center For The Performing Arts",
+   "city": "Bowie, MD",
+   "shared_venue_page": true,
+   "last_checked": "2026-12-16T17:48:01.119Z",
+   "last_result": "AI error: OPENAI_API_KEY is not set."
+  },
+  "https://ci.ovationtix.com/36017": {
+   "url": "https://ci.ovationtix.com/36017",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "The Montgomery Playhouse ",
+   "county": "montgomery",
+   "venue": "The Arts Barn",
+   "city": "Gaithersburg, MD",
+   "last_checked": "2026-12-16T17:48:01.192Z",
+   "last_result": "AI error: OPENAI_API_KEY is not set."
+  },
+  "https://www.montgomeryschoolsmd.org/schools/ridgeviewms/news-index/alice-in-wonderland": {
+   "url": "https://www.montgomeryschoolsmd.org/",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Ridgeview Middle School Theater Department",
+   "county": "montgomery",
+   "venue": "Ridgeview Middle School",
+   "city": "Rockville, MD",
+   "last_checked": "2026-12-16T17:48:02.595Z",
+   "last_result": "AI error: OPENAI_API_KEY is not set."
+  },
+  "https://app.arts-people.com/?show=325869": {
+   "url": "https://app.arts-people.com/?show=325869",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Bowie Community Theatre",
+   "county": "prince-georges",
+   "venue": "The Bowie Playhouse",
+   "city": "Bowie, MD",
+   "last_checked": "2026-12-16T17:48:03.431Z",
+   "last_result": "AI error: OPENAI_API_KEY is not set."
+  },
+  "https://www.instantseats.com/index.cfm?fuseaction=home.venue&venueid=251": {
+   "url": "https://www.instantseats.com/index.cfm?fuseaction=home.venue&venueid=251",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Carroll Community College",
+   "county": "carroll",
+   "venue": "Scott Center for the Fine and Performing Arts",
+   "city": "Westminster, MD",
+   "last_checked": "2026-12-16T17:48:04.186Z",
+   "last_result": "AI error: OPENAI_API_KEY is not set."
+  },
+  "https://youhavenoidea.org/tickets": {
+   "url": "https://youhavenoidea.org/tickets",
+   "fallbacks": [
+    "https://youhavenoidea.org/"
+   ],
+   "origin": "listed",
+   "organization": "YouHaveNoIdea.Org",
+   "county": "baltimore-city",
+   "venue": "Baltimore Museum of Art",
+   "city": "Baltimore, MD",
+   "last_checked": "2026-12-16T17:48:04.453Z",
+   "last_result": "blocked by robots.txt"
+  },
+  "https://chsdep.ludus.com/index.php": {
+   "url": "https://chsdep.ludus.com/index.php",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Double Edge Productions",
+   "county": "calvert",
+   "venue": "Calvert High School",
+   "city": "Prince Frederick, MD",
+   "last_checked": "2026-12-16T17:48:04.529Z",
+   "last_result": "HTTP 403"
+  },
+  "https://fscottfitzgerald.showare.com/eventperformances.asp?evt=265": {
+   "url": "https://fscottfitzgerald.showare.com/eventperformances.asp?evt=265",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Rockville Musical Theatre",
+   "county": "montgomery",
+   "venue": "F. Scott Fitzgerald Theatre",
+   "city": "Rockville, MD",
+   "last_checked": "2026-12-16T17:48:05.071Z",
+   "last_result": "AI error: OPENAI_API_KEY is not set."
+  },
+  "https://search.seatyourself.biz/webstore/accounts/phsdrama/buy-tix": {
+   "url": "https://search.seatyourself.biz/webstore/accounts/phsdrama/buy-tix",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Patterson High School Drama Department",
+   "county": "baltimore-city",
+   "venue": "Patterson High School",
+   "city": "Baltimore, MD",
+   "last_checked": "2026-12-16T17:48:06.043Z",
+   "last_result": "AI error: OPENAI_API_KEY is not set."
+  },
+  "https://hdgoperahouse.org/events": {
+   "url": "https://hdgoperahouse.org/events/",
+   "fallbacks": [
+    "https://hdgoperahouse.org/event/",
+    "https://hdgoperahouse.org/events/",
+    "https://hdgoperahouse.org/"
+   ],
+   "origin": "listed",
+   "organization": "",
+   "county": "harford",
+   "venue": "Havre De Grace Opera House",
+   "city": "Havre De Grace, MD",
+   "shared_venue_page": true,
+   "last_checked": "2026-12-16T17:48:06.083Z",
+   "last_result": "AI error: OPENAI_API_KEY is not set."
+  },
+  "https://www.tickettailor.com/events/pasadenatheatrecompany1": {
+   "url": "https://www.tickettailor.com/events/pasadenatheatrecompany1",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Pasadena Theatre Company",
+   "county": "anne-arundel",
+   "venue": "Anne Arundel Community College, Humanities Recital Hall 112",
+   "city": "Odenton, MD",
+   "last_checked": "2026-12-16T17:48:06.277Z",
+   "last_result": "blocked by robots.txt"
+  },
+  "https://search.seatyourself.biz/webstore/accounts/hths/buy-tix": {
+   "url": "https://search.seatyourself.biz/webstore/accounts/hths/buy-tix",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Cobra Theater Company",
+   "county": "harford",
+   "venue": "Harford Tech - The Amoss Center",
+   "city": "Bel Air, MD",
+   "last_checked": "2026-12-16T17:48:07.391Z",
+   "last_result": "AI error: OPENAI_API_KEY is not set."
+  },
+  "https://onthestage.tickets/show/community-players-of-salisbury1": {
+   "url": "https://onthestage.tickets/show/community-players-of-salisbury1",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Community Players of Salisbury",
+   "county": "wicomico",
+   "venue": "Wicomico High School (WiHi) Auditorium",
+   "city": "Salisbury, MD",
+   "last_checked": "2026-12-16T17:48:07.703Z",
+   "last_result": "AI error: OPENAI_API_KEY is not set."
+  },
+  "https://qohs-theatre.square.site": {
+   "url": "https://qohs-theatre.square.site/",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Quince Orchard High School",
+   "county": "montgomery",
+   "venue": "Quince Orchard Auditorium",
+   "city": "Rockville, MD",
+   "last_checked": "2026-12-16T17:48:08.502Z",
+   "last_result": "AI error: OPENAI_API_KEY is not set."
+  },
+  "https://theatreproject.ticketspice.com": {
+   "url": "https://theatreproject.ticketspice.com/",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Baltimore Theatre Project",
+   "county": "baltimore-city",
+   "venue": "Baltimore Threatre Project",
+   "city": "Baltimore, MD",
+   "last_checked": "2026-12-16T17:48:08.770Z",
+   "last_result": "blocked by robots.txt"
+  },
+  "https://events.ticketleap.com/events/cta-md": {
+   "url": "https://events.ticketleap.com/events/cta-md",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Children's Theatre of Annapolis",
+   "county": "anne-arundel",
+   "venue": "Children's Theatre of Annapolis",
+   "city": "Annapolis, MD",
+   "last_checked": "2026-12-16T17:48:10.153Z",
+   "last_result": "AI error: OPENAI_API_KEY is not set."
+  },
+  "https://www.harfordmusicandarts.com/hmaaevents": {
+   "url": "https://www.harfordmusicandarts.com/hmaaevents",
+   "fallbacks": [
+    "https://www.harfordmusicandarts.com/"
+   ],
+   "origin": "listed",
+   "organization": "Harford Music &  Arts",
+   "county": "harford",
+   "venue": "Warehouse Theatre @ E Street",
+   "city": "Edgewood, MD",
+   "last_checked": "2026-12-16T17:48:10.251Z",
+   "last_result": "blocked by robots.txt"
+  },
+  "https://lhsmd.booktix.com/dept/main": {
+   "url": "https://lhsmd.booktix.com/dept/main/",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Liberty Lions' Pride Players",
+   "county": "carroll",
+   "venue": "Liberty High School",
+   "city": "Eldersburg, MD",
+   "last_checked": "2026-12-16T17:48:10.516Z",
+   "last_result": "HTTP 403"
+  },
+  "https://www.ccbcmd.edu/student-life/arts-culture/theatre/index.html": {
+   "url": "https://www.ccbcmd.edu/Student-Life/Arts-Culture/Theatre/index.html",
+   "fallbacks": [
+    "https://www.ccbcmd.edu/"
+   ],
+   "origin": "listed",
+   "organization": "CCBC Catonsville",
+   "county": "baltimore-county",
+   "venue": "Center for the Arts (ARTS) Theatre",
+   "city": "Baltimore, MD",
+   "last_checked": "2026-12-16T17:48:10.615Z",
+   "last_result": "AI error: OPENAI_API_KEY is not set."
+  },
+  "https://onthestage.tickets/show/dulaney-valley-theatre-project": {
+   "url": "https://onthestage.tickets/show/dulaney-valley-theatre-project",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Dulaney Valley Theatre Project",
+   "county": "baltimore-county",
+   "venue": "Towson Universalist Unitarian Church",
+   "city": "Towson, MD",
+   "last_checked": "2026-12-16T17:48:10.742Z",
+   "last_result": "AI error: OPENAI_API_KEY is not set."
+  },
+  "https://cur8.com/15915": {
+   "url": "https://cur8.com/15915",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Governor Thomas Johnson High School",
+   "county": "frederick",
+   "venue": "Governor Thomas Johnson High School Auditorium",
+   "city": "Frederick, MD",
+   "last_checked": "2026-12-16T17:48:10.895Z",
+   "last_result": "AI error: OPENAI_API_KEY is not set."
+  },
+  "https://qachstheatre.ludus.com/index.php": {
+   "url": "https://qachstheatre.ludus.com/index.php",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Queen Anne's County High School Theatre",
+   "county": "queen-annes",
+   "venue": "Queen Anne's County High School",
+   "city": "Centreville, MD",
+   "last_checked": "2026-12-16T17:48:11.027Z",
+   "last_result": "HTTP 403"
+  },
+  "https://search.seatyourself.biz/webstore/accounts/hdhs/buy-tix": {
+   "url": "https://search.seatyourself.biz/webstore/accounts/hdhs/buy-tix",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Havre De Grace High School",
+   "county": "harford",
+   "venue": "Havre De Grace High School",
+   "city": "Havre De Grace, MD",
+   "last_checked": "2026-12-16T17:48:11.509Z",
+   "last_result": "AI error: OPENAI_API_KEY is not set."
+  },
+  "https://woodbrook.booktix.com/dept/main": {
+   "url": "https://woodbrook.booktix.com/dept/main/",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Woodbrook Players",
+   "county": "baltimore-city",
+   "venue": "Govans Presbyterian Church",
+   "city": "Baltimore, MD",
+   "last_checked": "2026-12-16T17:48:11.706Z",
+   "last_result": "HTTP 403"
+  },
+  "https://app.arts-people.com/?show=317954": {
+   "url": "https://app.arts-people.com/?show=317954",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "The British Players",
+   "county": "montgomery",
+   "venue": "Kensington Town Hall",
+   "city": "Kensington, MD",
+   "last_checked": "2026-12-16T17:48:12.228Z",
+   "last_result": "AI error: OPENAI_API_KEY is not set."
+  },
+  "https://search.seatyourself.biz/webstore/accounts/fallstonhs/buy-tix": {
+   "url": "https://search.seatyourself.biz/webstore/accounts/fallstonhs/buy-tix",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Fallston High School Drama Company",
+   "county": "harford",
+   "venue": "Fallston High School",
+   "city": "Fallston,MD",
+   "last_checked": "2026-12-16T17:48:13.249Z",
+   "last_result": "AI error: OPENAI_API_KEY is not set."
+  },
+  "https://centurydrama.ludus.com/index.php": {
+   "url": "https://centurydrama.ludus.com/index.php",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Opening Knights Drama Club",
+   "county": "carroll",
+   "venue": "Century High School ",
+   "city": "Eldersburg, MD",
+   "last_checked": "2026-12-16T17:48:13.348Z",
+   "last_result": "HTTP 403"
+  },
+  "https://salvationplay.com": {
+   "url": "https://salvationplay.com/",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Winners Chapel Maryland",
+   "county": "prince-georges",
+   "venue": "Winners Chapel Maryland - Faith Dome",
+   "city": "Bowie, MD",
+   "last_checked": "2026-12-16T17:48:13.459Z",
+   "last_result": "AI error: OPENAI_API_KEY is not set."
+  },
+  "https://mvh.carrollk12.org/extracurriculars/performing-arts": {
+   "url": "https://mvh.carrollk12.org/extracurriculars/performing-arts",
+   "fallbacks": [
+    "https://mvh.carrollk12.org/"
+   ],
+   "origin": "listed",
+   "organization": "Manchester Valley High School Theater",
+   "county": "carroll",
+   "venue": "Maverick Theater",
+   "city": "Manchester, MD",
+   "last_checked": "2026-12-16T17:48:13.542Z",
+   "last_result": "blocked by robots.txt"
+  },
+  "https://severnschoolperformingarts.ludus.com/index.php": {
+   "url": "https://severnschoolperformingarts.ludus.com/index.php",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Severn School",
+   "county": "anne-arundel",
+   "venue": "Price Auditorium",
+   "city": "Severna Park, MD",
+   "last_checked": "2026-12-16T17:48:13.612Z",
+   "last_result": "HTTP 403"
+  },
+  "https://www.eventeny.com/events/the-bel-air-community-chorus-presents-sounds-o-35555": {
+   "url": "https://www.eventeny.com/events/the-bel-air-community-chorus-presents-sounds-o-35555/",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Bel Air Community Chorus",
+   "county": "harford",
+   "venue": "Trinity Lutheran Church",
+   "city": "Joppatowne, MD",
+   "last_checked": "2026-12-16T17:48:13.903Z",
+   "last_result": "AI error: OPENAI_API_KEY is not set."
+  },
+  "https://www.theannapolisblend.org/sparkleandshine": {
+   "url": "https://www.theannapolisblend.org/sparkleandshine",
+   "fallbacks": [
+    "https://www.theannapolisblend.org/"
+   ],
+   "origin": "listed",
+   "organization": "The Annapolis Blend",
+   "county": "anne-arundel",
+   "venue": "Historic Baldwin Hall",
+   "city": "Millersville, MD",
+   "last_checked": "2026-12-16T17:48:42.879Z",
+   "last_result": "fetch failed"
+  },
+  "https://onthestage.tickets/show/third-wall-productions": {
+   "url": "https://onthestage.tickets/show/third-wall-productions",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Third Wall Productions",
+   "county": "baltimore-county",
+   "venue": "Chestnut Grove Presbyterian Church",
+   "city": "Baltimore, MD",
+   "last_checked": "2026-12-16T17:48:43.022Z",
+   "last_result": "AI error: OPENAI_API_KEY is not set."
+  },
+  "https://events.ticketleap.com/events/the-john-carroll-school-dance-program": {
+   "url": "https://events.ticketleap.com/events/the-john-carroll-school-dance-program",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "John Carroll College Preparatory Dance Program",
+   "county": "harford",
+   "venue": "The John Carroll School",
+   "city": "Bel Air, MD",
+   "last_checked": "2026-12-16T17:48:43.532Z",
+   "last_result": "AI error: OPENAI_API_KEY is not set."
+  },
+  "https://eventbrite.com/cc/ballet-chesapeake-presents-the-nutcracker-4858634": {
+   "url": "https://eventbrite.com/cc/ballet-chesapeake-presents-the-nutcracker-4858634/",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Ballet Chesapeake",
+   "county": "baltimore-county",
+   "venue": "Stephens Hall @ Towson University",
+   "city": "Towson, MD",
+   "last_checked": "2026-12-16T17:48:43.564Z",
+   "last_result": "blocked by robots.txt"
+  },
+  "https://www.riverstonetheatrecompany.com/shows-productions": {
+   "url": "https://www.riverstonetheatrecompany.com/shows-productions/",
+   "fallbacks": [
+    "https://www.riverstonetheatrecompany.com/"
+   ],
+   "origin": "listed",
+   "organization": "River Stone Theatre Company",
+   "county": "harford",
+   "venue": "First Presbyterian Church ",
+   "city": "Bel Air, MD",
+   "last_checked": "2026-12-16T17:48:43.844Z",
+   "last_result": "AI error: OPENAI_API_KEY is not set."
+  },
+  "https://www.csmd.edu/student-services/arts/tickets/index.html": {
+   "url": "https://www.csmd.edu/student-services/arts/tickets/index.html",
+   "fallbacks": [
+    "https://www.csmd.edu/"
+   ],
+   "origin": "listed",
+   "organization": "College of Southern Maryland Arts",
+   "county": "charles",
+   "venue": "Brad and Linda Gottfried Theater, Hank Willoughby Foundation Center for",
+   "city": "La Plata",
+   "last_checked": "2026-12-16T17:48:43.972Z",
+   "last_result": "AI error: OPENAI_API_KEY is not set."
+  },
+  "https://churchhilltheatre.org/shows": {
+   "url": "https://churchhilltheatre.org/shows/",
+   "fallbacks": [
+    "https://churchhilltheatre.org/shows/",
+    "https://churchhilltheatre.org/events/",
+    "https://churchhilltheatre.org/"
+   ],
+   "origin": "listed",
+   "organization": "The Church Hill Theatre",
+   "county": "queen-annes",
+   "venue": "The Church Hill Theatre",
+   "city": "Church Hill, MD",
+   "last_checked": "2026-12-16T17:48:46.785Z",
+   "last_result": "AI error: OPENAI_API_KEY is not set."
+  },
+  "https://search.seatyourself.biz/webstore/accounts/abhs/buy-tix": {
+   "url": "https://search.seatyourself.biz/webstore/accounts/abhs/buy-tix",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "AHS Marquee Players",
+   "county": "harford",
+   "venue": "Aberdeen High School",
+   "city": "Aberdeen, MD",
+   "last_checked": "2026-12-16T17:48:47.592Z",
+   "last_result": "AI error: OPENAI_API_KEY is not set."
+  },
+  "https://cur8.com/16998": {
+   "url": "https://cur8.com/16998",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Catoctin High School Theatre",
+   "county": "frederick",
+   "venue": "Catoctin High School",
+   "city": "Thurmont, MD",
+   "last_checked": "2026-12-16T17:48:47.787Z",
+   "last_result": "AI error: OPENAI_API_KEY is not set."
+  },
+  "https://towson.booktix.com": {
+   "url": "https://towson.booktix.com/",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Towson High School ",
+   "county": "baltimore-county",
+   "venue": "Towson High School Auditorium",
+   "city": "Towson, MD",
+   "last_checked": "2026-12-16T17:48:47.976Z",
+   "last_result": "AI error: OPENAI_API_KEY is not set."
+  },
+  "https://onthestage.tickets/show/fsk-choral-drama-boosters": {
+   "url": "https://onthestage.tickets/show/fsk-choral-drama-boosters",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Francis Scott Key HS - The Key Players",
+   "county": "carroll",
+   "venue": "FSK Theater",
+   "city": "Union  Bridge, MD",
+   "last_checked": "2026-12-16T17:48:48.221Z",
+   "last_result": "AI error: OPENAI_API_KEY is not set."
+  },
+  "https://cur8.com/16465": {
+   "url": "https://cur8.com/16465",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "The Academy For The Fine Arts",
+   "county": "frederick",
+   "venue": "Thomas Johnson High School",
+   "city": "Frederick, MD",
+   "last_checked": "2026-12-16T17:48:48.809Z",
+   "last_result": "AI error: OPENAI_API_KEY is not set."
+  },
+  "https://events.ticketleap.com/events/the-john-carroll-school-theatre-department": {
+   "url": "https://events.ticketleap.com/events/the-john-carroll-school-theatre-department",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "The John Carroll School Theatre Department",
+   "county": "harford",
+   "venue": "The John Carroll School  Auditorium",
+   "city": "Bel Air, MD",
+   "last_checked": "2026-12-16T17:48:49.345Z",
+   "last_result": "AI error: OPENAI_API_KEY is not set."
+  },
+  "https://hcpss.booktix.com/dept/gphst": {
+   "url": "https://hcpss.booktix.com/dept/GPHST/",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Guilford Park High School",
+   "county": "howard",
+   "venue": "Guilford Park High School Theatre",
+   "city": "Jessup, MD",
+   "last_checked": "2026-12-16T17:48:49.505Z",
+   "last_result": "HTTP 403"
+  },
+  "https://theatreworkslive.org/events": {
+   "url": "https://theatreworkslive.org/events/",
+   "fallbacks": [
+    "https://theatreworkslive.org/product/",
+    "https://theatreworkslive.org/events/",
+    "https://theatreworkslive.org/"
+   ],
+   "origin": "listed",
+   "organization": "Theatreworks Live",
+   "county": "harford",
+   "venue": "The Warehouse Theatre",
+   "city": "Edgewood, MD",
+   "last_checked": "2026-12-16T17:48:50.735Z",
+   "last_result": "AI error: OPENAI_API_KEY is not set."
+  },
+  "https://www.starlighttheatricals.com": {
+   "url": "https://www.starlighttheatricals.com/",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Starlight Theatricals",
+   "county": "harford",
+   "venue": "Whiteford Playhouse",
+   "city": "Whiteford, MD",
+   "last_checked": "2026-12-16T17:48:50.822Z",
+   "last_result": "blocked by robots.txt"
+  },
+  "https://starcentremd.com/events": {
+   "url": "https://starcentremd.com/events/",
+   "fallbacks": [
+    "https://starcentremd.com/event/",
+    "https://starcentremd.com/events/",
+    "https://starcentremd.com/"
+   ],
+   "origin": "listed",
+   "organization": "",
+   "county": "harford",
+   "venue": "The Star Centre - Havre De Grace",
+   "city": "Havre De Grace, MD",
+   "shared_venue_page": true,
+   "last_checked": "2026-12-16T17:48:50.959Z",
+   "last_result": "AI error: OPENAI_API_KEY is not set."
+  },
+  "https://milburnstonetickets.universitytickets.com/w/default.aspx": {
+   "url": "https://milburnstonetickets.universitytickets.com/w/default.aspx",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "",
+   "county": "cecil",
+   "venue": "Milburn Stone Theatre",
+   "city": "North East, MD",
+   "shared_venue_page": true,
+   "last_checked": "2026-12-16T17:48:51.115Z",
+   "last_result": "blocked by robots.txt"
+  },
+  "https://www.mountdesalesacademy.org/cinderella": {
+   "url": "https://www.mountdesalesacademy.org/",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Mount de Sales Academy Performing Arts Department",
+   "county": "baltimore-county",
+   "venue": "Mount de Sales Academy",
+   "city": "Catonsville, MD",
+   "last_checked": "2026-12-16T17:48:52.553Z",
+   "last_result": "AI error: OPENAI_API_KEY is not set."
+  },
+  "https://theateracademyofdelmarva.ticketspice.com": {
+   "url": "https://theateracademyofdelmarva.ticketspice.com/",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Theater Academy of Delmarva",
+   "county": "worcester",
+   "venue": "The Marva Theater",
+   "city": "Pocomoke City, MD",
+   "last_checked": "2026-12-16T17:48:52.742Z",
+   "last_result": "blocked by robots.txt"
+  },
+  "https://hcpss.booktix.com/dept/rhs": {
+   "url": "https://hcpss.booktix.com/dept/rhs/",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Reservoir HS Theatre",
+   "county": "howard",
+   "venue": "Reservoir High School",
+   "city": "Fulton, MD",
+   "last_checked": "2026-12-16T17:48:52.769Z",
+   "last_result": "HTTP 403"
+  },
+  "https://indiancreekschool.ludus.com/index.php": {
+   "url": "https://indiancreekschool.ludus.com/index.php",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Indian Creek School",
+   "county": "anne-arundel",
+   "venue": "Jack and Nancy Becker Center for the Performing Arts",
+   "city": "Crownsville, MD",
+   "last_checked": "2026-12-16T17:48:52.842Z",
+   "last_result": "HTTP 403"
+  },
+  "https://hcpss.booktix.com/dept/hohs": {
+   "url": "https://hcpss.booktix.com/dept/hohs/",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Howard HS Theatre",
+   "county": "howard",
+   "venue": "Howard High School",
+   "city": "Ellicott City, MD",
+   "last_checked": "2026-12-16T17:48:54.154Z",
+   "last_result": "AI error: OPENAI_API_KEY is not set."
+  },
+  "https://ccbctickets.universitytickets.com/w/default.aspx": {
+   "url": "https://ccbctickets.universitytickets.com/w/default.aspx",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "",
+   "county": "baltimore-county",
+   "venue": "Lecture Hall",
+   "city": "Baltimore, MD",
+   "shared_venue_page": true,
+   "last_checked": "2026-12-16T17:48:54.495Z",
+   "last_result": "blocked by robots.txt"
+  },
+  "https://hcpss.booktix.com/dept/chs": {
+   "url": "https://hcpss.booktix.com/dept/chs/",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Skyward Theatre",
+   "county": "howard",
+   "venue": "Centennial High School",
+   "city": "Ellicott City, MD",
+   "last_checked": "2026-12-16T17:48:55.270Z",
+   "last_result": "AI error: OPENAI_API_KEY is not set."
+  },
+  "https://events.ticketleap.com/events/glyndonareaplayers": {
+   "url": "https://events.ticketleap.com/events/glyndonareaplayers",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "The Glyndon Area Players",
+   "county": "carroll",
+   "venue": "Francis Scott Key High School",
+   "city": "Union Bridge, MD",
+   "last_checked": "2026-12-16T17:48:55.862Z",
+   "last_result": "AI error: OPENAI_API_KEY is not set."
+  },
+  "https://bhsbulldogtheatre.ludus.com/index.php": {
+   "url": "https://bhsbulldogtheatre.ludus.com/index.php",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Bowie High School",
+   "county": "prince-georges",
+   "venue": "Bowie Center for the Performing Arts",
+   "city": "Bowie, MD",
+   "last_checked": "2026-12-16T17:48:55.941Z",
+   "last_result": "HTTP 403"
+  },
+  "https://onthestage.tickets/show/small-town-stars-theatre-company": {
+   "url": "https://onthestage.tickets/show/small-town-stars-theatre-company",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Small Town Stars Theatre Company",
+   "county": "carroll",
+   "venue": "Synergy Space Dance Studio",
+   "city": "Westminster, MD",
+   "last_checked": "2026-12-16T17:48:56.054Z",
+   "last_result": "AI error: OPENAI_API_KEY is not set."
+  },
+  "https://hcpss.booktix.com/dept/lrhs": {
+   "url": "https://hcpss.booktix.com/dept/lrhs/",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Long Reach HS Theatre",
+   "county": "howard",
+   "venue": "Long Reach High School",
+   "city": "Columbia, MD",
+   "last_checked": "2026-12-16T17:48:56.476Z",
+   "last_result": "AI error: OPENAI_API_KEY is not set."
+  },
+  "https://hcpss.booktix.com/dept/hahs": {
+   "url": "https://hcpss.booktix.com/dept/hahs/",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Hammond HS Theatre",
+   "county": "howard",
+   "venue": "Hammond High School",
+   "city": "Columbia, MD",
+   "last_checked": "2026-12-16T17:48:57.673Z",
+   "last_result": "AI error: OPENAI_API_KEY is not set."
+  },
+  "https://www.eventeny.com/events/the-bel-air-community-chorus-presents-magic-to-do-indoor-30266": {
+   "url": "https://www.eventeny.com/events/the-bel-air-community-chorus-presents-magic-to-do-indoor-30266/",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Bel Air Community Chorus",
+   "county": "harford",
+   "venue": "Trinity Lutheran Church",
+   "city": "Joppatowne, MD",
+   "last_checked": "2026-12-16T17:48:57.895Z",
+   "last_result": "AI error: OPENAI_API_KEY is not set."
+  },
+  "https://www.eventeny.com/events/copy-of-the-bel-air-community-chorus-presents-magic-to-do-indoor-30270": {
+   "url": "https://www.eventeny.com/events/copy-of-the-bel-air-community-chorus-presents-magic-to-do-indoor-30270/",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Bel Air Community Chorus",
+   "county": "harford",
+   "venue": "Wm A. Humbert Amphitheater @ Shamrock Park",
+   "city": "Bel Air, MD",
+   "last_checked": "2026-12-16T17:48:59.073Z",
+   "last_result": "AI error: OPENAI_API_KEY is not set."
+  },
+  "https://hcpss.booktix.com/dept/mrhs": {
+   "url": "https://hcpss.booktix.com/dept/mrhs/",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Marriotts Ridge Theatre",
+   "county": "howard",
+   "venue": "Marriotts Ridge High School Auditorium",
+   "city": "Marriottsville, MD",
+   "last_checked": "2026-12-16T17:48:59.234Z",
+   "last_result": "AI error: OPENAI_API_KEY is not set."
+  },
+  "https://search.seatyourself.biz/webstore/accounts/belairdrama/buy-tix": {
+   "url": "https://search.seatyourself.biz/webstore/accounts/belairdrama/buy-tix",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Bel Air Drama Company",
+   "county": "harford",
+   "venue": "Bel Air High School Auditorium",
+   "city": "Bel Air, MD",
+   "last_checked": "2026-12-16T17:49:00.251Z",
+   "last_result": "AI error: OPENAI_API_KEY is not set."
+  },
+  "https://events.ticketleap.com/events/street-lamp-productions": {
+   "url": "https://events.ticketleap.com/events/street-lamp-productions",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Street Lamp Productions",
+   "county": "cecil",
+   "venue": "Street Lamp - Black Box Theatre",
+   "city": "Rising Sun, MD",
+   "last_checked": "2026-12-16T17:49:01.140Z",
+   "last_result": "AI error: OPENAI_API_KEY is not set."
+  },
+  "https://hcpss.booktix.com/dept/rhhs": {
+   "url": "https://hcpss.booktix.com/dept/rhhs/",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "River Hill HS Theatre",
+   "county": "howard",
+   "venue": "River Hill High School",
+   "city": "Clarksville, MD",
+   "last_checked": "2026-12-16T17:49:01.279Z",
+   "last_result": "AI error: OPENAI_API_KEY is not set."
+  },
+  "https://croftoncardinalplayers.ludus.com/index.php": {
+   "url": "https://croftoncardinalplayers.ludus.com/index.php",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "The Cardinal Players",
+   "county": "anne-arundel",
+   "venue": "Crofton High School Auditorium",
+   "city": "Gambrils, MD",
+   "last_checked": "2026-12-16T17:49:01.364Z",
+   "last_result": "HTTP 403"
+  },
+  "https://chstheatrecompany.ludus.com/index.php": {
+   "url": "https://chstheatrecompany.ludus.com/index.php",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Chesapeake Theatre Company",
+   "county": "anne-arundel",
+   "venue": "Chesapeake High School",
+   "city": "Pasadena, MD",
+   "last_checked": "2026-12-16T17:49:01.457Z",
+   "last_result": "HTTP 403"
+  },
+  "https://st-john-the-evangelist-catholic-church.square.site": {
+   "url": "https://st-john-the-evangelist-catholic-church.square.site/",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Long Green Valley Players",
+   "county": "baltimore-county",
+   "venue": "St. John the Evangelist Catholic Church",
+   "city": "Hydes, MD",
+   "last_checked": "2026-12-16T17:49:02.244Z",
+   "last_result": "AI error: OPENAI_API_KEY is not set."
+  },
+  "https://app.gostudiopro.com/tickets/foresthilldance": {
+   "url": "https://app.gostudiopro.com/tickets/foresthilldance",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Forest Hill Dance",
+   "county": "harford",
+   "venue": "The Warehouse Theatre @ E Street",
+   "city": "Edgewood, MD",
+   "last_checked": "2026-12-16T17:49:02.545Z",
+   "last_result": "AI error: OPENAI_API_KEY is not set."
+  },
+  "https://cur8.com/1734": {
+   "url": "https://cur8.com/1734",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "The  Beth Tfiloh Community Theatre",
+   "county": "baltimore-county",
+   "venue": "The Beth Tfiloh Dahan Community School",
+   "city": "Pikesville, MD",
+   "last_checked": "2026-12-16T17:49:03.795Z",
+   "last_result": "AI error: OPENAI_API_KEY is not set."
+  },
+  "https://search.seatyourself.biz/webstore/accounts/cmw/buy-tix": {
+   "url": "https://search.seatyourself.biz/webstore/accounts/cmw/buy-tix",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Stage Wright ",
+   "county": "harford",
+   "venue": "C. Milton Wright High School",
+   "city": "Bel Air, MD",
+   "last_checked": "2026-12-16T17:49:04.612Z",
+   "last_result": "AI error: OPENAI_API_KEY is not set."
+  },
+  "https://search.seatyourself.biz/webstore/accounts/pattersonmillhs/buy-tix": {
+   "url": "https://search.seatyourself.biz/webstore/accounts/pattersonmillhs/buy-tix",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Patterson Mill Drama Company",
+   "county": "harford",
+   "venue": "Patterson Mill High School Auditorium",
+   "city": "Bel Air, MD",
+   "last_checked": "2026-12-16T17:49:05.857Z",
+   "last_result": "AI error: OPENAI_API_KEY is not set."
+  },
+  "https://www.etix.com/ticket/v/39696/the-havre-de-grace-opera-house": {
+   "url": "https://www.etix.com/ticket/v/39696/the-havre-de-grace-opera-house",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "The OH Broadway Series",
+   "county": "harford",
+   "venue": "The Havre De Grace Opera House",
+   "city": "Havre De Grace, MD",
+   "last_checked": "2026-12-16T17:49:06.199Z",
+   "last_result": "blocked by robots.txt"
+  },
+  "https://events.ticketleap.com/events/truestethos": {
+   "url": "https://events.ticketleap.com/events/truestethos",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Truest Ethos Theatre Company",
+   "county": "anne-arundel",
+   "venue": "Studio 194, Chesapeake Arts Center",
+   "city": "Brooklyn Park, MD",
+   "last_checked": "2026-12-16T17:49:06.720Z",
+   "last_result": "AI error: OPENAI_API_KEY is not set."
+  },
+  "https://www.stjames.edu/arts/theater": {
+   "url": "https://www.stjames.edu/arts/theater",
+   "fallbacks": [
+    "https://www.stjames.edu/"
+   ],
+   "origin": "listed",
+   "organization": "St. James School",
+   "county": "washington",
+   "venue": "Kellam Auditorium",
+   "city": "Hagerston, MD",
+   "last_checked": "2026-12-16T17:49:07.011Z",
+   "last_result": "blocked by robots.txt"
+  },
+  "https://scsl.booktix.com/dept/main": {
+   "url": "https://scsl.booktix.com/dept/main/",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "South Carroll High School Starlighters",
+   "county": "carroll",
+   "venue": "South Carroll High School Auditorium",
+   "city": "Sykesville, MD",
+   "last_checked": "2026-12-16T17:49:07.185Z",
+   "last_result": "HTTP 403"
+  },
+  "https://calverthall.myschoolapp.com/page/event-detail?siteid=1732&ssl=1&register=48742": {
+   "url": "https://calverthall.myschoolapp.com/page/event-detail?siteId=1732&ssl=1&register=48742",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Calvert Hall Theatre",
+   "county": "baltimore-county",
+   "venue": "Calvert Hall Auditorium",
+   "city": "Towson, MD",
+   "last_checked": "2026-12-16T17:49:07.293Z",
+   "last_result": "blocked by robots.txt"
+  },
+  "https://events.ticketleap.com/events/street-lamp-community-theatre-non-profit": {
+   "url": "https://events.ticketleap.com/events/street-lamp-community-theatre-non-profit",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Street Lamp Community Theatre",
+   "county": "cecil",
+   "venue": "Street Lamp Community Theatre",
+   "city": "Rising Sun, MD",
+   "last_checked": "2026-12-16T17:49:08.065Z",
+   "last_result": "AI error: OPENAI_API_KEY is not set."
+  }
+ }
+}
