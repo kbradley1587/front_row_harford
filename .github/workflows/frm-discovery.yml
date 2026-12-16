@@ -1,39 +1,68 @@
+# Front Row Maryland — Discovery scan
+#
+# Fills the Discovery Desk (/admin/discovery.html) with new shows to approve.
+# Nothing is published to the site by this workflow; it only writes to the frm-discovery branch.
+#
+#   Daily  (6:17 AM Eastern)  WATCH    — checks ticket pages of every organization FRM lists.
+#                                        Unchanged pages are skipped, so this is cheap.
+#   Monday (6:47 AM Eastern)  BOTH     — watch + AI web search for organizations FRM doesn't list yet.
+#                                        New finds are added to the watch list automatically.
+#
+# Every pending draft gets the production's artwork from its official ticket page, already
+# sized to 1100 × 660. Drafts with no artwork found use the FRM title card.
+#
+# Run by hand: Actions tab → "FRM Discovery" → Run workflow.
+#   reset_pending = true clears the drafts waiting in the Desk first (your rejects are kept).
+#
+# Turn the schedule on:  Settings → Secrets and variables → Actions → Variables →
+#                        FRM_DISCOVERY_ENABLED = true
+# Required secret:       OPENAI_API_KEY
+# Optional variable:     FRM_DISCOVERY_MODEL
+
 name: FRM Discovery
+
 on:
+  schedule:
+    - cron: '17 11 * * *'
+    - cron: '47 11 * * 1'
   workflow_dispatch:
     inputs:
       mode:
-        description: 'Seed four test candidates (no API charge), or discover statewide'
+        description: 'watch = check listed organizations · discover = search for new ones · both'
         type: choice
-        options: [seed, discover]
-        default: seed
-  schedule:
-    - cron: '17 11 * * *'
+        options: [watch, discover, both]
+        default: both
+      reset_pending:
+        description: 'Clear drafts waiting in the Desk before scanning (rejected shows stay rejected)'
+        type: boolean
+        default: false
+
 permissions:
   contents: write
+
 concurrency:
   group: frm-discovery-scan
   cancel-in-progress: false
+
 jobs:
-  discover:
+  scan:
     if: github.event_name == 'workflow_dispatch' || vars.FRM_DISCOVERY_ENABLED == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install 'pillow>=11,<13'
-      - name: Stage discovery candidates only
+      - run: python -m pip install --quiet 'pillow>=11,<13'
+      - name: Scan for new shows and artwork
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           FRM_DISCOVERY_MODEL: ${{ vars.FRM_DISCOVERY_MODEL }}
-          FRM_DISCOVERY_MODE: ${{ github.event_name == 'schedule' && 'discover' || inputs.mode }}
+          FRM_DISCOVERY_MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || (github.event.schedule == '47 11 * * 1' && 'both' || 'watch') }}
+          FRM_RESET_PENDING: ${{ github.event_name == 'workflow_dispatch' && inputs.reset_pending || 'false' }}
         run: node scripts/frm-discovery-scan.js
