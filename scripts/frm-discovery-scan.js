@@ -265,31 +265,44 @@ async function postJSON(url, headers, body) {
   throw Error('The AI service kept returning errors; try again later.');
 }
 
+const CLAUDE_HEADERS = () => ({ 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' });
+const CLAUDE_URL = 'https://api.anthropic.com/v1/messages';
+// Structured output: Claude replies with JSON matching listSchema in a text block.
+async function claudeJSON(system, messages) {
+  const d = await postJSON(CLAUDE_URL, CLAUDE_HEADERS(), { model: CLAUDE_MODEL, max_tokens: 16000, system, messages, output_config: { format: { type: 'json_schema', schema: listSchema } } });
+  const text = (d.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
+  const parsed = JSON.parse(text);
+  return Array.isArray(parsed.candidates) ? parsed.candidates : [];
+}
+
 async function askClaude({ system, user, search, maxSearches }) {
-  const submit = { name: 'submit_candidates', description: 'Submit the productions found. Call exactly once, at the end.', input_schema: listSchema };
-  const tools = [submit];
-  if (search) tools.unshift({ type: 'web_search_20250305', name: 'web_search', max_uses: maxSearches, user_location: { type: 'approximate', region: 'Maryland', country: 'US', timezone: 'America/New_York' } });
+  if (!search) return { candidates: await claudeJSON(system, [{ role: 'user', content: user }]), visited: new Set() };
+  // Web search: Claude searches, then hands its results to the submit_candidates tool.
+  const tools = [
+    { type: 'web_search_20250305', name: 'web_search', max_uses: maxSearches, user_location: { type: 'approximate', region: 'Maryland', country: 'US', timezone: 'America/New_York' } },
+    { name: 'submit_candidates', description: 'Submit the productions found. Call exactly once, at the end.', strict: true, input_schema: listSchema },
+  ];
   const messages = [{ role: 'user', content: user }];
   const visited = new Set();
+  const notes = [];
   let nudged = false;
-  for (let turn = 0; turn < 6; turn++) {
-    const forceSubmit = !search || nudged;
-    const d = await postJSON('https://api.anthropic.com/v1/messages', { 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' }, {
-      model: CLAUDE_MODEL, max_tokens: 16000, system, messages, tools,
-      tool_choice: forceSubmit ? { type: 'tool', name: 'submit_candidates' } : { type: 'auto' },
-    });
+  for (let turn = 0; turn < 8; turn++) {
+    const d = await postJSON(CLAUDE_URL, CLAUDE_HEADERS(), { model: CLAUDE_MODEL, max_tokens: 16000, system, messages, tools, tool_choice: { type: 'auto' } });
     for (const block of d.content || []) {
       if (block.type === 'web_search_tool_result' && Array.isArray(block.content)) for (const r of block.content) if (r.url) visited.add(urlKey(r.url));
-      if (block.type === 'text') for (const c of block.citations || []) if (c.url) visited.add(urlKey(c.url));
+      if (block.type === 'text') { notes.push(block.text); for (const c of block.citations || []) if (c.url) visited.add(urlKey(c.url)); }
     }
     const call = (d.content || []).find(b => b.type === 'tool_use' && b.name === 'submit_candidates');
     if (call) return { candidates: Array.isArray(call.input?.candidates) ? call.input.candidates : [], visited };
     messages.push({ role: 'assistant', content: d.content });
-    if (d.stop_reason === 'pause_turn') continue;                 // long search; let it keep going
-    messages.push({ role: 'user', content: 'Now call submit_candidates with everything you found.' });
+    if (d.stop_reason === 'pause_turn') continue;               // long search; let it keep going
+    if (nudged) break;
+    messages.push({ role: 'user', content: 'Please call submit_candidates now with everything you found.' });
     nudged = true;
   }
-  throw Error('Claude did not return a result.');
+  // Last resort: turn its written findings into the JSON list.
+  const candidates = notes.join('').trim() ? await claudeJSON(system, [{ role: 'user', content: 'Convert these research notes into the candidate list. Include only productions the notes support.\n\n' + notes.join('\n').slice(0, 60000) }]) : [];
+  return { candidates, visited };
 }
 
 async function askOpenAI({ system, user, search, maxSearches }) {
