@@ -19,6 +19,12 @@ function gatherSourceURLs(output){
 function clean(raw,checkedAt=FRM.today()) {
  if(!raw||typeof raw!=='object')return null;const c={};
  for(const key of fields)c[key]=typeof raw[key]==='string'?raw[key].replace(/[\u0000-\u001f]/g,' ').trim().slice(0,1500):'';
+ const incomingCounty = FRM.norm(c.county);
+const countyEntry = Object.entries(FRM.counties).find(([key,label]) =>
+  [FRM.norm(key), FRM.norm(label), FRM.norm(label+' County')]
+  .includes(incomingCounty)
+);
+if(countyEntry)c.county=countyEntry[0];
  if(!c.title||!c.organization||!Object.hasOwn(FRM.counties,c.county)||!FRM.isURL(c.source_url))return null;
  if(!FRM.isURL(c.ticket_url))c.ticket_url=c.source_url;if(!FRM.isURL(c.artwork_url))c.artwork_url='';
  const dates=Array.isArray(raw.performances)?raw.performances.filter(x=>{try{FRM.parseDate(x);return true}catch{return false}}):[];
