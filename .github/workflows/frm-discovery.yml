@@ -61,6 +61,8 @@ jobs:
       - name: Scan for new shows and artwork
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          FRM_CLAUDE_MODEL: ${{ vars.FRM_CLAUDE_MODEL }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           FRM_DISCOVERY_MODEL: ${{ vars.FRM_DISCOVERY_MODEL }}
           FRM_DISCOVERY_MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || (github.event.schedule == '47 11 * * 1' && 'both' || 'watch') }}
