@@ -1,4 +1,4 @@
-name: FRM Discovery Duplicate Cleanup
+name: FRM Discovery Duplicate Cleanup v2
 
 on:
   push:
