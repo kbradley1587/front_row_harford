@@ -17,6 +17,8 @@ function createGithub(repo, token, fetcher=fetch) {
  async function ensureBranch(branch,base='main'){try{return await ref(branch)}catch(e){if(e.status!==404)throw e;const v=await ref(base);await api('POST','/git/refs',{ref:'refs/heads/'+branch,sha:v});return v}}
  async function readInbox(){try{const f=await getFile('frm-discovery-inbox.json','frm-discovery');if(!f.content)throw Error('Inbox file is too large; rerun a smaller scan.');return{data:JSON.parse(Buffer.from(f.content,'base64').toString('utf8')),sha:f.sha}}catch(e){if(e.status===404)return null;throw e}}
  async function writeInbox(data,sha,message){return putFile('frm-discovery-inbox.json','frm-discovery',JSON.stringify(data),sha,message)}
+ async function readJSON(path,ref){try{const f=await getFile(path,ref);if(!f.content)throw Error(path+' is too large to read.');return{data:JSON.parse(Buffer.from(f.content,'base64').toString('utf8')),sha:f.sha}}catch(e){if(e.status===404)return null;throw e}}
+ async function writeJSON(path,branch,data,sha,message){return putFile(path,branch,JSON.stringify(data,null,1),sha,message)}
  async function mainTree(){let head=await ref('main');let {tree}=await api('GET','/git/commits/'+head);let t=await api('GET','/git/trees/'+tree.sha+'?recursive=1');if(t.truncated)throw Error('GitHub file tree incomplete; publication stopped.');return{head,tree:tree.sha,files:t.tree.filter(x=>x.type==='blob')}}
  async function blob(sha){const b=await api('GET','/git/blobs/'+sha);return Buffer.from(b.content,'base64')}
  async function atomicPublish(state,files,message){
@@ -25,6 +27,6 @@ function createGithub(repo, token, fetcher=fetch) {
   // Never force push. A concurrent edit to main causes a conflict instead of being erased.
   await api('PATCH','/git/refs/heads/main',{sha:commit.sha,force:false});return commit.sha;
  }
- return{api,getFile,putFile,ref,ensureBranch,readInbox,writeInbox,mainTree,blob,atomicPublish};
+ return{api,getFile,putFile,ref,ensureBranch,readInbox,writeInbox,readJSON,writeJSON,mainTree,blob,atomicPublish};
 }
 module.exports={createGithub};
