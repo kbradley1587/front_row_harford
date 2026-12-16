@@ -1,0 +1,312 @@
+name: FRM Discovery Artwork Backfill
+on:
+  push:
+    branches:
+      - frm-discovery-integration
+    paths:
+      - .github/workflows/frm-discovery-artwork-backfill.yml
+permissions:
+  contents: write
+concurrency:
+  group: frm-discovery-scan
+  cancel-in-progress: false
+jobs:
+  artwork:
+    if: github.ref == 'refs/heads/frm-discovery-integration'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Find artwork references for the existing drafts only
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 -u - <<'PYTHON'
+          import base64, copy, http.client, ipaddress, json, os, re, socket, ssl, unicodedata
+          from html.parser import HTMLParser
+          from urllib.parse import urljoin, urlsplit, unquote
+          from urllib.robotparser import RobotFileParser
+          from urllib.request import Request, build_opener, HTTPRedirectHandler
+
+          IMAGE_HOSTS = {'static.wixstatic.com', 'booktixscarlet-cdn.s3.amazonaws.com',
+                         'images.squarespace-cdn.com', 'images.squarespace.com',
+                         'cdn.prod.website-files.com', 'uploads-ssl.webflow.com',
+                         'i0.wp.com', 'i1.wp.com', 'i2.wp.com'}
+          UA = 'FrontRowMaryland-Discovery/1.0 (public production artwork references)'
+          MAX_HTML = 5 * 1024 * 1024
+          MAX_IMAGE = 2 * 1024 * 1024
+          QUEUE_BRANCH = 'frm-discovery'
+          TEST_BRANCH = 'frm-discovery-integration'
+          BAD_ART = re.compile(r'\b(cast|director|directors|creative team|crew|rehearsal|headshot|sponsor|sponsors|season banner|season poster|auditions?|staff|background|fundraiser|gift card|donat(?:e|ion)|icon|favicon|placeholder)\b')
+
+          def norm(s):
+              s = unicodedata.normalize('NFKD', unquote(str(s or '')))
+              s = ''.join(c for c in s if not unicodedata.combining(c)).lower()
+              return re.sub(r'[^a-z0-9]+', ' ', s).strip()
+
+          def has_title(text, title):
+              t = norm(title)
+              if not t: return False
+              variants = [t]
+              words = t.split()
+              if len(words) >= 3 and words[0] in ('the', 'a', 'an'):
+                  variants.append(' '.join(words[1:]))
+              if t == 'les miserables': variants.append('les mis')
+              return any((' ' + x + ' ') in (' ' + norm(text) + ' ') for x in variants)
+
+          def public_url(value, base=''):
+              try:
+                  u = urlsplit(urljoin(base, value))
+                  if (u.scheme == 'https' and u.hostname and not u.username and not u.password
+                          and u.port in (None, 443) and len(u.geturl()) <= 3000
+                          and '.' in u.hostname and not u.hostname.endswith(('.local', '.internal', '.localhost'))):
+                      return u._replace(fragment='').geturl()
+              except (ValueError, TypeError):
+                  pass
+              return ''
+
+          def supported_image(url):
+              u = public_url(url)
+              return bool(u and urlsplit(u).hostname in IMAGE_HOSTS)
+
+          class PublicHTTPS(http.client.HTTPSConnection):
+              def connect(self):
+                  addresses = {a[4][0] for a in socket.getaddrinfo(self.host, 443, socket.AF_INET, socket.SOCK_STREAM)}
+                  if not addresses or any(not ipaddress.ip_address(a).is_global for a in addresses):
+                      raise ValueError('Non-public destination')
+                  self.sock = socket.create_connection((sorted(addresses)[0], 443), self.timeout)
+                  self.sock = self._context.wrap_socket(self.sock, server_hostname=self.host)
+
+          def request_public(url, method='GET', limit=MAX_HTML, redirects=3, image_only=False, obey_robots=False):
+              for _ in range(redirects + 1):
+                  url = public_url(url)
+                  if not url or (image_only and not supported_image(url)):
+                      raise ValueError('Unsupported URL')
+                  if obey_robots and not permitted(url):
+                      raise ValueError('Robots policy does not allow retrieval')
+                  u = urlsplit(url)
+                  con = PublicHTTPS(u.hostname, 443, timeout=8, context=ssl.create_default_context())
+                  try:
+                      con.request(method, (u.path or '/') + ('?' + u.query if u.query else ''), headers={
+                          'User-Agent': UA, 'Accept-Encoding': 'identity',
+                          'Accept': 'image/png,image/jpeg,image/webp' if image_only else 'text/html,text/plain,application/xhtml+xml'})
+                      r = con.getresponse()
+                      headers = {k.lower(): v for k, v in r.getheaders()}
+                      if r.status in (301, 302, 303, 307, 308):
+                          url = public_url(headers.get('location', ''), url)
+                          continue
+                      if method == 'HEAD' or r.status != 200:
+                          return url, r.status, headers, b''
+                      data = r.read(limit + 1)
+                      if len(data) > limit:
+                          raise ValueError('Response too large')
+                      return url, r.status, headers, data
+                  finally:
+                      con.close()
+              raise ValueError('Too many redirects')
+
+          robots_cache = {}
+          page_cache = {}
+
+          def permitted(url):
+              u = urlsplit(url)
+              origin = u.scheme + '://' + u.netloc
+              if origin not in robots_cache:
+                  try:
+                      _, status, _, body = request_public(origin + '/robots.txt', limit=256 * 1024)
+                      if status in (404, 410):
+                          robots_cache[origin] = True
+                      elif status == 200:
+                          rp = RobotFileParser()
+                          rp.parse(body.decode('utf-8', 'replace').splitlines())
+                          robots_cache[origin] = rp
+                      else:
+                          robots_cache[origin] = False
+                  except Exception:
+                      robots_cache[origin] = False
+              rule = robots_cache[origin]
+              return rule is True or (isinstance(rule, RobotFileParser) and rule.can_fetch(UA, url))
+
+          class Page(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True)
+                  self.images, self.links, self.meta, self.titles = [], [], {}, []
+                  self.title_depth = 0
+                  self.link = None
+                  self.visible = []
+                  self.hidden = 0
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if tag in ('script', 'style'): self.hidden += 1
+                  if tag in ('title', 'h1'): self.title_depth += 1
+                  if tag == 'meta':
+                      key = (a.get('property') or a.get('name') or '').lower()
+                      if key and a.get('content'): self.meta.setdefault(key, a['content'])
+                  if tag == 'img':
+                      label = ' '.join(str(a.get(k) or '') for k in ('alt', 'title', 'aria-label', 'data-image-name'))
+                      for k in ('data-src', 'src', 'data-lazy-src', 'data-original', 'data-image-url'):
+                          if a.get(k): self.images.append((a[k], label))
+                  if tag == 'a': self.link = [a.get('href') or '', []]
+              def handle_endtag(self, tag):
+                  if tag in ('script', 'style'): self.hidden = max(0, self.hidden - 1)
+                  if tag in ('title', 'h1'): self.title_depth = max(0, self.title_depth - 1)
+                  if tag == 'a' and self.link is not None:
+                      self.links.append((self.link[0], ' '.join(self.link[1])))
+                      self.link = None
+              def handle_data(self, data):
+                  if self.hidden: return
+                  if self.title_depth: self.titles.append(data)
+                  if self.link is not None: self.link[1].append(data)
+                  if len(self.visible) < 12000: self.visible.append(data)
+
+          def get_page(url):
+              url = public_url(url)
+              if not url: return None
+              if url in page_cache: return page_cache[url]
+              result = None
+              try:
+                  if permitted(url):
+                      final, status, h, body = request_public(url, obey_robots=True)
+                      if status == 200 and ('html' in h.get('content-type', '').lower()) and permitted(final):
+                          page = Page()
+                          page.feed(body.decode('utf-8', 'replace'))
+                          result = (final, page)
+              except Exception:
+                  pass
+              page_cache[url] = result
+              return result
+
+          def wix_variants(url):
+              u = urlsplit(url)
+              m = re.match(r'^(/media/[^/]+\.(?:png|jpe?g|webp))(?:/.*)?$', u.path, re.I)
+              if u.hostname == 'static.wixstatic.com' and m:
+                  original = u._replace(path=m.group(1), query='', fragment='').geturl()
+                  return list(dict.fromkeys([original, url]))
+              return [url]
+
+          def candidates_for(page, page_url, title):
+              p = urlsplit(page_url)
+              title_header = any(has_title(t, title) for t in [*page.titles, page.meta.get('og:title', ''), page.meta.get('twitter:title', '')])
+              booktix_event = (p.hostname == 'booktix.com' or p.hostname.endswith('.booktix.com')) and bool(re.fullmatch(r'/dept/[^/]+/e/[^/]+/?', p.path))
+              visible_title = has_title(' '.join(page.visible), title)
+              specific = title_header and (has_title(p.path, title) or booktix_event)
+              best = {}
+              for raw, label in page.images + [(page.meta.get('og:image', ''), ''), (page.meta.get('twitter:image', ''), '')]:
+                  if not raw: continue
+                  url = public_url(raw, page_url)
+                  if not url: continue
+                  u = urlsplit(url)
+                  evidence = label + ' ' + unquote(u.path)
+                  if BAD_ART.search(norm(evidence)): continue
+                  score = 0
+                  if has_title(label, title): score = 100
+                  elif has_title(u.path, title): score = 90
+                  elif booktix_event and (title_header or visible_title) and u.hostname == 'booktixscarlet-cdn.s3.amazonaws.com' and '/shows/' in u.path: score = 80
+                  elif specific and raw in (page.meta.get('og:image'), page.meta.get('twitter:image')) and re.search(r'\b(poster|production|show artwork)\b', norm(evidence)): score = 70
+                  if score:
+                      for variant in wix_variants(url):
+                          best[variant] = max(score, best.get(variant, 0))
+              return sorted(best.items(), key=lambda t: -t[1])
+
+          def related_pages(page, url, title):
+              host = urlsplit(url).hostname
+              links = []
+              for href, label in page.links:
+                  u = public_url(href, url)
+                  if not u or urlsplit(u).hostname != host or u == url: continue
+                  if has_title(label, title) or has_title(urlsplit(u).path, title):
+                      links.append(u)
+              return list(dict.fromkeys(links))[:3]
+
+          def image_ready(url):
+              if not supported_image(url): return False
+              try:
+                  if not permitted(url): return False
+                  final, status, h, _ = request_public(url, method='HEAD', image_only=True, redirects=0)
+                  mime = h.get('content-type', '').split(';')[0].lower()
+                  size = h.get('content-length', '')
+                  return status == 200 and final == url and mime in ('image/png','image/jpeg','image/webp') and (not size.isdigit() or int(size) <= MAX_IMAGE)
+              except Exception:
+                  return False
+
+          def find_artwork(c):
+              title = c.get('title', '')
+              sources = list(dict.fromkeys(x for x in (public_url(c.get('source_url') or ''), public_url(c.get('ticket_url') or '')) if x))
+              found, visited = [], set()
+              for source in sources:
+                  first = get_page(source)
+                  if not first: continue
+                  related = related_pages(first[1], first[0], title)
+                  for result in [*(get_page(x) for x in related), first]:
+                      if not result: continue
+                      url, page = result
+                      if url in visited: continue
+                      visited.add(url)
+                      for img, score in candidates_for(page, url, title):
+                          found.append((score, img, url))
+              found.sort(key=lambda item: -item[0])
+              checked = set()
+              for score, img, source in found:
+                  if img in checked: continue
+                  checked.add(img)
+                  if len(checked) > 8: break
+                  if image_ready(img): return img, source, 'ready'
+              if found: return '', '', 'matched image not retrievable by current Desk (host, size, robots or file type)'
+              return '', '', 'no sufficiently identified image on official pages'
+
+          class NoRedirect(HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs): return None
+
+          def github(method, body=None):
+              repo = os.environ['GITHUB_REPOSITORY']
+              if repo.lower() != 'kbradley1587/front_row_harford' or os.environ.get('GITHUB_REF_NAME') != TEST_BRANCH:
+                  raise RuntimeError('This backfill is limited to the FRM test branch.')
+              url = 'https://api.github.com/repos/' + repo + '/contents/frm-discovery-inbox.json'
+              if method == 'GET': url += '?ref=' + QUEUE_BRANCH
+              req = Request(url, method=method, data=None if body is None else json.dumps(body).encode(), headers={
+                  'Authorization': 'Bearer ' + os.environ['GITHUB_TOKEN'],
+                  'Accept': 'application/vnd.github+json',
+                  'Content-Type': 'application/json',
+                  'X-GitHub-Api-Version': '2022-11-28',
+                  'User-Agent': UA})
+              with build_opener(NoRedirect()).open(req, timeout=30) as r:
+                  return json.load(r)
+
+          def run():
+              current = github('GET')
+              raw = json.loads(base64.b64decode(current['content']))
+              updated = copy.deepcopy(raw)
+              records = updated['candidates']
+              counts = {'existing supported URL':0, 'new':0, 'unresolved':0, 'reviewed skipped':0}
+              for c in records:
+                  label = str(c.get('title','')).replace('\n',' ').replace('\r',' ')[:100] + ' | ' + str(c.get('organization','')).replace('\n',' ').replace('\r',' ')[:100]
+                  if c.get('status') != 'pending':
+                      counts['reviewed skipped'] += 1
+                      continue
+                  if supported_image(c.get('artwork_url','')):
+                      counts['existing supported URL'] += 1
+                      continue
+                  img, source, reason = find_artwork(c)
+                  if img:
+                      c['artwork_url'] = img
+                      c['artwork_source_url'] = source
+                      counts['new'] += 1
+                      print('[READY] ' + label + ' | ' + img, flush=True)
+                  else:
+                      counts['unresolved'] += 1
+                      print('[UNRESOLVED] ' + label + ' | ' + reason, flush=True)
+              if counts['new']:
+                  encoded = json.dumps(updated, ensure_ascii=False, separators=(',',':')).encode()
+                  if len(encoded) > 850000:
+                      raise RuntimeError('Inbox too large; no changes saved.')
+                  github('PUT', {
+                      'branch': QUEUE_BRANCH,
+                      'sha': current['sha'],
+                      'message': 'Find official artwork references for FRM drafts',
+                      'content': base64.b64encode(encoded).decode()
+                  })
+              print('Artwork backfill results: ' + json.dumps(counts), flush=True)
+              print('Total draft records: ' + str(len(records)) + '. No production files or images published.', flush=True)
+
+          if __name__ == '__main__':
+              run()
+          PYTHON
