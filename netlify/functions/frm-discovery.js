@@ -31,11 +31,39 @@ function sanitize(raw){
  if(!Array.isArray(raw.performances)||raw.performances.length>200||raw.performances.some(p=>typeof p!=='string'||p.length>30))throw error('Invalid performances.');
  c.performances=raw.performances.slice();return c;
 }
-function png(data){
- if(typeof data!=='string'||data.length>4000000||!/^data:image\/png;base64,[a-zA-Z0-9+/=]+$/.test(data))throw error('Export a valid PNG under 3 MB.');
- const b=Buffer.from(data.slice('data:image/png;base64,'.length),'base64');
- if(b.length<33||b.length>3000000||!b.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10]))||b.readUInt32BE(8)!==13||b.subarray(12,16).toString()!=='IHDR'||b.readUInt32BE(16)!==1100||b.readUInt32BE(20)!==660)throw error('Artwork must be an exact 1100 × 660 PNG.');
+// Listing artwork is an 1100 × 660 JPEG under 300 KB (the site standard is under 200 KB).
+function jpegSize(b){
+ if(b.length<4||b[0]!==0xFF||b[1]!==0xD8)return null;
+ let i=2;
+ while(i+9<b.length){
+  if(b[i]!==0xFF){i++;continue}
+  const marker=b[i+1];
+  if(marker===0xD8||marker===0x01||(marker>=0xD0&&marker<=0xD7)){i+=2;continue}
+  const len=b.readUInt16BE(i+2);
+  if([0xC0,0xC1,0xC2,0xC3,0xC5,0xC6,0xC7,0xC9,0xCA,0xCB,0xCD,0xCE,0xCF].includes(marker))return{height:b.readUInt16BE(i+5),width:b.readUInt16BE(i+7)};
+  i+=2+len;
+ }
+ return null;
+}
+function checkJpeg(b){
+ const size=jpegSize(b);
+ if(!size||size.width!==1100||size.height!==660)throw error('Artwork must be an 1100 × 660 JPEG.');
+ if(b.length>300*1024)throw error('Artwork is over 300 KB. Try a smaller image.');
  return b;
+}
+function jpegFromDataURL(data){
+ if(typeof data!=='string'||data.length>600000||!/^data:image\/jpeg;base64,[a-zA-Z0-9+/=]+$/.test(data))throw error('Send the artwork as a JPEG under 300 KB.');
+ return checkJpeg(Buffer.from(data.slice('data:image/jpeg;base64,'.length),'base64'));
+}
+async function listingArtwork(gh,c,body){
+ if(body.artworkMode==='prepared'){
+  if(!c.prepared_art_path||c.prepared_art_path!=='frm-discovery-artwork/'+c.id+'.jpg')throw error('No prepared artwork for this draft. Use the title card or upload an image.');
+  const f=await gh.getFile(c.prepared_art_path,branch);
+  if(!f.content)throw error('Prepared artwork is unavailable. Use the title card or upload an image.',422);
+  return checkJpeg(Buffer.from(f.content,'base64'));
+ }
+ if(body.artworkMode==='upload'||body.artworkMode==='placeholder')return jpegFromDataURL(body.artwork);
+ throw error('Choose the found artwork, an uploaded image, or the FRM title card.');
 }
 function makeHandler({env=process.env,githubFactory=createGithub}={}){
  return async(event,context)=>{
@@ -52,15 +80,15 @@ function makeHandler({env=process.env,githubFactory=createGithub}={}){
     const art=event.queryStringParameters?.art;
     if(art){
      if(!/^[0-9a-f]{24}$/.test(art))return reply(400,{error:'Invalid artwork ID.'});
-     const c=inbox.data.candidates.find(x=>x.id===art&&x.prepared_art_path==='frm-discovery-artwork/'+art+'.png');if(!c)return reply(404,{error:'No authorized prepared artwork for this draft.'});
+     const c=inbox.data.candidates.find(x=>x.id===art&&x.prepared_art_path==='frm-discovery-artwork/'+art+'.jpg');if(!c)return reply(404,{error:'No prepared artwork for this draft.'});
      const f=await gh.getFile(c.prepared_art_path,branch);if(!f.content)return reply(422,{error:'Artwork is unavailable.'});
-     return reply(200,{artwork:'data:image/png;base64,'+f.content.replace(/\s/g,'')});
+     return reply(200,{artwork:'data:image/jpeg;base64,'+f.content.replace(/\s/g,'')});
     }
     return reply(200,{...inbox.data,publishEnabled:isEnabled});
    }
    if(event.httpMethod!=='POST')return reply(405,{error:'Method not allowed.'});
    if(!String(event.headers?.['content-type']||event.headers?.['Content-Type']||'').startsWith('application/json'))return reply(415,{error:'JSON required.'});
-   if(event.isBase64Encoded||!event.body||event.body.length>4200000)return reply(413,{error:'Request too large.'});
+   if(event.isBase64Encoded||!event.body||event.body.length>700000)return reply(413,{error:'Request too large.'});
    let body;try{body=JSON.parse(event.body)}catch{return reply(400,{error:'Invalid JSON.'})}
    if(!/^[0-9a-f]{24}$/.test(body.id||''))return reply(400,{error:'Invalid draft ID.'});
    const old=inbox.data.candidates.find(x=>x.id===body.id);if(!old||old.status!=='pending')return reply(409,{error:'Draft is no longer pending. Refresh the inbox.'});
@@ -68,11 +96,10 @@ function makeHandler({env=process.env,githubFactory=createGithub}={}){
     old.status='rejected';old.reviewed_at=new Date().toISOString();await gh.writeInbox(inbox.data,inbox.sha,'Reject FRM discovery draft');return reply(200,{status:'rejected'});
    }
    if(!['validate','publish'].includes(body.operation))return reply(400,{error:'Unknown review action.'});
-   const c=sanitize(body.draft);const image=png(body.artwork);if(!['placeholder','authorized'].includes(body.artworkMode))return reply(400,{error:'Choose the FRM title card or confirm authorized artwork.'});
-   if(body.artworkMode==='authorized'&&body.artworkRightsConfirmed!==true)return reply(400,{error:'Confirm artwork permission before publishing.'});
+   const c=sanitize(body.draft);const image=await listingArtwork(gh,old,body);
    const state=await gh.mainTree(),baseline=await currentBaseline(gh,state,inbox.data.baseline),errors=FRM.validate(c,baseline);
    if(errors.length)return reply(422,{error:errors.join(' ')});
-   const name=FRM.fileName(c),imagePath='images/frm-discovery-'+name+'.png',showPath='_data/shows/'+name+'.md';
+   const name=FRM.fileName(c),imagePath='images/'+name+'.jpg',showPath='_data/shows/'+name+'.md';
    if(state.files.some(x=>x.path===imagePath||x.path===showPath))return reply(409,{error:'A production or artwork file with this name already exists. No files changed.'});
    let md;try{md=FRM.markdown(c,'/'+imagePath)}catch(e){return reply(422,{error:e.message})}
    if(body.operation==='validate'||!isEnabled) return reply(200,{status:'validated',message:'Valid draft, no publication performed.',showPath,imagePath});
@@ -83,4 +110,4 @@ function makeHandler({env=process.env,githubFactory=createGithub}={}){
   }catch(e){const status=e.status===401||e.status===403?502:e.status===409||e.status===422?409:e.status===503?503:e.status===400?400:502;return reply(status,{error:e.status===401||e.status===403?'GitHub rejected server credentials. Verify Netlify token permissions.':e.message||'Discovery request failed.'})}
  };
 }
-exports.handler=makeHandler();exports.makeHandler=makeHandler;exports.currentBaseline=currentBaseline;exports.parseChangedShow=parseChangedShow;exports.png=png;
+exports.handler=makeHandler();exports.makeHandler=makeHandler;exports.currentBaseline=currentBaseline;exports.parseChangedShow=parseChangedShow;exports.checkJpeg=checkJpeg;
