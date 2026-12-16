@@ -3,6 +3,25 @@ const logo='/Front%20Row%20Logo%20v5.jpg', el=id=>document.getElementById(id), E
 el('brand').src=logo;
 let records=[],baseline=[],selected=null,filter='pending',publishEnabled=false,busy=false,identityUser=null;
 const endpoint='/.netlify/functions/frm-discovery';
+const sourceImageEndpoint='/.netlify/functions/frm-discovery-art';
+const imageHosts=new Set(['static.wixstatic.com','booktixscarlet-cdn.s3.amazonaws.com','images.squarespace-cdn.com','images.squarespace.com','cdn.prod.website-files.com','uploads-ssl.webflow.com','i0.wp.com','i1.wp.com','i2.wp.com']);
+function officialImageURL(c){
+ try{const u=new URL(c.artwork_url);return u.protocol==='https:'&&!u.username&&!u.password&&(!u.port||u.port==='443')&&imageHosts.has(u.hostname)?u.href:''}catch{return ''}
+}
+async function useOfficialArtwork(c){
+ if(c.artLoading)return;
+ if(!confirm('Confirm FRM has permission from the appropriate rights holder to retrieve, resize and publish this specific production artwork, including any source-site restrictions. Public access alone is not permission.'))return;
+ c.artLoading=true;renderDetail();
+ try{
+  const user=window.netlifyIdentity?.currentUser();if(!user)throw Error('Sign in first.');
+  const jwt=await user.jwt();
+  const r=await fetch(sourceImageEndpoint,{method:'POST',headers:{Authorization:'Bearer '+jwt,'Content-Type':'application/json'},body:JSON.stringify({id:c.id,artworkRightsConfirmed:true}),cache:'no-store'});
+  let data;try{data=await r.json()}catch{throw Error('Artwork function unavailable. Confirm it deployed successfully.')}
+  if(!r.ok)throw Error(data.error||'Artwork could not be retrieved.');
+  c.artData=await formatImage(data.artwork);c.artMode='authorized';c.artChoiceMade=true;
+  msg('Official artwork retrieved and formatted to 1100 × 660. Review it before approving.');
+ }catch(e){msg(e.message,true)}finally{c.artLoading=false;if(current()?.id===c.id)renderDetail()}
+}
 function button(text,cls,fn){let b=E('button',cls,text);b.type='button';b.addEventListener('click',fn);return b;}
 function link(label,url){let a=E('a','',label);if(FRM.isURL(url)){a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.referrerPolicy='no-referrer';}return a;}
 function msg(text,warn=false){const x=el('app-message');x.textContent=text;x.className='notice'+(warn?' warn':'')}
@@ -16,7 +35,7 @@ async function api(method='GET',body,query=''){
 }
 async function load(){
  if(busy)return;busy=true;el('refresh').disabled=true;el('mode').textContent='LOADING';
- try{let data=await api();records=(data.candidates||[]).map(c=>({...c,artMode:'placeholder'}));baseline=data.baseline||[];publishEnabled=!!data.publishEnabled;
+ try{let data=await api();records=(data.candidates||[]).map(c=>({...c,artMode:officialImageURL(c)?'source':'placeholder'}));baseline=data.baseline||[];publishEnabled=!!data.publishEnabled;
  selected=records.find(c=>c.id===selected)?.id||records.find(c=>c.status==='pending')?.id||records[0]?.id||null;
  el('mode').textContent=publishEnabled?'LIVE APPROVAL REQUIRED':'TEST MODE · NO PUBLISHING';el('list-note').textContent=data.checked_at?'Last checked '+new Date(data.checked_at).toLocaleString():'No discovery run yet';
  msg(data.setup|| (publishEnabled?'Live mode. Review details; publishing creates a single GitHub commit.':'Safe test mode. Validate drafts without changing the public site.'));
@@ -25,12 +44,12 @@ async function load(){
 }
 async function loadArt(c){
  if(!c.prepared_art_path||c.artLoading||c.preparedArtData||c.artFailed)return;
- c.artLoading=true;try{let d=await api('GET',null,'?art='+encodeURIComponent(c.id));c.preparedArtData=d.artwork;c.artMode='preview';if(current()?.id===c.id)renderDetail();}catch(e){c.artFailed=true;if(current()?.id===c.id)renderDetail()}finally{c.artLoading=false}
+ c.artLoading=true;try{let d=await api('GET',null,'?art='+encodeURIComponent(c.id));c.preparedArtData=d.artwork;if(!c.artChoiceMade)c.artMode='preview';}catch(e){c.artFailed=true}finally{c.artLoading=false;if(current()?.id===c.id)renderDetail()}
 }
 function field(parent,c,key,label,opts,wide=false){let wrap=E('div','field'+(wide?' span':'')),l=E('label','',label),i=opts?E('select'):E('input');i.id='field-'+key;l.htmlFor=i.id;if(opts){for(let [v,t] of opts){let o=E('option','',t);o.value=v;i.append(o)}}i.value=c[key]||'';i.disabled=c.status!=='pending';i.addEventListener('input',()=>{c[key]=i.value;renderQueue();updatePoster(c);updateStatus(c);});wrap.append(l,i);parent.append(wrap);}
 function renderStats(){el('found').textContent=records.length;el('pending').textContent=records.filter(c=>c.status==='pending').length;el('approved').textContent=records.filter(c=>c.status==='published').length;el('baseline').textContent=baseline.length}
 function renderQueue(){let tabs=el('tabs');tabs.replaceChildren();for(const t of ['pending','published','rejected','all'])tabs.append(button(t[0].toUpperCase()+t.slice(1),t===filter?'active':'',()=>{filter=t;const v=records.filter(c=>filter==='all'||c.status===filter);if(!v.some(c=>c.id===selected))selected=v[0]?.id||null;render()}));let list=el('queue');list.replaceChildren();let visible=records.filter(c=>filter==='all'||c.status===filter);if(!visible.length){list.append(E('div','empty','No drafts in this view.'));return}for(const c of visible){let b=button('','draft'+(c.id===selected?' selected':''),()=>{selected=c.id;render()});b.append(E('b','',c.title),E('small','',c.organization+' • '+(FRM.counties[c.county]||c.county)),E('span','tag status-'+c.status,status(c)));list.append(b)}}
-function updatePoster(c){if(!el('poster'))return;let p=el('poster');p.replaceChildren();if((c.artMode==='authorized'&&c.artData)||(c.artMode==='preview'&&c.preparedArtData)){let im=E('img');im.src=c.artMode==='preview'?c.preparedArtData:c.artData;im.alt='Prepared promotional artwork';p.append(im)}else{let im=E('img','minilogo');im.src=logo;im.alt='FRM';p.append(im,E('div','poster-title',c.title),E('div','poster-org',c.organization),E('div','poster-org','FRONT ROW MARYLAND'))}}
+function updatePoster(c){if(!el('poster'))return;let p=el('poster');p.replaceChildren();if((c.artMode==='authorized'&&c.artData)||(c.artMode==='preview'&&c.preparedArtData)){let im=E('img');im.src=c.artMode==='preview'?c.preparedArtData:c.artData;im.alt='Prepared promotional artwork';p.append(im)}else if(c.artMode==='source'&&officialImageURL(c)&&!c.sourcePreviewFailed){let im=E('img');im.src=officialImageURL(c);im.referrerPolicy='no-referrer';im.alt='Official source image preview — permission required before reuse';im.onerror=()=>{c.sourcePreviewFailed=true;if(current()?.id===c.id)renderDetail()};p.append(im)}else{let im=E('img','minilogo');im.src=logo;im.alt='FRM';p.append(im,E('div','poster-title',c.title),E('div','poster-org',c.organization),E('div','poster-org','FRONT ROW MARYLAND'))}}
 function updateStatus(c){let v=el('dup-message');if(v){let du=FRM.duplicate(c,baseline);v.className='notice'+(du.length?' warn':'');v.textContent=du.length?'Possible duplicate: '+du.map(x=>x.title+' • '+x.organization+' • '+x.show_year).join('; '):'No matching title/producer or title/venue in last scan. Latest main is checked again before publication.'}}
 function perfEditor(c,container){container.replaceChildren();c.performances.forEach((s,i)=>{let wrap=E('div','performance'),d=E('input'),t=E('input');d.type='date';t.type='time';d.setAttribute('aria-label','Performance '+(i+1)+' date');t.setAttribute('aria-label','Performance '+(i+1)+' time');d.value=s?.split('T')[0]||'';t.value=s?.split('T')[1]||'';d.disabled=t.disabled=c.status!=='pending';const change=()=>{c.performances[i]=d.value+'T'+t.value;updateStatus(c)};d.addEventListener('change',change);t.addEventListener('change',change);let rm=button('×','danger',()=>{c.performances.splice(i,1);perfEditor(c,container);updateStatus(c)});rm.disabled=c.status!=='pending';rm.setAttribute('aria-label','Remove performance '+(i+1));wrap.append(d,t,rm);container.append(wrap)});if(c.status==='pending')container.append(button('+ Add performance','',()=>{c.performances.push('T');perfEditor(c,container);updateStatus(c)}))}
 async function canvasData(canvas){return canvas.toDataURL('image/png')}
@@ -43,7 +62,7 @@ async function review(c,op,buttonEl){
  if(busy)return;const err=el('errors');err.textContent='';
  if(op==='reject'&&!confirm('Reject this discovery draft? It will be remembered in the inbox.'))return;
  if(op!=='reject'){
-  let errs=FRM.validate(c,baseline);if(c.artMode==='preview')errs.push('Confirm prepared artwork permission or select the FRM title card.');if(errs.length){err.textContent=errs.join(' ');return}
+  let errs=FRM.validate(c,baseline);if(c.artMode==='preview'||c.artMode==='source')errs.push('Confirm official artwork permission and prepare it, or select the FRM title card.');if(c.artLoading)errs.push('Wait for artwork preparation to finish.');if(errs.length){err.textContent=errs.join(' ');return}
   if(op==='publish'&&!confirm('Publish '+c.title+' to Front Row Maryland? This creates a commit on main and starts the normal Netlify deploy.'))return;
  }
  busy=true;buttonEl.disabled=true;msg('Working…');
@@ -59,13 +78,18 @@ async function review(c,op,buttonEl){
 }
 function renderDetail(){const root=el('detail');root.replaceChildren();let c=current();if(!c){root.append(E('div','empty','Select a discovered show.'));return}
  let editor=E('div','editor'),top=E('div','editor-top'),title=E('div');title.append(E('h3','',c.title),E('p','',c.organization+' · '+(c.checked_at||'')));top.append(title,E('span','tag status-'+c.status,status(c)));editor.append(top);let dup=E('div','notice');dup.id='dup-message';editor.append(dup);
- let stage=E('div','stage'),preview=E('div','preview'),poster=E('div','poster');poster.id='poster';let meta=E('div','art-meta');meta.append(E('b','','Listing artwork'),E('small','',c.artMode==='preview'?'Authorized-source artwork already prepared at 1100 × 660 px. Review before using.':c.artMode==='authorized'?'Prepared authorized artwork, 1100 × 660 px.':'FRM branded title card, 1100 × 660 px. Official artwork needs permission.'));
- if(c.artLoading)meta.append(E('small','','Loading prepared artwork…'));if(c.artFailed)meta.append(E('small','','Prepared image unavailable; title card remains.'));
+ let stage=E('div','stage'),preview=E('div','preview'),poster=E('div','poster');poster.id='poster';let meta=E('div','art-meta');meta.append(E('b','','Listing artwork'),E('small','',c.artMode==='preview'?'Authorized-source artwork already prepared at 1100 × 660 px. Review before using.':c.artMode==='authorized'?'Prepared authorized artwork, 1100 × 660 px.':c.artMode==='source'?(c.sourcePreviewFailed?'Source preview could not be displayed. Try Use official artwork or choose the FRM title card.':'Official source artwork preview. It will be formatted to 1100 × 660 after your permission confirmation.'):'FRM branded title card, 1100 × 660 px. Official artwork needs permission.'));
+ if(c.artLoading)meta.append(E('small','','Preparing artwork…'));if(c.artFailed)meta.append(E('small','','Prepared image unavailable; title card remains.'));
  if(c.artwork_url)meta.append(link('View source artwork in original page',c.artwork_url));
  if(c.status==='pending'){
-  if(c.preparedArtData)meta.append(button(c.artMode==='preview'?'Use prepared artwork':'Preview prepared artwork','',async()=>{if(c.artMode==='preview'){if(!confirm('Confirm FRM has permission to reuse this artwork.'))return;c.artData=await formatImage(c.preparedArtData);c.artMode='authorized'}else{c.artMode='preview'}renderDetail()}));
-  const file=E('input');file.type='file';file.accept='image/png,image/jpeg,image/webp';file.hidden=true;file.addEventListener('change',async()=>{let f=file.files[0];if(!f)return;if(!['image/png','image/jpeg','image/webp'].includes(f.type)||f.size>8*1024*1024){alert('Choose a PNG, JPEG or WebP under 8 MB.');return}if(!confirm('Confirm you have permission to publish this source artwork on FRM.'))return;const reader=new FileReader();reader.onload=async()=>{try{c.artData=await formatImage(reader.result);c.artMode='authorized';renderDetail()}catch(e){msg(e.message,true)}};reader.readAsDataURL(f)});
-  meta.append(file,button('Attach authorized artwork','',()=>file.click()),button('Use FRM title card','',()=>{c.artMode='placeholder';delete c.artData;renderDetail()}));
+  if(officialImageURL(c)&&!c.preparedArtData&&c.artMode!=='authorized'){
+   const use=button(c.artLoading?'Preparing official artwork…':'Use official artwork','gold',()=>useOfficialArtwork(c));use.disabled=!!c.artLoading;meta.append(use);
+  }else if(c.artwork_url&&!officialImageURL(c)&&!c.preparedArtData){
+   meta.append(E('small','','Automatic downloading is not yet available for this image host.'));
+  }
+  if(c.preparedArtData)meta.append(button(c.artMode==='preview'?'Use prepared artwork':'Preview prepared artwork','',async()=>{if(c.artMode==='preview'){if(!confirm('Confirm FRM has permission to reuse this artwork.'))return;c.artData=await formatImage(c.preparedArtData);c.artMode='authorized';c.artChoiceMade=true}else{c.artMode='preview';c.artChoiceMade=true}renderDetail()}));
+  const file=E('input');file.type='file';file.accept='image/png,image/jpeg,image/webp';file.hidden=true;file.addEventListener('change',async()=>{let f=file.files[0];if(!f)return;if(!['image/png','image/jpeg','image/webp'].includes(f.type)||f.size>8*1024*1024){alert('Choose a PNG, JPEG or WebP under 8 MB.');return}if(!confirm('Confirm you have permission to publish this source artwork on FRM.'))return;const reader=new FileReader();reader.onload=async()=>{try{c.artData=await formatImage(reader.result);c.artMode='authorized';c.artChoiceMade=true;renderDetail()}catch(e){msg(e.message,true)}};reader.readAsDataURL(f)});
+  meta.append(file,button('Attach authorized artwork','',()=>file.click()),button('Use FRM title card','',()=>{c.artMode='placeholder';c.artChoiceMade=true;delete c.artData;renderDetail()}));
  }
  preview.append(poster,meta);stage.append(preview);
  let fields=E('div','fields');field(fields,c,'title','Show title',null,true);field(fields,c,'organization','Producing organization',null,true);field(fields,c,'venue','Venue',null,true);field(fields,c,'city','City');field(fields,c,'county','County',[['','Select county'],...Object.entries(FRM.counties)]);field(fields,c,'genre','Genre',[['','Not announced'],...FRM.genres.map(x=>[x,x])]);field(fields,c,'season','Season',[['','Select season'],...FRM.seasons.map(x=>[x,x])]);field(fields,c,'audience','Audience',[['','Not announced'],['family','Family friendly'],['teen','PG-13 / teen'],['adult','Adult']],true);field(fields,c,'price','Price and sale information',null,true);field(fields,c,'ticket_url','Ticket / details link',null,true);field(fields,c,'source_url','Official source link',null,true);stage.append(fields);editor.append(stage);
