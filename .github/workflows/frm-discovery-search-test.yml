@@ -72,7 +72,7 @@ jobs:
             throw Error('Test county restriction failed');
           }
 
-          fs.writeFileSync(file, code);
+          fs.writeFileSync(file, code.replace('Search upcoming school, youth, college community and community theater stage productions in Maryland:', 'Search upcoming 2027 school and community theater productions. Start by checking www.silhouettestages.com and hcpss.booktix.com. Exclude past performances. Maryland counties:'));
           JS
 
       - name: Search official theater announcements
