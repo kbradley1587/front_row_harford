@@ -1,0 +1,66 @@
+name: FRM Discovery Live Search Test
+
+on:
+  push:
+    branches:
+      - frm-discovery-integration
+    paths:
+      - .github/workflows/frm-discovery-search-test.yml
+
+permissions:
+  contents: write
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - run: pip install pillow
+
+      - name: Limit test to Howard County
+        run: |
+          node - <<'JS'
+          const fs = require('fs');
+          const file = 'scripts/frm-discovery-scan.js';
+          let code = fs.readFileSync(file, 'utf8');
+
+          code = code.replace(
+            /^const groups=.*;$/m,
+            "const groups=[['howard']];"
+          );
+
+          code = code.replace(
+            'max_tool_calls:12,max_output_tokens:6500',
+            'max_tool_calls:6,max_output_tokens:5000'
+          );
+
+          code = code.replace(
+            'const d=await response.json();',
+            'const d=await response.json();console.log("API usage: "+JSON.stringify(d.usage||{}));'
+          );
+
+          if (!code.includes("const groups=[['howard']];")) {
+            throw Error('Test county restriction failed');
+          }
+
+          fs.writeFileSync(file, code);
+          JS
+
+      - name: Search official theater announcements
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OPENAI_API_KEY: ${{ secrets.FRM_DISCOVERY_TEST_API_KEY }}
+          FRM_DISCOVERY_MODEL: gpt-5.4-mini
+          FRM_DISCOVERY_MODE: discover
+        run: node scripts/frm-discovery-scan.js
