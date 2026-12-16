@@ -16,8 +16,9 @@
 #
 # Turn the schedule on:  Settings → Secrets and variables → Actions → Variables →
 #                        FRM_DISCOVERY_ENABLED = true
-# Required secret:       OPENAI_API_KEY
-# Optional variable:     FRM_DISCOVERY_MODEL
+# Required secret:       ANTHROPIC_API_KEY   (Claude reads the pages and searches the web)
+# Optional variable:     FRM_CLAUDE_MODEL    (default claude-sonnet-5-5)
+# (OPENAI_API_KEY still works as a fallback if no Anthropic key is set.)
 
 name: FRM Discovery
 
@@ -61,6 +62,8 @@ jobs:
       - name: Scan for new shows and artwork
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          FRM_CLAUDE_MODEL: ${{ vars.FRM_CLAUDE_MODEL }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           FRM_DISCOVERY_MODEL: ${{ vars.FRM_DISCOVERY_MODEL }}
           FRM_DISCOVERY_MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || (github.event.schedule == '47 11 * * 1' && 'both' || 'watch') }}
