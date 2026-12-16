@@ -105,8 +105,17 @@ function field(parent, c, key, label, opts, wide = false) {
   i.id = 'field-' + key; l.htmlFor = i.id;
   if (opts) for (const [v, t] of opts) { const o = E('option', '', t); o.value = v; i.append(o); }
   i.value = c[key] || ''; i.disabled = c.status !== 'pending';
+  let head = l, open = null;
+  if (key.endsWith('_url')) {
+    // Link fields get a clickable "Open" link that follows whatever is in the box.
+    head = E('div', 'field-head'); open = E('a', 'open-link', 'Open ↗');
+    open.target = '_blank'; open.rel = 'noopener noreferrer'; open.referrerPolicy = 'no-referrer';
+    const sync = () => { if (FRM.isURL(i.value.trim())) { open.href = i.value.trim(); open.hidden = false; } else { open.removeAttribute('href'); open.hidden = true; } };
+    sync(); i.addEventListener('input', sync);
+    head.append(l, open);
+  }
   i.addEventListener('input', () => { c[key] = i.value; renderQueue(); updatePoster(c); updateDuplicate(c); });
-  wrap.append(l, i); parent.append(wrap);
+  wrap.append(head, i); parent.append(wrap);
 }
 function renderStats() {
   el('found').textContent = records.length;
