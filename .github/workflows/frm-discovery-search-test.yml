@@ -28,7 +28,7 @@ jobs:
 
       - run: pip install pillow
 
-      - name: Limit test to Howard County
+      - name: Configure diagnostic search
         run: |
           node - <<'JS'
           const fs = require('fs');
@@ -48,6 +48,24 @@ jobs:
           code = code.replace(
             'const d=await response.json();',
             'const d=await response.json();console.log("API usage: "+JSON.stringify(d.usage||{}));'
+          );
+
+          code = code.replace(
+            'const cs=parsed.candidates.map(c=>clean(c))',
+            `console.log('Sources retrieved: '+seen.size);
+             console.log('Candidates returned: '+parsed.candidates.length);
+             console.log('Candidate details: '+JSON.stringify(
+               parsed.candidates.map(c=>({
+                 title:c.title,
+                 organization:c.organization,
+                 county:c.county,
+                 source:c.source_url,
+                 validFields:!!clean(c),
+                 sourceMatched:seen.has(urlKey(c.source_url))
+               }))
+             ));
+             console.log('Retrieved URLs: '+JSON.stringify([...seen]));
+             const cs=parsed.candidates.map(c=>clean(c))`
           );
 
           if (!code.includes("const groups=[['howard']];")) {
