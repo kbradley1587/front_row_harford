@@ -1,4 +1,4 @@
-name: FRM Discovery Test Seed
+name: FRM Discovery Duplicate Cleanup
 
 on:
   push:
