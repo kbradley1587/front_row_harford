@@ -1,0 +1,80 @@
+name: FRM Statewide Discovery Test
+
+on:
+  push:
+    branches:
+      - frm-discovery-integration
+    paths:
+      - .github/workflows/frm-discovery-statewide-test.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: frm-discovery-scan
+  cancel-in-progress: false
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - run: pip install pillow
+
+      - name: Load latest published listings
+        run: |
+          git fetch --depth=1 origin main:refs/remotes/origin/main
+          git restore --source=origin/main --worktree -- _data/shows
+
+      - name: Configure statewide search
+        run: |
+          node - <<'JS'
+          const fs = require('fs');
+          const file = 'scripts/frm-discovery-scan.js';
+          let code = fs.readFileSync(file, 'utf8');
+
+          code = code.replace(
+            /^const groups=.*;$/m,
+            'const groups=Object.keys(FRM.counties).map(key=>[key]);'
+          );
+
+          code = code.replace(
+            'max_tool_calls:12,max_output_tokens:6500',
+            'max_tool_calls:6,max_output_tokens:5000'
+          );
+
+          code = code.replace(
+            'Search upcoming school, youth, college community and community theater stage productions in Maryland:',
+            'Search upcoming school and community theater productions. Check official theater websites, school drama pages and ticketing platforms. Open individual event pages and copy the exact show title. Exclude past performances. Search Maryland jurisdiction:'
+          );
+
+          code = code.replace(
+            'const d=await response.json();',
+            'const d=await response.json();console.log("API usage: "+JSON.stringify(d.usage||{}));'
+          );
+
+          if (!code.includes('Object.keys(FRM.counties).map(key=>[key])')) {
+            throw Error('Statewide configuration failed');
+          }
+
+          fs.writeFileSync(file, code);
+          JS
+
+      - name: Discover productions statewide
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OPENAI_API_KEY: ${{ secrets.FRM_DISCOVERY_TEST_API_KEY }}
+          FRM_DISCOVERY_MODEL: gpt-5.4-mini
+          FRM_DISCOVERY_MODE: discover
+        run: node scripts/frm-discovery-scan.js
