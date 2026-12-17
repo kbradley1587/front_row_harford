@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17T15:06:43.844Z",
+ "updated_at": "2026-12-17T17:21:58.934Z",
  "pages": {
   "https://www.potomacplaymakers.org/events": {
    "url": "https://www.potomacplaymakers.org/events/",
@@ -8,7 +8,7 @@
    "county": "washington",
    "venue": "Potomac Playmakers Performing Arts Center",
    "city": "Hagerstown",
-   "last_checked": "2026-12-17T14:58:50.162Z",
+   "last_checked": "2026-12-17T17:13:08.291Z",
    "fingerprint": "29a9b62636952b075f47521bccbf396959a6f44dda71824006ee2c55d18199ab",
    "last_result": "unchanged",
    "last_changed": "2026-12-16T18:40:10.322Z"
@@ -20,7 +20,7 @@
    "county": "washington",
    "venue": "Potomac Playmakers Performing Arts Center",
    "city": "Hagerstown",
-   "last_checked": "2026-12-17T14:58:54.127Z",
+   "last_checked": "2026-12-17T17:13:11.669Z",
    "fingerprint": "f1a14af6e07cfa858e3486255199bcce4119785c282283e70d623e28d033be52",
    "last_result": "unchanged",
    "last_changed": "2026-12-16T18:40:36.644Z"
@@ -32,10 +32,10 @@
    "county": "montgomery",
    "venue": "F. Scott Fitzgerald Theatre",
    "city": "Rockville",
-   "last_checked": "2026-12-17T14:59:09.488Z",
-   "fingerprint": "62e4930bd981248aabdc6fdaadcd00b4ecd14579c0942871bd0545d49667607a",
-   "last_result": "HTTP 403",
-   "last_changed": "2026-12-16T18:41:08.309Z"
+   "last_checked": "2026-12-17T17:13:27.237Z",
+   "fingerprint": "0da0a721e73e397743b02253d018a1de3d438d8fd83af6f3d24f0cb0ccd97846",
+   "last_result": "1 production(s) on page",
+   "last_changed": "2026-12-17T17:13:27.237Z"
   },
   "https://fscottfitzgerald.showare.com/eventperformances.asp?evt=261": {
    "url": "https://fscottfitzgerald.showare.com/eventperformances.asp?evt=261",
@@ -44,7 +44,7 @@
    "county": "montgomery",
    "venue": "F. Scott Fitzgerald Theatre",
    "city": "Rockville",
-   "last_checked": "2026-12-17T14:59:09.862Z",
+   "last_checked": "2026-12-17T17:13:33.413Z",
    "fingerprint": "b1a5257f72efccaed9716cbb72cfcb1ac33b9d2bdb42df48a34fb181790ec063",
    "last_result": "unchanged",
    "last_changed": "2026-12-16T18:41:17.770Z"
@@ -56,7 +56,7 @@
    "county": "carroll",
    "venue": "WMC Alumni Hall",
    "city": "Westminster",
-   "last_checked": "2026-12-17T14:59:10.752Z",
+   "last_checked": "2026-12-17T17:13:34.132Z",
    "fingerprint": "fb0228b9677bd833ee5bbf7b16fb8d2f5a588ba35b377fa19df91417df7aa1cd",
    "last_result": "unchanged",
    "last_changed": "2026-12-16T18:41:25.300Z"
@@ -68,7 +68,7 @@
    "county": "baltimore-city",
    "venue": "Mark K. Joseph Theatre, Baltimore School for the Arts",
    "city": "Baltimore",
-   "last_checked": "2026-12-17T14:59:11.446Z",
+   "last_checked": "2026-12-17T17:13:35.270Z",
    "last_result": "HTTP 404"
   },
   "https://columbiaorchestra.org/season": {
@@ -78,7 +78,7 @@
    "county": "howard",
    "venue": "Jim Rouse Theatre",
    "city": "Columbia",
-   "last_checked": "2026-12-17T14:59:12.838Z",
+   "last_checked": "2026-12-17T17:13:36.192Z",
    "fingerprint": "cf3eee154d3e23a48003ea9016954cf8b4a86c18de2a4c2e289053f26084b19c",
    "last_result": "unchanged",
    "last_changed": "2026-12-16T18:41:37.028Z"
@@ -90,7 +90,7 @@
    "county": "baltimore-city",
    "venue": "Vagabond Players",
    "city": "Baltimore",
-   "last_checked": "2026-12-17T14:59:13.900Z",
+   "last_checked": "2026-12-17T17:13:37.177Z",
    "fingerprint": "5fbc9d3cd0370c464e149fac1010396ce29ff6376d1f44fccaf1fe6cd3b73d5b",
    "last_result": "unchanged",
    "last_changed": "2026-12-16T18:42:21.132Z"
@@ -102,7 +102,7 @@
    "county": "baltimore-city",
    "venue": "Arena Players",
    "city": "Baltimore",
-   "last_checked": "2026-12-17T14:59:14.216Z",
+   "last_checked": "2026-12-17T17:13:37.686Z",
    "fingerprint": "7af5ad536ad52051323493c80ee7dbc224306139e37795e62abee68bd079c0e8",
    "last_result": "unchanged",
    "last_changed": "2026-12-16T18:42:27.150Z"
@@ -114,9 +114,9 @@
    "county": "prince-georges",
    "venue": "Greenbelt Arts Center",
    "city": "Greenbelt",
-   "last_checked": "2026-12-17T14:59:32.250Z",
+   "last_checked": "2026-12-17T17:13:38.251Z",
    "fingerprint": "1a249537e30639dc533a2f3f550e84f3cfb7ab41e0fcfc5483e1ae967cddb8df",
-   "last_result": "fetch failed",
+   "last_result": "unchanged",
    "last_changed": "2026-12-16T18:42:42.482Z"
   },
   "https://www.greenbeltartscenter.org/gac-seasons": {
@@ -126,9 +126,9 @@
    "county": "prince-georges",
    "venue": "Greenbelt Arts Center",
    "city": "Greenbelt",
-   "last_checked": "2026-12-17T14:59:42.742Z",
+   "last_checked": "2026-12-17T17:13:41.248Z",
    "fingerprint": "d49df8329f431036400965ba98b7a71a29745f37ee6a13eac4185ba959eb0309",
-   "last_result": "fetch failed",
+   "last_result": "unchanged",
    "last_changed": "2026-12-16T18:43:00.412Z"
   },
   "https://www.ptplayers.com": {
@@ -138,7 +138,7 @@
    "county": "charles",
    "venue": "Port Tobacco Players Theater",
    "city": "La Plata",
-   "last_checked": "2026-12-17T14:59:43.035Z",
+   "last_checked": "2026-12-17T17:13:41.650Z",
    "fingerprint": "2819eaeb2294735759226453bd38b2fd4aedfcf008986d20854458dbd1430903",
    "last_result": "unchanged",
    "last_changed": "2026-12-16T18:43:02.983Z"
@@ -150,7 +150,7 @@
    "county": "talbot",
    "venue": "Oxford Community Center",
    "city": "Oxford",
-   "last_checked": "2026-12-17T14:59:43.287Z",
+   "last_checked": "2026-12-17T17:13:42.053Z",
    "last_result": "HTTP 404"
   },
   "https://www.salisbury.edu/administration/salisbury-symphony-orchestra": {
@@ -160,7 +160,7 @@
    "county": "wicomico",
    "venue": "Holloway Hall, Jackson Family Auditorium",
    "city": "Salisbury",
-   "last_checked": "2026-12-17T14:59:43.393Z",
+   "last_checked": "2026-12-17T17:13:42.301Z",
    "fingerprint": "3cfe84338013140a84547c6582c6740a7eedac8dbb649fa30d4a77fbaff3abea",
    "last_result": "unchanged",
    "last_changed": "2026-12-16T18:43:10.016Z"
@@ -173,8 +173,38 @@
    "county": "baltimore-county",
    "venue": "St. Demetrios Greek Orthodox Church",
    "city": "Parkville, MD",
-   "last_checked": "2026-12-17T14:59:58.492Z",
+   "last_checked": "2026-12-17T17:13:57.528Z",
    "last_result": "HTTP 403"
+  },
+  "https://columbiaorchestra.org/classical-series/brahms-fifth": {
+   "url": "https://columbiaorchestra.org/classical-series/brahms-fifth/",
+   "fallbacks": [
+    "https://columbiaorchestra.org/"
+   ],
+   "origin": "listed",
+   "organization": "The Columbia Orchestra",
+   "county": "howard",
+   "venue": "Jim Rouse Theatre",
+   "city": "Columbia",
+   "last_checked": "2026-12-17T17:13:58.431Z",
+   "fingerprint": "f535f90898ca1d2ae1254c59fff9694c440e1b36113244c167c95cb72b8ad0fa",
+   "last_result": "1 production(s) on page",
+   "last_changed": "2026-12-17T17:13:58.431Z"
+  },
+  "https://www.harfordmusicandarts.com/event-details-registration/clue-high-school-edition-friday": {
+   "url": "https://www.harfordmusicandarts.com/event-details-registration/clue-high-school-edition-friday",
+   "fallbacks": [
+    "https://www.harfordmusicandarts.com/"
+   ],
+   "origin": "listed",
+   "organization": "Harford Music & Arts",
+   "county": "harford",
+   "venue": "The Warehouse Theater @ E Street",
+   "city": "Edgewood",
+   "last_checked": "2026-12-17T17:14:02.831Z",
+   "fingerprint": "b8f057a1c658cb9f9fcfb5fc9dfdee03af4716b8250fb57f87564fe839f1acdb",
+   "last_result": "1 production(s) on page",
+   "last_changed": "2026-12-17T17:14:02.831Z"
   },
   "https://www.eventbrite.com/e/and-i-am-telling-you-dreamgirls-revue-tickets-2004320394254": {
    "url": "https://www.eventbrite.com/o/12735821030",
@@ -186,94 +216,7 @@
    "city": "Silver Spring, MD",
    "fingerprint": "7072037549499ab9e048d5ba4c79fbb60e906ec485422af872ea70a5fd306a00",
    "last_changed": "2026-12-16T18:43:36.713Z",
-   "last_checked": "2026-12-17T14:59:59.488Z",
-   "last_result": "unchanged"
-  },
-  "https://uhsdrama.ludus.com/index.php": {
-   "url": "https://uhsdrama.ludus.com/index.php",
-   "fallbacks": [],
-   "origin": "listed",
-   "organization": "Urbana High School ",
-   "county": "frederick",
-   "venue": "Urbana High School Auditorium",
-   "city": "Ijamsville, MD",
-   "last_checked": "2026-12-17T15:00:14.609Z",
-   "last_result": "HTTP 403"
-  },
-  "https://oakdale.ludus.com/index.php": {
-   "url": "https://oakdale.ludus.com/index.php",
-   "fallbacks": [],
-   "origin": "listed",
-   "organization": "Oakdale Stage",
-   "county": "frederick",
-   "venue": "Oakdale High School Auditorium",
-   "city": "Ijamsville, MD",
-   "last_checked": "2026-12-17T15:00:29.747Z",
-   "last_result": "HTTP 403"
-  },
-  "https://harford.universitytickets.com/w/default.aspx": {
-   "url": "https://harford.universitytickets.com/w/default.aspx",
-   "fallbacks": [],
-   "origin": "listed",
-   "organization": "",
-   "county": "harford",
-   "venue": "Chesapeake Theater - HCC",
-   "city": "Bel Air, MD",
-   "last_checked": "2026-12-17T15:00:29.817Z",
-   "last_result": "blocked by robots.txt",
-   "shared_venue_page": true
-  },
-  "https://www.mdtheatre.org": {
-   "url": "https://www.mdtheatre.org/",
-   "fallbacks": [],
-   "origin": "listed",
-   "organization": "",
-   "county": "washington",
-   "venue": "The Maryland Theatre",
-   "city": "Hagerstown, MD",
-   "fingerprint": "59d9128b4171563e130518dda000cc9991aa49c174ac942c17402231edc5d952",
-   "last_changed": "2026-12-16T18:44:30.321Z",
-   "last_checked": "2026-12-17T15:00:45.170Z",
-   "last_result": "HTTP 404",
-   "shared_venue_page": true
-  },
-  "https://cur8.com/projects/24402": {
-   "url": "https://cur8.com/projects/24402",
-   "fallbacks": [],
-   "origin": "listed",
-   "organization": "Starlight Theatricals",
-   "county": "harford",
-   "venue": "Whiteford Playhouse ",
-   "city": "Whiteford, MD",
-   "fingerprint": "849bdf70cc7ce847da764bddb6a4d5eaeb9fe0b11652b07478740dd5e9fc1939",
-   "last_changed": "2026-12-16T18:45:01.535Z",
-   "last_checked": "2026-12-17T15:00:45.647Z",
-   "last_result": "unchanged"
-  },
-  "https://chesshakes.my.salesforce-sites.com/ticket": {
-   "url": "https://chesshakes.my.salesforce-sites.com/ticket/",
-   "fallbacks": [],
-   "origin": "listed",
-   "organization": "Chesapeake Shakespeare Company",
-   "county": "baltimore-city",
-   "venue": "Chesapeake Shakespeare Company Theatre",
-   "city": "Baltimore, MD",
-   "last_checked": "2026-12-17T15:00:45.880Z",
-   "last_result": "blocked by robots.txt"
-  },
-  "https://tickets.olneytheatre.org/overview": {
-   "url": "https://tickets.olneytheatre.org/",
-   "fallbacks": [
-    "https://tickets.olneytheatre.org/"
-   ],
-   "origin": "listed",
-   "organization": "Olney Theatre Center",
-   "county": "montgomery",
-   "venue": "Mulitz-Gudesky Theatre Lab",
-   "city": "Olney, MD",
-   "fingerprint": "55f2a518ea2c03cc692d362b2da64fb953b91345cc46b1a552f79b687cabe516",
-   "last_changed": "2026-12-16T18:45:08.473Z",
-   "last_checked": "2026-12-17T15:00:46.438Z",
+   "last_checked": "2026-12-17T17:14:06.368Z",
    "last_result": "unchanged"
   },
   "https://bowiecenter.org/events": {
@@ -286,13 +229,192 @@
    "origin": "listed",
    "organization": "",
    "county": "prince-georges",
-   "venue": "Bowie Center For The Performing Arts",
-   "city": "Bowie, MD",
+   "venue": "Bowie Center for the Performing Arts",
+   "city": "Bowie",
    "fingerprint": "3bdf74831665cc66f55d319055e95152c1ee507d84470787e74be38a5c6d1f20",
    "last_changed": "2026-12-16T18:45:09.104Z",
-   "last_checked": "2026-12-17T15:00:46.638Z",
+   "last_checked": "2026-12-17T17:14:06.514Z",
    "last_result": "unchanged",
    "shared_venue_page": true
+  },
+  "https://uhsdrama.ludus.com/index.php": {
+   "url": "https://uhsdrama.ludus.com/index.php",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Urbana High School ",
+   "county": "frederick",
+   "venue": "Urbana High School Auditorium",
+   "city": "Ijamsville, MD",
+   "last_checked": "2026-12-17T17:14:21.653Z",
+   "last_result": "HTTP 403"
+  },
+  "https://oakdale.ludus.com/index.php": {
+   "url": "https://oakdale.ludus.com/index.php",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Oakdale Stage",
+   "county": "frederick",
+   "venue": "Oakdale High School Auditorium",
+   "city": "Ijamsville, MD",
+   "last_checked": "2026-12-17T17:14:36.941Z",
+   "last_result": "HTTP 403"
+  },
+  "https://www.harfordmusicandarts.com/event-details-registration/just-another-high-school-play-with-superheroes-in-therapy": {
+   "url": "https://www.harfordmusicandarts.com/event-details-registration/just-another-high-school-play-with-superheroes-in-therapy",
+   "fallbacks": [
+    "https://www.harfordmusicandarts.com/"
+   ],
+   "origin": "listed",
+   "organization": "Harford Music & Arts",
+   "county": "harford",
+   "venue": "The Warehouse Theater @ E Street",
+   "city": "Edgewood",
+   "last_checked": "2026-12-17T17:14:38.447Z",
+   "fingerprint": "2f18a68bbe2522a03c45cce3337c6f3bb3893a071b9dd384141de72853a4196d",
+   "last_result": "1 production(s) on page",
+   "last_changed": "2026-12-17T17:14:38.447Z"
+  },
+  "https://rlt-online.org/season/2026-2027/lettice-lovage": {
+   "url": "https://rlt-online.org/season/2026-2027/lettice-lovage/",
+   "fallbacks": [
+    "https://rlt-online.org/"
+   ],
+   "origin": "listed",
+   "organization": "Rockville Little Theatre",
+   "county": "montgomery",
+   "venue": "F. Scott Fitzgerald Theatre",
+   "city": "Rockville",
+   "last_checked": "2026-12-17T17:14:56.457Z",
+   "fingerprint": "179ab8f8407c7dfcc65446dbec4f45710c99226027ec84fce6f7b9b44ccddc29",
+   "last_result": "1 production(s) on page",
+   "last_changed": "2026-12-17T17:14:56.457Z"
+  },
+  "https://starcentremd.com/events": {
+   "url": "https://starcentremd.com/events/",
+   "fallbacks": [
+    "https://starcentremd.com/event/",
+    "https://starcentremd.com/events/",
+    "https://starcentremd.com/"
+   ],
+   "origin": "listed",
+   "organization": "",
+   "county": "harford",
+   "venue": "The STAR Centre",
+   "city": "Havre de Grace",
+   "fingerprint": "f81daa6d0c925d2c1cc0277b10d3c5c529395ea60b7bccba677a4fda92c04d70",
+   "last_changed": "2026-12-16T18:50:19.146Z",
+   "last_checked": "2026-12-17T17:14:59.187Z",
+   "last_result": "unchanged",
+   "shared_venue_page": true
+  },
+  "https://harford.universitytickets.com/w/default.aspx": {
+   "url": "https://harford.universitytickets.com/w/default.aspx",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "",
+   "county": "harford",
+   "venue": "Chesapeake Theater - HCC",
+   "city": "Bel Air, MD",
+   "last_checked": "2026-12-17T17:14:59.332Z",
+   "last_result": "blocked by robots.txt",
+   "shared_venue_page": true
+  },
+  "https://hdgoperahouse.org/events": {
+   "url": "https://hdgoperahouse.org/events/",
+   "fallbacks": [
+    "https://hdgoperahouse.org/event/",
+    "https://hdgoperahouse.org/events/",
+    "https://hdgoperahouse.org/"
+   ],
+   "origin": "listed",
+   "organization": "",
+   "county": "harford",
+   "venue": "Havre de Grace Opera House (The Cultural Center at the Opera House)",
+   "city": "Havre de Grace",
+   "fingerprint": "4f73b929e237a0ebc47d7b05a5b2b34693d3bf0e428bd1b951c3e0a611de15c0",
+   "last_changed": "2026-12-16T18:46:07.314Z",
+   "last_checked": "2026-12-17T17:14:59.489Z",
+   "last_result": "unchanged",
+   "shared_venue_page": true
+  },
+  "https://hcpss.booktix.com/dept/hohs": {
+   "url": "https://hcpss.booktix.com/dept/hohs/",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Howard HS Theatre",
+   "county": "howard",
+   "venue": "Howard High School",
+   "city": "Ellicott City",
+   "fingerprint": "19cc2ba91a1046fc404880be081ebfc7e41fcddfc8208e8fb39d10253188c741",
+   "last_changed": "2026-12-16T18:51:51.346Z",
+   "last_checked": "2026-12-17T17:15:15.234Z",
+   "last_result": "unchanged"
+  },
+  "https://columbiaorchestra.org/jazz-series/the-music-of-gordon-goodwin": {
+   "url": "https://columbiaorchestra.org/jazz-series/the-music-of-gordon-goodwin/",
+   "fallbacks": [
+    "https://columbiaorchestra.org/"
+   ],
+   "origin": "listed",
+   "organization": "The Columbia Orchestra",
+   "county": "howard",
+   "venue": "Wilde Lake Interfaith Center",
+   "city": "Columbia",
+   "last_checked": "2026-12-17T17:15:16.495Z",
+   "fingerprint": "51eea3256d8cb8b7cc3904674b2170a44ee9e7f5a99d3946cab762464451fbd0",
+   "last_result": "1 production(s) on page",
+   "last_changed": "2026-12-17T17:15:16.495Z"
+  },
+  "https://www.mdtheatre.org": {
+   "url": "https://www.mdtheatre.org/",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "",
+   "county": "washington",
+   "venue": "The Maryland Theatre",
+   "city": "Hagerstown, MD",
+   "fingerprint": "59d9128b4171563e130518dda000cc9991aa49c174ac942c17402231edc5d952",
+   "last_changed": "2026-12-16T18:44:30.321Z",
+   "last_checked": "2026-12-17T17:15:34.719Z",
+   "last_result": "unchanged",
+   "shared_venue_page": true
+  },
+  "https://cur8.com/projects/24402": {
+   "url": "https://cur8.com/projects/24402",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Starlight Theatricals",
+   "county": "harford",
+   "venue": "Whiteford Playhouse ",
+   "city": "Whiteford, MD",
+   "fingerprint": "849bdf70cc7ce847da764bddb6a4d5eaeb9fe0b11652b07478740dd5e9fc1939",
+   "last_changed": "2026-12-16T18:45:01.535Z",
+   "last_checked": "2026-12-17T17:15:35.214Z",
+   "last_result": "unchanged"
+  },
+  "https://chesshakes.my.salesforce-sites.com/ticket": {
+   "url": "https://chesshakes.my.salesforce-sites.com/ticket/",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Chesapeake Shakespeare Company",
+   "county": "baltimore-city",
+   "venue": "Chesapeake Shakespeare Company Theatre",
+   "city": "Baltimore, MD",
+   "last_checked": "2026-12-17T17:15:35.584Z",
+   "last_result": "blocked by robots.txt"
+  },
+  "https://tickets.olneytheatre.org/overview": {
+   "url": "https://tickets.olneytheatre.org/",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Olney Theatre Center",
+   "county": "montgomery",
+   "venue": "Mulitz-Gudesky Theatre Lab",
+   "city": "Olney, MD",
+   "fingerprint": "55f2a518ea2c03cc692d362b2da64fb953b91345cc46b1a552f79b687cabe516",
+   "last_changed": "2026-12-16T18:45:08.473Z",
+   "last_checked": "2026-12-17T17:15:39.704Z",
+   "last_result": "unchanged"
   },
   "https://ci.ovationtix.com/36017": {
    "url": "https://ci.ovationtix.com/36017",
@@ -304,14 +426,12 @@
    "city": "Gaithersburg, MD",
    "fingerprint": "f80e404b2e28ea9d4eededd6061e45c6d2b99a0589bf87e6e602211513c9ab11",
    "last_changed": "2026-12-16T18:45:34.726Z",
-   "last_checked": "2026-12-17T15:00:46.733Z",
+   "last_checked": "2026-12-17T17:15:39.864Z",
    "last_result": "unchanged"
   },
   "https://www.montgomeryschoolsmd.org/schools/ridgeviewms/news-index/alice-in-wonderland": {
    "url": "https://www.montgomeryschoolsmd.org/",
-   "fallbacks": [
-    "https://www.montgomeryschoolsmd.org/"
-   ],
+   "fallbacks": [],
    "origin": "listed",
    "organization": "Ridgeview Middle School Theater Department",
    "county": "montgomery",
@@ -319,7 +439,7 @@
    "city": "Rockville, MD",
    "fingerprint": "891fd7594a350eb9fa38aa902ca302497b3a7d7a7e86b3d182797f2d1a581b3d",
    "last_changed": "2026-12-16T18:45:38.805Z",
-   "last_checked": "2026-12-17T15:00:46.990Z",
+   "last_checked": "2026-12-17T17:15:43.380Z",
    "last_result": "unchanged"
   },
   "https://app.arts-people.com/?show=325869": {
@@ -332,7 +452,7 @@
    "city": "Bowie, MD",
    "fingerprint": "bbc10e7605311fc9de1075a9929f82dc91d81e190c1cdbcc468c54d5b51250e7",
    "last_changed": "2026-12-16T18:45:40.394Z",
-   "last_checked": "2026-12-17T15:00:47.763Z",
+   "last_checked": "2026-12-17T17:15:43.956Z",
    "last_result": "unchanged"
   },
   "https://www.instantseats.com/index.cfm?fuseaction=home.venue&venueid=251": {
@@ -345,20 +465,22 @@
    "city": "Westminster, MD",
    "fingerprint": "4dce1ba0d927706ceb2e8e8bbb26f0a5cbbab26198ce6e888e6196033fe7b58b",
    "last_changed": "2026-12-16T18:45:43.759Z",
-   "last_checked": "2026-12-17T15:00:48.367Z",
+   "last_checked": "2026-12-17T17:15:44.807Z",
    "last_result": "unchanged"
   },
   "https://youhavenoidea.org/tickets": {
    "url": "https://youhavenoidea.org/",
-   "fallbacks": [],
+   "fallbacks": [
+    "https://youhavenoidea.org/"
+   ],
    "origin": "listed",
    "organization": "YouHaveNoIdea.Org",
    "county": "baltimore-city",
    "venue": "Baltimore Museum of Art",
    "city": "Baltimore, MD",
-   "fingerprint": "89fe4dee8546b63e8ebf219ef113fb029b080a9e183579b8507eb04608f171bb",
-   "last_changed": "2026-12-17T15:00:51.609Z",
-   "last_checked": "2026-12-17T15:00:51.609Z",
+   "fingerprint": "a0961dcde7c90592675b68a9b7c052a7a0b7b92602196ccad3a4aa33c60e4908",
+   "last_changed": "2026-12-17T17:15:45.502Z",
+   "last_checked": "2026-12-17T17:15:45.502Z",
    "last_result": "2 production(s) on page"
   },
   "https://chsdep.ludus.com/index.php": {
@@ -369,7 +491,7 @@
    "county": "calvert",
    "venue": "Calvert High School",
    "city": "Prince Frederick, MD",
-   "last_checked": "2026-12-17T15:01:27.327Z",
+   "last_checked": "2026-12-17T17:16:10.626Z",
    "last_result": "HTTP 403"
   },
   "https://fscottfitzgerald.showare.com/eventperformances.asp?evt=265": {
@@ -382,7 +504,7 @@
    "city": "Rockville, MD",
    "fingerprint": "e4300a6ae24e6ac62365f0957a740a5831f96ca6f705ffb8032344da546dcfd5",
    "last_changed": "2026-12-16T18:46:01.766Z",
-   "last_checked": "2026-12-17T15:01:27.656Z",
+   "last_checked": "2026-12-17T17:16:10.893Z",
    "last_result": "unchanged"
   },
   "https://search.seatyourself.biz/webstore/accounts/phsdrama/buy-tix": {
@@ -395,26 +517,8 @@
    "city": "Baltimore, MD",
    "fingerprint": "fa6764f8f7877db52bda64e12aa5fbe019dff8020a6ce91b3a4596f308483619",
    "last_changed": "2026-12-16T18:46:05.655Z",
-   "last_checked": "2026-12-17T15:01:28.357Z",
+   "last_checked": "2026-12-17T17:16:11.964Z",
    "last_result": "unchanged"
-  },
-  "https://hdgoperahouse.org/events": {
-   "url": "https://hdgoperahouse.org/events/",
-   "fallbacks": [
-    "https://hdgoperahouse.org/event/",
-    "https://hdgoperahouse.org/events/",
-    "https://hdgoperahouse.org/"
-   ],
-   "origin": "listed",
-   "organization": "",
-   "county": "harford",
-   "venue": "Havre De Grace Opera House",
-   "city": "Havre De Grace, MD",
-   "fingerprint": "4f73b929e237a0ebc47d7b05a5b2b34693d3bf0e428bd1b951c3e0a611de15c0",
-   "last_changed": "2026-12-16T18:46:07.314Z",
-   "last_checked": "2026-12-17T15:01:28.555Z",
-   "last_result": "unchanged",
-   "shared_venue_page": true
   },
   "https://www.tickettailor.com/events/pasadenatheatrecompany1": {
    "url": "https://www.tickettailor.com/events/pasadenatheatrecompany1",
@@ -426,7 +530,7 @@
    "city": "Odenton, MD",
    "fingerprint": "b73930a4541dd19b90106b77f937e7a6fecf0871aaf5dd3e0ffe616f67f4ca2a",
    "last_changed": "2026-12-16T18:46:23.422Z",
-   "last_checked": "2026-12-17T15:01:29.556Z",
+   "last_checked": "2026-12-17T17:16:12.585Z",
    "last_result": "unchanged"
   },
   "https://search.seatyourself.biz/webstore/accounts/hths/buy-tix": {
@@ -439,7 +543,7 @@
    "city": "Bel Air, MD",
    "fingerprint": "e67d02b9aebd65d7d8b3c649876067087e4777f85a95f917807ce4004565591c",
    "last_changed": "2026-12-16T18:46:25.660Z",
-   "last_checked": "2026-12-17T15:01:31.524Z",
+   "last_checked": "2026-12-17T17:16:14.998Z",
    "last_result": "unchanged"
   },
   "https://onthestage.tickets/show/community-players-of-salisbury1": {
@@ -452,7 +556,7 @@
    "city": "Salisbury, MD",
    "fingerprint": "9ca5bef9fa3256dcf1ffbad42255957030ed5dd7331a7ea308f6c41da72ca8a5",
    "last_changed": "2026-12-16T18:46:27.199Z",
-   "last_checked": "2026-12-17T15:01:32.067Z",
+   "last_checked": "2026-12-17T17:16:15.902Z",
    "last_result": "unchanged"
   },
   "https://qohs-theatre.square.site": {
@@ -465,7 +569,7 @@
    "city": "Rockville, MD",
    "fingerprint": "4375b209753c02039c6cb11d2d6839b6a2f98928ae07e0247d3d9116ae31a614",
    "last_changed": "2026-12-16T18:46:34.221Z",
-   "last_checked": "2026-12-17T15:01:32.930Z",
+   "last_checked": "2026-12-17T17:16:16.827Z",
    "last_result": "unchanged"
   },
   "https://theatreproject.ticketspice.com": {
@@ -476,7 +580,7 @@
    "county": "baltimore-city",
    "venue": "Baltimore Threatre Project",
    "city": "Baltimore, MD",
-   "last_checked": "2026-12-17T15:01:33.243Z",
+   "last_checked": "2026-12-17T17:16:17.448Z",
    "last_result": "HTTP 404"
   },
   "https://events.ticketleap.com/events/cta-md": {
@@ -489,8 +593,23 @@
    "city": "Annapolis, MD",
    "fingerprint": "cc52053e64e314948f6851e82af7df0e49c768f202e66f6dd8d860df9355a7ea",
    "last_changed": "2026-12-16T18:46:37.259Z",
-   "last_checked": "2026-12-17T15:01:34.645Z",
+   "last_checked": "2026-12-17T17:16:19.041Z",
    "last_result": "unchanged"
+  },
+  "https://www.mdtheatre.org/mso": {
+   "url": "https://www.mdtheatre.org/mso",
+   "fallbacks": [
+    "https://www.mdtheatre.org/"
+   ],
+   "origin": "listed",
+   "organization": "The Maryland Symphony Orchestra",
+   "county": "washington",
+   "venue": "The Maryland Theatre",
+   "city": "Hagerstown",
+   "last_checked": "2026-12-17T17:16:34.282Z",
+   "fingerprint": "1e191cb6eb48c3e366d0a88cb72ce6323831a38f739d1c98672a95c5280cee3d",
+   "last_result": "5 production(s) on page",
+   "last_changed": "2026-12-17T17:16:34.282Z"
   },
   "https://www.harfordmusicandarts.com/hmaaevents": {
    "url": "https://www.harfordmusicandarts.com/hmaaevents",
@@ -504,7 +623,7 @@
    "city": "Edgewood, MD",
    "fingerprint": "4e3b82091d217559e93a182fe7163ce73670f468ff29334e2b1ab75cf399816a",
    "last_changed": "2026-12-16T18:46:38.438Z",
-   "last_checked": "2026-12-17T15:01:34.838Z",
+   "last_checked": "2026-12-17T17:16:42.550Z",
    "last_result": "unchanged"
   },
   "https://lhsmd.booktix.com/dept/main": {
@@ -517,7 +636,7 @@
    "city": "Eldersburg, MD",
    "fingerprint": "555430f4088002038519993e3f982bb6a7bfc84a43f0494a87f2e65882b819d1",
    "last_changed": "2026-12-16T18:47:09.525Z",
-   "last_checked": "2026-12-17T15:01:50.151Z",
+   "last_checked": "2026-12-17T17:16:58.242Z",
    "last_result": "unchanged"
   },
   "https://www.ccbcmd.edu/student-life/arts-culture/theatre/index.html": {
@@ -532,7 +651,7 @@
    "city": "Baltimore, MD",
    "fingerprint": "7858ab99948d8ac4bb5080c98adb84a07d6ced7d1b888f1a1bbf2aaa7d735f1e",
    "last_changed": "2026-12-16T18:47:12.304Z",
-   "last_checked": "2026-12-17T15:01:50.239Z",
+   "last_checked": "2026-12-17T17:16:58.609Z",
    "last_result": "unchanged"
   },
   "https://onthestage.tickets/show/dulaney-valley-theatre-project": {
@@ -545,7 +664,7 @@
    "city": "Towson, MD",
    "fingerprint": "db5caf06a5bd5995b7df854dc10f2fbbfabf410a7a0842583b79d36ff92137c0",
    "last_changed": "2026-12-16T18:47:13.999Z",
-   "last_checked": "2026-12-17T15:01:50.445Z",
+   "last_checked": "2026-12-17T17:16:59.010Z",
    "last_result": "unchanged"
   },
   "https://cur8.com/15915": {
@@ -558,7 +677,7 @@
    "city": "Frederick, MD",
    "fingerprint": "834527cab62c935858e76b2ab126e4102f0b9c778adbd66f0f94d1cdb0347d4f",
    "last_changed": "2026-12-16T18:47:15.124Z",
-   "last_checked": "2026-12-17T15:01:50.629Z",
+   "last_checked": "2026-12-17T17:16:59.218Z",
    "last_result": "unchanged"
   },
   "https://qachstheatre.ludus.com/index.php": {
@@ -569,7 +688,7 @@
    "county": "queen-annes",
    "venue": "Queen Anne's County High School",
    "city": "Centreville, MD",
-   "last_checked": "2026-12-17T15:02:05.743Z",
+   "last_checked": "2026-12-17T17:17:14.506Z",
    "last_result": "HTTP 403"
   },
   "https://search.seatyourself.biz/webstore/accounts/hdhs/buy-tix": {
@@ -582,8 +701,21 @@
    "city": "Havre De Grace, MD",
    "fingerprint": "681dd380a3b3191bb8548b3e84314fc788f41a1af354af9a7c412d4de1696814",
    "last_changed": "2026-12-16T18:47:32.618Z",
-   "last_checked": "2026-12-17T15:02:06.179Z",
+   "last_checked": "2026-12-17T17:17:15.242Z",
    "last_result": "unchanged"
+  },
+  "https://app.arts-people.com/?show=382026": {
+   "url": "https://app.arts-people.com/?show=382026",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Greenbelt Arts Center",
+   "county": "prince-georges",
+   "venue": "Greenbelt Arts Center",
+   "city": "Greenbelt",
+   "last_checked": "2026-12-17T17:17:15.534Z",
+   "fingerprint": "f76bf7fc9ec49a1824eb0bb8ddfed88ecc495e81dc0d8a14591a28a680c5b591",
+   "last_result": "1 production(s) on page",
+   "last_changed": "2026-12-17T17:17:15.534Z"
   },
   "https://woodbrook.booktix.com/dept/main": {
    "url": "https://woodbrook.booktix.com/dept/main/",
@@ -595,7 +727,7 @@
    "city": "Baltimore, MD",
    "fingerprint": "21a57f675ab22edafc3cd219b199bd1aea1fe564c27216a1da09384caa90f96e",
    "last_changed": "2026-12-16T18:47:50.204Z",
-   "last_checked": "2026-12-17T15:02:21.547Z",
+   "last_checked": "2026-12-17T17:17:33.947Z",
    "last_result": "unchanged"
   },
   "https://app.arts-people.com/?show=317954": {
@@ -608,7 +740,7 @@
    "city": "Kensington, MD",
    "fingerprint": "72b18a7e7b6ce26796e806ebe853c98be712d0b3a27fb3fc396c8a671fdd4871",
    "last_changed": "2026-12-16T18:47:53.819Z",
-   "last_checked": "2026-12-17T15:02:22.104Z",
+   "last_checked": "2026-12-17T17:17:34.387Z",
    "last_result": "unchanged"
   },
   "https://search.seatyourself.biz/webstore/accounts/fallstonhs/buy-tix": {
@@ -621,7 +753,7 @@
    "city": "Fallston,MD",
    "fingerprint": "35aee10dd615fb1d66a1b8d220d8222a80a9be955998c76285496fc25a6f21f8",
    "last_changed": "2026-12-16T18:47:59.511Z",
-   "last_checked": "2026-12-17T15:02:23.063Z",
+   "last_checked": "2026-12-17T17:17:35.425Z",
    "last_result": "unchanged"
   },
   "https://centurydrama.ludus.com/index.php": {
@@ -632,7 +764,7 @@
    "county": "carroll",
    "venue": "Century High School ",
    "city": "Eldersburg, MD",
-   "last_checked": "2026-12-17T15:02:38.139Z",
+   "last_checked": "2026-12-17T17:17:50.691Z",
    "last_result": "HTTP 403"
   },
   "https://salvationplay.com": {
@@ -645,7 +777,7 @@
    "city": "Bowie, MD",
    "fingerprint": "2bc3405fcf45589d36d1748e3c339bfc18bfadd2351c40f3291c5a70d68e26b2",
    "last_changed": "2026-12-16T18:48:16.137Z",
-   "last_checked": "2026-12-17T15:02:38.376Z",
+   "last_checked": "2026-12-17T17:17:50.995Z",
    "last_result": "unchanged"
   },
   "https://mvh.carrollk12.org/extracurriculars/performing-arts": {
@@ -658,7 +790,7 @@
    "county": "carroll",
    "venue": "Maverick Theater",
    "city": "Manchester, MD",
-   "last_checked": "2026-12-17T15:03:11.503Z",
+   "last_checked": "2026-12-17T17:18:24.296Z",
    "last_result": "HTTP 403"
   },
   "https://severnschoolperformingarts.ludus.com/index.php": {
@@ -669,7 +801,7 @@
    "county": "anne-arundel",
    "venue": "Price Auditorium",
    "city": "Severna Park, MD",
-   "last_checked": "2026-12-17T15:03:26.595Z",
+   "last_checked": "2026-12-17T17:18:39.545Z",
    "last_result": "HTTP 403"
   },
   "https://www.eventeny.com/events/the-bel-air-community-chorus-presents-sounds-o-35555": {
@@ -682,7 +814,7 @@
    "city": "Joppatowne, MD",
    "fingerprint": "673abeb1fdc2b4f256fc924157997426f040b5b1c5cb5006de8e59dbae922939",
    "last_changed": "2026-12-16T18:49:09.105Z",
-   "last_checked": "2026-12-17T15:03:26.850Z",
+   "last_checked": "2026-12-17T17:18:40.043Z",
    "last_result": "unchanged"
   },
   "https://www.theannapolisblend.org/sparkleandshine": {
@@ -697,7 +829,7 @@
    "city": "Millersville, MD",
    "fingerprint": "18ac25cb266f643bf587ffb4171497ed4a8497ab46e0d2063322d356fa167435",
    "last_changed": "2026-12-16T18:49:18.170Z",
-   "last_checked": "2026-12-17T15:03:27.795Z",
+   "last_checked": "2026-12-17T17:18:46.982Z",
    "last_result": "unchanged"
   },
   "https://onthestage.tickets/show/third-wall-productions": {
@@ -710,7 +842,20 @@
    "city": "Baltimore, MD",
    "fingerprint": "da7c0b820bca241d81140037e4005a0f2d0ec71e0c74ede3880a83541f1ee547",
    "last_changed": "2026-12-16T18:49:21.828Z",
-   "last_checked": "2026-12-17T15:03:27.982Z",
+   "last_checked": "2026-12-17T17:18:47.535Z",
+   "last_result": "unchanged"
+  },
+  "https://onthestage.tickets/show/small-town-stars-theatre-company": {
+   "url": "https://onthestage.tickets/show/small-town-stars-theatre-company",
+   "fallbacks": [],
+   "origin": "listed",
+   "organization": "Small Town Stars Theatre Company",
+   "county": "carroll",
+   "venue": "Synergy Space",
+   "city": "Westminster",
+   "fingerprint": "c9c8ef033b9a1e1bed66411d93420d3c296ee211caaad58166a3e108c8f9b044",
+   "last_changed": "2026-12-16T18:52:24.592Z",
+   "last_checked": "2026-12-17T17:18:50.183Z",
    "last_result": "unchanged"
   },
   "https://events.ticketleap.com/events/the-john-carroll-school-dance-program": {
@@ -723,7 +868,7 @@
    "city": "Bel Air, MD",
    "fingerprint": "c08c3f7b1acd5823d54347389113895953849470de2f6727bbb42d8a51aac98b",
    "last_changed": "2026-12-16T18:49:28.745Z",
-   "last_checked": "2026-12-17T15:03:28.399Z",
+   "last_checked": "2026-12-17T17:18:51.011Z",
    "last_result": "unchanged"
   },
   "https://eventbrite.com/cc/ballet-chesapeake-presents-the-nutcracker-4858634": {
@@ -736,7 +881,7 @@
    "city": "Towson, MD",
    "fingerprint": "72d08b1723938ef04409441fe7f009310ed0a2bce2319aed9116d2e879c68c62",
    "last_changed": "2026-12-16T18:49:30.600Z",
-   "last_checked": "2026-12-17T15:03:29.037Z",
+   "last_checked": "2026-12-17T17:18:51.965Z",
    "last_result": "unchanged"
   },
   "https://www.riverstonetheatrecompany.com/shows-productions": {
@@ -751,7 +896,7 @@
    "city": "Bel Air, MD",
    "fingerprint": "bc1d523cc7c26b479e0cb226af3f58dfac42edbe4dd3a1c31c88505bdadf0ff1",
    "last_changed": "2026-12-16T18:49:32.533Z",
-   "last_checked": "2026-12-17T15:03:29.293Z",
+   "last_checked": "2026-12-17T17:18:52.463Z",
    "last_result": "unchanged"
   },
   "https://www.csmd.edu/student-services/arts/tickets/index.html": {
@@ -766,7 +911,7 @@
    "city": "La Plata",
    "fingerprint": "81de27c272c9b862290898f2b99994b2dadee01d0e281fc4696e373711e31446",
    "last_changed": "2026-12-16T18:49:35.174Z",
-   "last_checked": "2026-12-17T15:03:29.389Z",
+   "last_checked": "2026-12-17T17:18:52.711Z",
    "last_result": "unchanged"
   },
   "https://churchhilltheatre.org/shows": {
@@ -783,7 +928,7 @@
    "city": "Church Hill, MD",
    "fingerprint": "951f0480659d696610c7ae4a869b88275df548fd969f4c32240363e094cc032e",
    "last_changed": "2026-12-16T18:49:38.450Z",
-   "last_checked": "2026-12-17T15:03:32.111Z",
+   "last_checked": "2026-12-17T17:18:56.617Z",
    "last_result": "unchanged"
   },
   "https://search.seatyourself.biz/webstore/accounts/abhs/buy-tix": {
@@ -796,7 +941,7 @@
    "city": "Aberdeen, MD",
    "fingerprint": "b7419c6213b3ece893a1ac819aab1efc909dc717dad1a7ad91fb5f0ab2d906d7",
    "last_changed": "2026-12-16T18:49:40.111Z",
-   "last_checked": "2026-12-17T15:03:32.850Z",
+   "last_checked": "2026-12-17T17:18:57.507Z",
    "last_result": "unchanged"
   },
   "https://cur8.com/16998": {
@@ -809,7 +954,7 @@
    "city": "Thurmont, MD",
    "fingerprint": "834527cab62c935858e76b2ab126e4102f0b9c778adbd66f0f94d1cdb0347d4f",
    "last_changed": "2026-12-16T18:49:40.958Z",
-   "last_checked": "2026-12-17T15:03:33.100Z",
+   "last_checked": "2026-12-17T17:18:57.744Z",
    "last_result": "unchanged"
   },
   "https://towson.booktix.com": {
@@ -822,7 +967,7 @@
    "city": "Towson, MD",
    "fingerprint": "baff7fa368cef05d37379288c8a6d667337350218bfbb6f871efe18ae8ddc06c",
    "last_changed": "2026-12-16T18:49:42.663Z",
-   "last_checked": "2026-12-17T15:03:33.392Z",
+   "last_checked": "2026-12-17T17:18:58.393Z",
    "last_result": "unchanged"
   },
   "https://onthestage.tickets/show/fsk-choral-drama-boosters": {
@@ -835,7 +980,7 @@
    "city": "Union  Bridge, MD",
    "fingerprint": "f950b707efc32544c6ccd0a8dbbebde2059b42de7a38ee88204ba64a6b3ebb31",
    "last_changed": "2026-12-16T18:49:43.549Z",
-   "last_checked": "2026-12-17T15:03:33.545Z",
+   "last_checked": "2026-12-17T17:18:58.729Z",
    "last_result": "unchanged"
   },
   "https://cur8.com/16465": {
@@ -848,7 +993,7 @@
    "city": "Frederick, MD",
    "fingerprint": "834527cab62c935858e76b2ab126e4102f0b9c778adbd66f0f94d1cdb0347d4f",
    "last_changed": "2026-12-16T18:49:44.915Z",
-   "last_checked": "2026-12-17T15:03:36.018Z",
+   "last_checked": "2026-12-17T17:19:00.632Z",
    "last_result": "unchanged"
   },
   "https://events.ticketleap.com/events/the-john-carroll-school-theatre-department": {
@@ -861,7 +1006,7 @@
    "city": "Bel Air, MD",
    "fingerprint": "a615368d5d5e54b90a518cc6933a18d2403f3fa2e02c49a7ed55a06852d7defd",
    "last_changed": "2026-12-16T18:49:46.613Z",
-   "last_checked": "2026-12-17T15:03:36.493Z",
+   "last_checked": "2026-12-17T17:19:01.207Z",
    "last_result": "unchanged"
   },
   "https://hcpss.booktix.com/dept/gphst": {
@@ -872,7 +1017,7 @@
    "county": "howard",
    "venue": "Guilford Park High School Theatre",
    "city": "Jessup, MD",
-   "last_checked": "2026-12-17T15:03:51.625Z",
+   "last_checked": "2026-12-17T17:19:16.319Z",
    "last_result": "HTTP 403"
   },
   "https://theatreworkslive.org/events": {
@@ -889,7 +1034,7 @@
    "city": "Edgewood, MD",
    "fingerprint": "c3841f2c7cc25212ec5dc181eba411267b227dea5f9825ce6bdff89bf56d0ae1",
    "last_changed": "2026-12-16T18:50:03.126Z",
-   "last_checked": "2026-12-17T15:03:52.458Z",
+   "last_checked": "2026-12-17T17:19:17.168Z",
    "last_result": "unchanged"
   },
   "https://www.starlighttheatricals.com": {
@@ -902,26 +1047,8 @@
    "city": "Whiteford, MD",
    "fingerprint": "b1dca92e3a7a67990e10f7b327542f556acf9420d00b7c1c13727399c2d6e662",
    "last_changed": "2026-12-16T18:50:04.425Z",
-   "last_checked": "2026-12-17T15:03:52.589Z",
+   "last_checked": "2026-12-17T17:19:17.439Z",
    "last_result": "unchanged"
-  },
-  "https://starcentremd.com/events": {
-   "url": "https://starcentremd.com/events/",
-   "fallbacks": [
-    "https://starcentremd.com/event/",
-    "https://starcentremd.com/events/",
-    "https://starcentremd.com/"
-   ],
-   "origin": "listed",
-   "organization": "",
-   "county": "harford",
-   "venue": "The Star Centre - Havre De Grace",
-   "city": "Havre De Grace, MD",
-   "fingerprint": "f81daa6d0c925d2c1cc0277b10d3c5c529395ea60b7bccba677a4fda92c04d70",
-   "last_changed": "2026-12-16T18:50:19.146Z",
-   "last_checked": "2026-12-17T15:03:52.871Z",
-   "last_result": "unchanged",
-   "shared_venue_page": true
   },
   "https://milburnstonetickets.universitytickets.com/w/default.aspx": {
    "url": "https://milburnstonetickets.universitytickets.com/w/default.aspx",
@@ -931,15 +1058,13 @@
    "county": "cecil",
    "venue": "Milburn Stone Theatre",
    "city": "North East, MD",
-   "last_checked": "2026-12-17T15:03:53.002Z",
+   "last_checked": "2026-12-17T17:19:17.612Z",
    "last_result": "blocked by robots.txt",
    "shared_venue_page": true
   },
   "https://www.mountdesalesacademy.org/cinderella": {
    "url": "https://www.mountdesalesacademy.org/",
-   "fallbacks": [
-    "https://www.mountdesalesacademy.org/"
-   ],
+   "fallbacks": [],
    "origin": "listed",
    "organization": "Mount de Sales Academy Performing Arts Department",
    "county": "baltimore-county",
@@ -947,8 +1072,8 @@
    "city": "Catonsville, MD",
    "fingerprint": "bec84b238f3993941634336704a1d5e684f8a3878e86d7e2fbd7d45dfc2e8908",
    "last_changed": "2026-12-17T15:03:53.343Z",
-   "last_checked": "2026-12-17T15:03:53.343Z",
-   "last_result": "1 production(s) on page"
+   "last_checked": "2026-12-17T17:19:21.067Z",
+   "last_result": "unchanged"
   },
   "https://theateracademyofdelmarva.ticketspice.com": {
    "url": "https://theateracademyofdelmarva.ticketspice.com/",
@@ -958,7 +1083,7 @@
    "county": "worcester",
    "venue": "The Marva Theater",
    "city": "Pocomoke City, MD",
-   "last_checked": "2026-12-17T15:03:59.470Z",
+   "last_checked": "2026-12-17T17:19:21.651Z",
    "last_result": "HTTP 404"
   },
   "https://hcpss.booktix.com/dept/rhs": {
@@ -971,7 +1096,7 @@
    "city": "Fulton, MD",
    "fingerprint": "6cb812b2c9e012abaa41a0dea5900e5000b9ba83786180311b896f1e1dc4f679",
    "last_changed": "2026-12-16T18:51:19.205Z",
-   "last_checked": "2026-12-17T15:04:14.701Z",
+   "last_checked": "2026-12-17T17:19:22.176Z",
    "last_result": "unchanged"
   },
   "https://indiancreekschool.ludus.com/index.php": {
@@ -982,21 +1107,8 @@
    "county": "anne-arundel",
    "venue": "Jack and Nancy Becker Center for the Performing Arts",
    "city": "Crownsville, MD",
-   "last_checked": "2026-12-17T15:04:29.807Z",
+   "last_checked": "2026-12-17T17:19:37.510Z",
    "last_result": "HTTP 403"
-  },
-  "https://hcpss.booktix.com/dept/hohs": {
-   "url": "https://hcpss.booktix.com/dept/hohs/",
-   "fallbacks": [],
-   "origin": "listed",
-   "organization": "Howard HS Theatre",
-   "county": "howard",
-   "venue": "Howard High School",
-   "city": "Ellicott City, MD",
-   "fingerprint": "19cc2ba91a1046fc404880be081ebfc7e41fcddfc8208e8fb39d10253188c741",
-   "last_changed": "2026-12-16T18:51:51.346Z",
-   "last_checked": "2026-12-17T15:04:30.122Z",
-   "last_result": "unchanged"
   },
   "https://ccbctickets.universitytickets.com/w/default.aspx": {
    "url": "https://ccbctickets.universitytickets.com/w/default.aspx",
@@ -1006,7 +1118,7 @@
    "county": "baltimore-county",
    "venue": "Lecture Hall",
    "city": "Baltimore, MD",
-   "last_checked": "2026-12-17T15:04:30.405Z",
+   "last_checked": "2026-12-17T17:19:37.840Z",
    "last_result": "blocked by robots.txt",
    "shared_venue_page": true
   },
@@ -1020,7 +1132,7 @@
    "city": "Ellicott City, MD",
    "fingerprint": "0f6c2bb7c66650f9972858c41ff52be282223c7b426dee0321d197faf05dfbbc",
    "last_changed": "2026-12-16T18:52:04.650Z",
-   "last_checked": "2026-12-17T15:04:32.950Z",
+   "last_checked": "2026-12-17T17:19:38.324Z",
    "last_result": "unchanged"
   },
   "https://events.ticketleap.com/events/glyndonareaplayers": {
@@ -1033,7 +1145,7 @@
    "city": "Union Bridge, MD",
    "fingerprint": "722b001164a4c194e4b3c4b430fdcc96ed9d1309fb39708278515d4b593b637f",
    "last_changed": "2026-12-16T18:52:07.923Z",
-   "last_checked": "2026-12-17T15:04:33.768Z",
+   "last_checked": "2026-12-17T17:19:39.198Z",
    "last_result": "unchanged"
   },
   "https://bhsbulldogtheatre.ludus.com/index.php": {
@@ -1044,21 +1156,8 @@
    "county": "prince-georges",
    "venue": "Bowie Center for the Performing Arts",
    "city": "Bowie, MD",
-   "last_checked": "2026-12-17T15:04:48.846Z",
+   "last_checked": "2026-12-17T17:19:54.507Z",
    "last_result": "HTTP 403"
-  },
-  "https://onthestage.tickets/show/small-town-stars-theatre-company": {
-   "url": "https://onthestage.tickets/show/small-town-stars-theatre-company",
-   "fallbacks": [],
-   "origin": "listed",
-   "organization": "Small Town Stars Theatre Company",
-   "county": "carroll",
-   "venue": "Synergy Space Dance Studio",
-   "city": "Westminster, MD",
-   "fingerprint": "c9c8ef033b9a1e1bed66411d93420d3c296ee211caaad58166a3e108c8f9b044",
-   "last_changed": "2026-12-16T18:52:24.592Z",
-   "last_checked": "2026-12-17T15:04:48.967Z",
-   "last_result": "unchanged"
   },
   "https://hcpss.booktix.com/dept/lrhs": {
    "url": "https://hcpss.booktix.com/dept/lrhs/",
@@ -1070,7 +1169,7 @@
    "city": "Columbia, MD",
    "fingerprint": "e6ed0cce4e3d54297795db5a5a7afc34379cf89ea9fc0555639fd220d36e9db3",
    "last_changed": "2026-12-16T18:52:31.151Z",
-   "last_checked": "2026-12-17T15:04:49.167Z",
+   "last_checked": "2026-12-17T17:19:54.999Z",
    "last_result": "unchanged"
   },
   "https://hcpss.booktix.com/dept/hahs": {
@@ -1083,7 +1182,7 @@
    "city": "Columbia, MD",
    "fingerprint": "401181b7aada1d9f90b91fd9f13216b178d0f1553efd82e23ace2de3cb68b97e",
    "last_changed": "2026-12-16T18:52:33.950Z",
-   "last_checked": "2026-12-17T15:04:52.104Z",
+   "last_checked": "2026-12-17T17:19:57.745Z",
    "last_result": "unchanged"
   },
   "https://www.eventeny.com/events/the-bel-air-community-chorus-presents-magic-to-do-indoor-30266": {
@@ -1096,7 +1195,7 @@
    "city": "Joppatowne, MD",
    "fingerprint": "6417c2363d84c0546e46e1a580cbfc6b3dcc13f11b0bb435bc62404dd3ab963a",
    "last_changed": "2026-12-16T18:52:39.591Z",
-   "last_checked": "2026-12-17T15:04:52.410Z",
+   "last_checked": "2026-12-17T17:19:58.149Z",
    "last_result": "unchanged"
   },
   "https://www.eventeny.com/events/copy-of-the-bel-air-community-chorus-presents-magic-to-do-indoor-30270": {
@@ -1109,7 +1208,7 @@
    "city": "Bel Air, MD",
    "fingerprint": "ac2067555e313c3bc0ed0dc64d4eaccc44afb102512528c2e9eba2745f377dde",
    "last_changed": "2026-12-16T18:52:43.811Z",
-   "last_checked": "2026-12-17T15:04:55.320Z",
+   "last_checked": "2026-12-17T17:20:00.959Z",
    "last_result": "unchanged"
   },
   "https://hcpss.booktix.com/dept/mrhs": {
@@ -1122,7 +1221,7 @@
    "city": "Marriottsville, MD",
    "fingerprint": "d862fb19bede871273238f34ee9cb7027fba7c58502a19a740b713a1c6bb0b09",
    "last_changed": "2026-12-16T18:52:45.720Z",
-   "last_checked": "2026-12-17T15:04:55.496Z",
+   "last_checked": "2026-12-17T17:20:01.369Z",
    "last_result": "unchanged"
   },
   "https://search.seatyourself.biz/webstore/accounts/belairdrama/buy-tix": {
@@ -1135,7 +1234,7 @@
    "city": "Bel Air, MD",
    "fingerprint": "ec7042cdd21ac694d5c07b31bcde84b612c3f424cb6e7ef7a42836f372073d29",
    "last_changed": "2026-12-16T18:52:49.513Z",
-   "last_checked": "2026-12-17T15:04:56.457Z",
+   "last_checked": "2026-12-17T17:20:02.688Z",
    "last_result": "unchanged"
   },
   "https://events.ticketleap.com/events/street-lamp-productions": {
@@ -1148,7 +1247,7 @@
    "city": "Rising Sun, MD",
    "fingerprint": "b5fc1c359445fae80b75e1410a7e48199d8b216289639e581a3904c02eae57df",
    "last_changed": "2026-12-16T18:52:51.393Z",
-   "last_checked": "2026-12-17T15:04:57.086Z",
+   "last_checked": "2026-12-17T17:20:03.524Z",
    "last_result": "unchanged"
   },
   "https://hcpss.booktix.com/dept/rhhs": {
@@ -1161,7 +1260,7 @@
    "city": "Clarksville, MD",
    "fingerprint": "0eec32de4b8a460fcfdbbb0d8794d2299df21e4cc64e02f76887319c4be6e942",
    "last_changed": "2026-12-16T18:52:52.401Z",
-   "last_checked": "2026-12-17T15:04:58.477Z",
+   "last_checked": "2026-12-17T17:20:04.204Z",
    "last_result": "unchanged"
   },
   "https://croftoncardinalplayers.ludus.com/index.php": {
@@ -1172,7 +1271,7 @@
    "county": "anne-arundel",
    "venue": "Crofton High School Auditorium",
    "city": "Gambrils, MD",
-   "last_checked": "2026-12-17T15:05:13.587Z",
+   "last_checked": "2026-12-17T17:20:19.569Z",
    "last_result": "HTTP 403"
   },
   "https://chstheatrecompany.ludus.com/index.php": {
@@ -1183,7 +1282,7 @@
    "county": "anne-arundel",
    "venue": "Chesapeake High School",
    "city": "Pasadena, MD",
-   "last_checked": "2026-12-17T15:05:28.697Z",
+   "last_checked": "2026-12-17T17:20:34.899Z",
    "last_result": "HTTP 403"
   },
   "https://st-john-the-evangelist-catholic-church.square.site": {
@@ -1194,10 +1293,10 @@
    "county": "baltimore-county",
    "venue": "St. John the Evangelist Catholic Church",
    "city": "Hydes, MD",
-   "last_checked": "2026-12-17T15:05:29.535Z",
-   "last_result": "0 production(s) on page",
-   "fingerprint": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
-   "last_changed": "2026-12-17T15:05:29.535Z"
+   "fingerprint": "e56875c911fd54b369855c3d34030f0990da5b9c39b8bc147895878b9911059e",
+   "last_changed": "2026-12-17T17:20:35.670Z",
+   "last_checked": "2026-12-17T17:20:35.670Z",
+   "last_result": "0 production(s) on page"
   },
   "https://app.gostudiopro.com/tickets/foresthilldance": {
    "url": "https://app.gostudiopro.com/tickets/foresthilldance",
@@ -1207,10 +1306,10 @@
    "county": "harford",
    "venue": "The Warehouse Theatre @ E Street",
    "city": "Edgewood, MD",
-   "last_checked": "2026-12-17T15:05:30.888Z",
-   "last_result": "0 production(s) on page",
-   "fingerprint": "f824fa2a575617c2ec79a06683432a5bb1d57b760eaa40ac06c60625a3138572",
-   "last_changed": "2026-12-17T15:05:30.888Z"
+   "fingerprint": "471c6b0936694a8831d807071328aacca6c7ba80ac1343fc12e96d3b2c0dc4cc",
+   "last_changed": "2026-12-17T17:20:37.009Z",
+   "last_checked": "2026-12-17T17:20:37.009Z",
+   "last_result": "0 production(s) on page"
   },
   "https://cur8.com/1734": {
    "url": "https://cur8.com/1734",
@@ -1220,10 +1319,10 @@
    "county": "baltimore-county",
    "venue": "The Beth Tfiloh Dahan Community School",
    "city": "Pikesville, MD",
-   "last_checked": "2026-12-17T15:05:31.968Z",
-   "last_result": "0 production(s) on page",
    "fingerprint": "834527cab62c935858e76b2ab126e4102f0b9c778adbd66f0f94d1cdb0347d4f",
-   "last_changed": "2026-12-17T15:05:31.968Z"
+   "last_changed": "2026-12-17T15:05:31.968Z",
+   "last_checked": "2026-12-17T17:20:38.037Z",
+   "last_result": "unchanged"
   },
   "https://search.seatyourself.biz/webstore/accounts/cmw/buy-tix": {
    "url": "https://search.seatyourself.biz/webstore/accounts/cmw/buy-tix",
@@ -1233,10 +1332,10 @@
    "county": "harford",
    "venue": "C. Milton Wright High School",
    "city": "Bel Air, MD",
-   "last_checked": "2026-12-17T15:05:34.066Z",
-   "last_result": "0 production(s) on page",
    "fingerprint": "13431bca5e1ae3b744505773b6b1f14aa275e32f829587b7feb2d18360bad01d",
-   "last_changed": "2026-12-17T15:05:34.066Z"
+   "last_changed": "2026-12-17T15:05:34.066Z",
+   "last_checked": "2026-12-17T17:20:38.945Z",
+   "last_result": "unchanged"
   },
   "https://search.seatyourself.biz/webstore/accounts/pattersonmillhs/buy-tix": {
    "url": "https://search.seatyourself.biz/webstore/accounts/pattersonmillhs/buy-tix",
@@ -1246,10 +1345,10 @@
    "county": "harford",
    "venue": "Patterson Mill High School Auditorium",
    "city": "Bel Air, MD",
-   "last_checked": "2026-12-17T15:05:37.167Z",
-   "last_result": "0 production(s) on page",
    "fingerprint": "cb4d7fd73b541a14b59939456e39457741037d47ca871b15e4e2b37a9c9c1d05",
-   "last_changed": "2026-12-17T15:05:37.167Z"
+   "last_changed": "2026-12-17T15:05:37.167Z",
+   "last_checked": "2026-12-17T17:20:42.006Z",
+   "last_result": "unchanged"
   },
   "https://www.etix.com/ticket/v/39696/the-havre-de-grace-opera-house": {
    "url": "https://www.etix.com/ticket/v/39696/the-havre-de-grace-opera-house",
@@ -1259,10 +1358,10 @@
    "county": "harford",
    "venue": "The Havre De Grace Opera House",
    "city": "Havre De Grace, MD",
-   "last_checked": "2026-12-17T15:05:38.376Z",
-   "last_result": "0 production(s) on page",
    "fingerprint": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
-   "last_changed": "2026-12-17T15:05:38.376Z"
+   "last_changed": "2026-12-17T15:05:38.376Z",
+   "last_checked": "2026-12-17T17:20:42.297Z",
+   "last_result": "unchanged"
   },
   "https://events.ticketleap.com/events/truestethos": {
    "url": "https://events.ticketleap.com/events/truestethos",
@@ -1272,10 +1371,10 @@
    "county": "anne-arundel",
    "venue": "Studio 194, Chesapeake Arts Center",
    "city": "Brooklyn Park, MD",
-   "last_checked": "2026-12-17T15:05:39.879Z",
-   "last_result": "0 production(s) on page",
    "fingerprint": "b861be28f7118ab724b883d218c7220877b8d82c72219e75ea26dd53e34c066a",
-   "last_changed": "2026-12-17T15:05:39.879Z"
+   "last_changed": "2026-12-17T15:05:39.879Z",
+   "last_checked": "2026-12-17T17:20:42.839Z",
+   "last_result": "unchanged"
   },
   "https://www.stjames.edu/arts/theater": {
    "url": "https://www.stjames.edu/arts/theater",
@@ -1287,7 +1386,7 @@
    "county": "washington",
    "venue": "Kellam Auditorium",
    "city": "Hagerston, MD",
-   "last_checked": "2026-12-17T15:06:13.949Z",
+   "last_checked": "2026-12-17T17:21:16.170Z",
    "last_result": "HTTP 403"
   },
   "https://scsl.booktix.com/dept/main": {
@@ -1298,10 +1397,10 @@
    "county": "carroll",
    "venue": "South Carroll High School Auditorium",
    "city": "Sykesville, MD",
-   "last_checked": "2026-12-17T15:06:29.306Z",
-   "last_result": "0 production(s) on page",
    "fingerprint": "b0a78a20554cdb189e0c66e6c44abfa3ea8818abfabd243433dbc1b9c2ad2fb1",
-   "last_changed": "2026-12-17T15:06:29.306Z"
+   "last_changed": "2026-12-17T15:06:29.306Z",
+   "last_checked": "2026-12-17T17:21:31.861Z",
+   "last_result": "unchanged"
   },
   "https://calverthall.myschoolapp.com/page/event-detail?siteid=1732&ssl=1&register=48742": {
    "url": "https://calverthall.myschoolapp.com/page/event-detail?siteId=1732&ssl=1&register=48742",
@@ -1311,7 +1410,7 @@
    "county": "baltimore-county",
    "venue": "Calvert Hall Auditorium",
    "city": "Towson, MD",
-   "last_checked": "2026-12-17T15:06:30.580Z",
+   "last_checked": "2026-12-17T17:21:32.058Z",
    "last_result": "blocked by robots.txt"
   },
   "https://events.ticketleap.com/events/street-lamp-community-theatre-non-profit": {
@@ -1322,10 +1421,10 @@
    "county": "cecil",
    "venue": "Street Lamp Community Theatre",
    "city": "Rising Sun, MD",
-   "last_checked": "2026-12-17T15:06:31.382Z",
-   "last_result": "0 production(s) on page",
    "fingerprint": "6fac5b307edf344d828a02c8b1711060cbdb37b04630677b4e758bc81de85186",
-   "last_changed": "2026-12-17T15:06:31.382Z"
+   "last_changed": "2026-12-17T15:06:31.382Z",
+   "last_checked": "2026-12-17T17:21:32.917Z",
+   "last_result": "unchanged"
   }
  }
 }
