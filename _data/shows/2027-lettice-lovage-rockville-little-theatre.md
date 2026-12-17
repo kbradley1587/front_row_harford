@@ -1,17 +1,17 @@
 ---
 show_year: "2027"
-title: "Lettice Lovage"
-image: "/images/2027-lettice-lovage-rockville-little-theatre.jpg"
-venue: "F. Scott Fitzgerald Theatre"
-organization: "Rockville Little Theatre"
-city: "Rockville"
-county: "montgomery"
-season: "winter"
-genre: "play"
-audience: "family"
-price: "$24.50"
-ticket_url: "https://rlt-online.org/season/2026-2027/lettice-lovage/"
-source_url: "https://rlt-online.org/"
+title: Lettice Lovage
+image: /images/2027-lettice-lovage-rockville-little-theatre.jpg
+venue: F. Scott Fitzgerald Theatre
+organization: Rockville Little Theatre
+city: Rockville
+county: montgomery
+season: winter
+genre: play
+audience: family
+price: "Tickets: $24 adults / $22 students & seniors (+$0.50 fee)"
+ticket_url: https://rlt-online.org/season/2026-2027/lettice-lovage/
+source_url: https://rlt-online.org/
 performances:
   - weekday: Fri
     month: Jan
