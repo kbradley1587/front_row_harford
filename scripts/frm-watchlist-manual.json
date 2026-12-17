@@ -1,6 +1,10 @@
 {
-  "_how_to_use": "Add any page you want checked for new shows that isn't already covered (a theater's 'Season' or 'Events' page, a school's ticket page). The scanner also watches every organization you've listed in the last two seasons automatically, plus new ones it discovers. Copy the example line, fill it in, and delete the example.",
+  "_how_to_use": "Pages to check for new shows that the scanner can't work out on its own. The scanner also watches every organization you've listed in the last two seasons automatically, plus new ones it discovers. To add one, copy a line, change the url, organization and county, and keep the commas between lines. County must be the site's county name in lowercase with hyphens (e.g. prince-georges, baltimore-city).",
   "pages": [
-    { "url": "https://www.example.org/our-season", "organization": "EXAMPLE — delete this line", "county": "harford", "venue": "", "city": "" }
+    { "url": "https://bsfa.org/calendar-and-events", "organization": "Baltimore School for the Arts", "county": "baltimore-city", "venue": "", "city": "Baltimore" },
+    { "url": "https://www.tredavonplayers.org/schedule", "organization": "Tred Avon Players", "county": "talbot", "venue": "", "city": "Easton" },
+    { "url": "https://app.arts-people.com/index.php?ticketing=gac", "organization": "Greenbelt Arts Center", "county": "prince-georges", "venue": "Greenbelt Arts Center", "city": "Greenbelt" },
+    { "url": "https://theatreproject.org/upcoming-shows/", "organization": "Baltimore Theatre Project", "county": "baltimore-city", "venue": "Baltimore Theatre Project", "city": "Baltimore" },
+    { "url": "https://www.marvatheater.com/performing-arts", "organization": "", "county": "worcester", "venue": "Mar-Va Theater", "city": "Pocomoke City" }
   ]
 }

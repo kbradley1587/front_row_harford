@@ -60,11 +60,10 @@ const PLATFORM_RULES = [
   { host: /\.universitytickets\.com$/, page: u => u.origin + '/w/default.aspx' },
   { host: /^search\.seatyourself\.biz$/, page: u => { const m = u.pathname.match(/^\/webstore\/accounts\/[^/]+/); return m ? u.origin + m[0] + '/buy-tix' : null; } },
   { host: /^(www\.)?onthestage\.tickets$/, page: u => { const m = u.pathname.match(/^\/show\/[^/]+/); return m ? 'https://onthestage.tickets' + m[0] : null; } },
-  { host: /\.ticketspice\.com$/, page: u => u.origin + '/' },
   { host: /^cur8\.com$/, page: u => { const m = u.pathname.match(/^\/(\d+)\//); return m ? u.origin + '/' + m[1] : u.origin + u.pathname; } },
 ];
 // Pages that are never useful to watch.
-const NEVER_WATCH = /(^|\.)(facebook\.com|instagram\.com|beacons\.ai|zeffy\.com|givesmart\.com|gofan\.co|schoolcashonline\.com|sites\.google\.com|purplepass\.com)$/;
+const NEVER_WATCH = /(^|\.)(ticketspice\.com|facebook\.com|instagram\.com|beacons\.ai|zeffy\.com|givesmart\.com|gofan\.co|schoolcashonline\.com|sites\.google\.com|purplepass\.com)$/;
 
 // ───────────────────────── small helpers ─────────────────────────
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -102,6 +101,7 @@ function watchTargetsFor(url) {
   // page named for one show and year) is replaced by the site's listing page, with fallbacks.
   const segs = u.pathname.split('/').filter(Boolean);
   const root = u.origin + '/';
+  if (segs.length && /^(post|posts|blog|news|single-post)$/i.test(segs[0])) return { url: root, fallbacks: [] };
   const kw = segs.findIndex(x => /^(event|events|product|products|show|shows|production|productions|performances?)$/i.test(x));
   if (kw >= 0 && segs.length > kw + 1) {
     const listing = u.origin + '/' + segs.slice(0, kw + 1).join('/') + '/';
@@ -420,7 +420,7 @@ function buildWatchList(shows, state) {
   // pages found by DISCOVER are carried over.
   const old = state.pages || {};
   const pages = {};
-  for (const [k, v] of Object.entries(old)) if (String(v.origin || '').startsWith('discovered')) pages[k] = v;
+  for (const [k, v] of Object.entries(old)) if (String(v.origin || '').startsWith('discovered') && !v.retired) pages[k] = v;
   const orgsOn = {};
   const add = (url, info, origin) => {
     const t = watchTargetsFor(url); if (!t) return;
@@ -429,7 +429,7 @@ function buildWatchList(shows, state) {
     if (!pages[key]) {
       const h = old[key] || {};
       pages[key] = { url: t.url, fallbacks: t.fallbacks, origin, organization: info.organization || '', county: info.county || '', venue: info.venue || '', city: info.city || '',
-        ...(h.fingerprint ? { fingerprint: h.fingerprint, last_changed: h.last_changed } : {}), ...(h.last_checked ? { last_checked: h.last_checked, last_result: h.last_result } : {}) };
+        ...(h.fingerprint ? { fingerprint: h.fingerprint, last_changed: h.last_changed } : {}), ...(h.last_checked ? { last_checked: h.last_checked, last_result: h.last_result } : {}), ...(h.misses ? { misses: h.misses } : {}), ...(h.retired && origin !== 'manual' ? { retired: h.retired } : {}) };
       if (h.url && h.url !== t.url && !h.fallbacks?.length) pages[key].url = h.url; // keep a working fallback we switched to
     }
   };
@@ -443,6 +443,13 @@ function buildWatchList(shows, state) {
     const manual = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/frm-watchlist-manual.json'), 'utf8')).pages || [];
     for (const m of manual) if (m.url && !/^EXAMPLE/i.test(m.organization || '')) add(m.url, m, 'manual');
   } catch { /* no manual file */ }
+  // A manual entry replaces a broken page the scanner found on its own for the same organization.
+  const manualOrgs = Object.values(pages).filter(p => p.origin === 'manual' && p.organization).map(p => orgKey(p.organization));
+  for (const [k, v] of Object.entries(pages)) {
+    if (!String(v.origin || '').startsWith('discovered') || !/HTTP|fetch failed|unreachable|timeout|blocked/.test(v.last_result || '')) continue;
+    const o = orgKey(v.organization || '');
+    if (o && manualOrgs.some(m => m && (o.includes(m) || m.includes(o)))) delete pages[k];
+  }
   // A venue page used by several groups (an opera house, an arts center): don't pin it to one organization.
   for (const [key, orgs] of Object.entries(orgsOn)) if (orgs.size > 1 && pages[key]) Object.assign(pages[key], { organization: '', shared_venue_page: true });
   return pages;
@@ -454,7 +461,7 @@ function pageFingerprint(page) {
 }
 
 async function runWatch(state, map, baseline, stats) {
-  const pages = Object.values(state.pages);
+  const pages = Object.values(state.pages).filter(w => !w.retired);
   log('\nWATCH: ' + pages.length + ' organization pages');
   for (const w of pages) {
     let page = await getPage(w.url);
@@ -467,7 +474,14 @@ async function runWatch(state, map, baseline, stats) {
     const organizer = page?.links?.find(l => /eventbrite\.com\/o\//.test(l.href));
     if (organizer && /eventbrite\.com\/e\//.test(w.url)) { const p = await getPage(organizer.href); if (p && !p.error && !p.blocked) { log(' ↪ watching Eventbrite organizer page ' + organizer.href); w.url = organizer.href; page = p; } }
     w.last_checked = new Date().toISOString();
-    if (!page || page.blocked || page.error) { w.last_result = page?.blocked ? 'blocked by ' + page.blocked : page?.error || 'unreachable'; stats.pageErrors++; log(' ✗ ' + w.url + ' — ' + w.last_result); continue; }
+    if (!page || page.blocked || page.error) {
+      w.last_result = page?.blocked ? 'blocked by ' + page.blocked : page?.error || 'unreachable';
+      // A page that is gone (404/410) three runs in a row is retired; a manual entry or a newer ticket link can replace it.
+      w.misses = /HTTP 40[4]|HTTP 410/.test(w.last_result) ? (w.misses || 0) + 1 : 0;
+      if (w.misses >= 3) { w.retired = FRM.today(); log(' ⌫ retired ' + w.url + ' (gone 3 runs in a row)'); }
+      stats.pageErrors++; log(' ✗ ' + w.url + ' — ' + w.last_result); continue;
+    }
+    w.misses = 0;
     const fp = pageFingerprint(page);
     if (w.fingerprint === fp) { w.last_result = 'unchanged'; stats.unchanged++; continue; }
     log(' • ' + (w.organization || w.url) + ' — page changed, reading…');
@@ -564,10 +578,10 @@ async function verifyOnOwnPage(c) {
 }
 
 function addToWatch(state, c) {
-  const page = watchPageFor(c.ticket_url) || watchPageFor(c.source_url);
-  if (!page) return;
-  const key = urlKey(page);
-  if (!state.pages[key]) { state.pages[key] = { url: page, origin: 'discovered ' + FRM.today(), organization: c.organization, county: c.county, venue: c.venue, city: c.city }; log('   ↳ now watching ' + page); }
+  const t = watchTargetsFor(c.ticket_url) || watchTargetsFor(c.source_url);
+  if (!t) return;
+  const key = urlKey(t.url);
+  if (!state.pages[key]) { state.pages[key] = { url: t.url, fallbacks: t.fallbacks, origin: 'discovered ' + FRM.today(), organization: c.organization, county: c.county, venue: c.venue, city: c.city }; log('   ↳ now watching ' + t.url); }
 }
 
 // ───────────────────────── artwork ─────────────────────────
