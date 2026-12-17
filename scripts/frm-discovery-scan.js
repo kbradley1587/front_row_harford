@@ -517,6 +517,34 @@ async function enrichFromDetail(c, context) {
   return c;
 }
 
+// ───────────────────────── dates for waiting drafts ─────────────────────────
+// Drafts still waiting without dates: every few days, re-read the show's own page in case the
+// theater has posted times there without changing its main listing page.
+const DATE_RECHECK_DAYS = 3, MAX_DATE_RECHECKS = 20;
+async function refreshUndated(map, baseline, stats) {
+  const due = [...map.values()].filter(c => c.status === 'pending' && !(c.performances || []).length && c.ticket_url && !isAggregator(c.ticket_url) &&
+    (!c.dates_checked_at || (Date.now() - Date.parse(c.dates_checked_at)) / 86400000 >= DATE_RECHECK_DAYS))
+    .sort((a, b) => String(a.dates_checked_at || '').localeCompare(String(b.dates_checked_at || ''))).slice(0, MAX_DATE_RECHECKS);
+  if (!due.length) return;
+  log('\nDATES: re-checking ' + due.length + ' waiting draft(s) with no dates yet');
+  for (const c of due) {
+    c.dates_checked_at = new Date().toISOString();
+    const page = await getPage(c.ticket_url);
+    if (!page || page.error || page.blocked) continue;
+    let detail;
+    try { detail = (await extractProductions(page, { organization: c.organization, county: c.county, venue: c.venue, city: c.city }, true))[0]; } catch { continue; }
+    const d = detail && clean({ ...detail, detail_url: c.ticket_url, source_url: detail.source_url || c.source_url }, c);
+    if (!d || titleKey(d.title) !== titleKey(c.title) || !d.performances.length) continue;
+    c.performances = d.performances;
+    c.notes = String(c.notes || '').replace('Performance times not confirmed — check the ticket page. ', '');
+    for (const k of ['venue', 'city', 'price', 'address', 'genre', 'audience']) if (!c[k] && d[k]) c[k] = d[k];
+    if (!c.season) c.season = d.season;
+    if (alreadyListed(c, baseline)) { map.delete(c.id); stats.alreadyListed++; log(' · ' + c.title + ' — now on the site already; removed from the Desk'); continue; }
+    if (!c.prepared_art_path) { c._detailPage = page; c.art_checked_at = ''; }
+    stats.datesFound++; log(' 📅 ' + c.title + ' — ' + c.performances.length + ' performance(s) found');
+  }
+}
+
 // ───────────────────────── discover ─────────────────────────
 const COUNTY_GROUPS = [
   ['allegany', 'garrett', 'washington', 'frederick', 'carroll', 'montgomery'],
@@ -671,9 +699,11 @@ async function main() {
   }
   if (process.env.FRM_RESET_PENDING === 'true') log('Reset: cleared pending drafts; kept ' + map.size + ' reviewed decisions.');
 
-  const stats = { added: 0, updated: 0, alreadyListed: 0, unchanged: 0, pageErrors: 0, discoverRejected: 0, discoverErrors: 0, artFound: 0, artNone: 0 };
+  const stats = { added: 0, updated: 0, alreadyListed: 0, unchanged: 0, pageErrors: 0, discoverRejected: 0, discoverErrors: 0, artFound: 0, artNone: 0, datesFound: 0 };
   if (mode === 'watch' || mode === 'both') await runWatch(state, map, baseline, stats);
   if (mode === 'discover' || mode === 'both') await runDiscover(state, map, baseline, stats);
+
+  await refreshUndated(map, baseline, stats);
 
   log('\nARTWORK');
   for (const c of map.values()) {
@@ -693,6 +723,7 @@ async function main() {
   log('Watching ' + Object.keys(state.pages).length + ' organization pages (' + stats.unchanged + ' unchanged, ' + stats.pageErrors + ' unreachable)');
   log('New drafts: ' + stats.added + ' · updated drafts: ' + stats.updated + ' · skipped (already on FRM or already reviewed): ' + stats.alreadyListed);
   if (mode !== 'watch') log('Discovery finds rejected (official page didn\'t confirm): ' + stats.discoverRejected);
+  log('Dates found for drafts that were waiting on them: ' + stats.datesFound);
   log('Artwork found this run: ' + stats.artFound + ' · no image available: ' + stats.artNone);
   log('Waiting in the Discovery Desk: ' + pending.length + ' (' + pending.filter(c => c.prepared_art_path).length + ' with artwork)');
   log('AI page reads this run: ' + aiCalls);
