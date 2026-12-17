@@ -41,7 +41,7 @@ async function load() {
     records = (data.candidates || []).map(c => ({ ...c, performances: c.performances || [], artMode: c.prepared_art_path ? 'prepared' : 'placeholder' }));
     baseline = data.baseline || [];
     publishEnabled = !!data.publishEnabled;
-    selected = records.find(c => c.id === selected)?.id || records.find(c => c.status === 'pending')?.id || records[0]?.id || null;
+    selected = records.find(c => c.id === selected)?.id || records.filter(c => c.status === 'pending').sort(bySoonest)[0]?.id || records[0]?.id || null;
     el('mode').textContent = publishEnabled ? 'LIVE · APPROVE PUBLISHES' : 'TEST MODE · NO PUBLISHING';
     el('list-note').textContent = data.checked_at ? 'Last scan ' + new Date(data.checked_at).toLocaleString() : 'No scan yet';
     msg(data.setup || (publishEnabled ? 'Live mode. Check the details, then Approve & publish.' : 'Test mode. Approve only validates; nothing changes on the public site.'));
@@ -117,6 +117,18 @@ function field(parent, c, key, label, opts, wide = false) {
   i.addEventListener('input', () => { c[key] = i.value; renderQueue(); updatePoster(c); updateDuplicate(c); });
   wrap.append(head, i); parent.append(wrap);
 }
+// Soonest upcoming performance first; shows with no dates yet go to the bottom.
+function nextShow(c) {
+  const today = FRM.today();
+  const dates = c.performances.filter(p => p && p !== 'T' && p.slice(0, 10) >= today).sort();
+  return dates[0] || '';
+}
+function bySoonest(a, b) {
+  const x = nextShow(a), y = nextShow(b);
+  if (x && y) return x < y ? -1 : x > y ? 1 : a.title.localeCompare(b.title);
+  if (x || y) return x ? -1 : 1;
+  return a.title.localeCompare(b.title);
+}
 function renderStats() {
   el('found').textContent = records.length;
   el('pending').textContent = records.filter(c => c.status === 'pending').length;
@@ -130,12 +142,13 @@ function renderQueue() {
     if (!v.some(c => c.id === selected)) selected = v[0]?.id || null; render();
   }));
   const list = el('queue'); list.replaceChildren();
-  const visible = records.filter(c => filter === 'all' || c.status === filter);
+  const visible = records.filter(c => filter === 'all' || c.status === filter).sort(bySoonest);
   if (!visible.length) { list.append(E('div', 'empty', 'No drafts in this view.')); return; }
   for (const c of visible) {
     const b = button('', 'draft' + (c.id === selected ? ' selected' : ''), () => { selected = c.id; render(); });
-    const first = c.performances.slice().sort()[0];
-    b.append(E('b', '', c.title), E('small', '', c.organization + ' • ' + (FRM.counties[c.county] || 'county?') + (first ? ' • ' + first.slice(0, 10) : ' • dates TBD')),
+    const next = nextShow(c);
+    const when = next ? new Date(next.slice(0, 10) + 'T12:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) : 'dates TBD';
+    b.append(E('b', '', c.title), E('small', '', when + ' • ' + c.organization + ' • ' + (FRM.counties[c.county] || 'county?')),
       E('span', 'tag status-' + c.status, statusLabel(c)), ' ', E('span', 'tag', c.prepared_art_path ? '🖼 artwork' : 'title card'));
     list.append(b);
   }
