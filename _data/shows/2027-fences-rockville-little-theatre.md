@@ -1,17 +1,17 @@
 ---
 show_year: "2027"
-title: "Fences"
-image: "/images/2027-fences-rockville-little-theatre.jpg"
-venue: "F. Scott Fitzgerald Theatre"
-organization: "Rockville Little Theatre"
-city: "Rockville"
-county: "montgomery"
-season: "spring"
-genre: "play"
-audience: "adult"
-price: "$24 / $22 students & seniors (+$0.50 fee)"
-ticket_url: "https://fscottfitzgerald.showare.com/eventperformances.asp?evt=261"
-source_url: "https://rlt-online.org/"
+title: Fences
+image: /images/fences.png
+venue: F. Scott Fitzgerald Theatre
+organization: Rockville Little Theatre
+city: Rockville
+county: montgomery
+season: spring
+genre: play
+audience: adult
+price: $24 / $22 students & seniors (+$0.50 fee)
+ticket_url: https://fscottfitzgerald.showare.com/eventperformances.asp?evt=261
+source_url: https://rlt-online.org/
 performances:
   - weekday: Fri
     month: Apr
