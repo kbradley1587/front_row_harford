@@ -9,7 +9,7 @@ county: montgomery
 season: spring
 genre: play
 audience: adult
-price: $24 / $22 students & seniors (+$0.50 fee)
+price: "Tickets: $24 / $22 students & seniors (+$0.50 fee)"
 ticket_url: https://fscottfitzgerald.showare.com/eventperformances.asp?evt=261
 source_url: https://rlt-online.org/
 performances:
