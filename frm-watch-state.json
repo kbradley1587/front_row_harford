@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-24T17:53:39.573Z",
+ "updated_at": "2026-12-25T17:56:59.272Z",
  "pages": {
   "https://www.potomacplaymakers.org/events": {
    "url": "https://www.potomacplaymakers.org/events/",
@@ -8,7 +8,7 @@
    "county": "washington",
    "venue": "Potomac Playmakers Performing Arts Center",
    "city": "Hagerstown",
-   "last_checked": "2026-12-24T17:43:07.747Z",
+   "last_checked": "2026-12-25T17:44:45.586Z",
    "fingerprint": "29a9b62636952b075f47521bccbf396959a6f44dda71824006ee2c55d18199ab",
    "last_result": "unchanged",
    "last_changed": "2026-12-16T18:40:10.322Z",
@@ -21,7 +21,7 @@
    "county": "washington",
    "venue": "Potomac Playmakers Performing Arts Center",
    "city": "Hagerstown",
-   "last_checked": "2026-12-24T17:43:11.076Z",
+   "last_checked": "2026-12-25T17:44:48.258Z",
    "fingerprint": "f1a14af6e07cfa858e3486255199bcce4119785c282283e70d623e28d033be52",
    "last_result": "unchanged",
    "last_changed": "2026-12-16T18:40:36.644Z",
@@ -34,9 +34,9 @@
    "county": "montgomery",
    "venue": "F. Scott Fitzgerald Theatre",
    "city": "Rockville",
-   "last_checked": "2026-12-24T17:43:26.298Z",
+   "last_checked": "2026-12-25T17:45:04.238Z",
    "fingerprint": "0da0a721e73e397743b02253d018a1de3d438d8fd83af6f3d24f0cb0ccd97846",
-   "last_result": "HTTP 403",
+   "last_result": "unchanged",
    "last_changed": "2026-12-17T17:13:27.237Z",
    "misses": 0
   },
@@ -47,7 +47,7 @@
    "county": "montgomery",
    "venue": "F. Scott Fitzgerald Theatre",
    "city": "Rockville",
-   "last_checked": "2026-12-24T17:43:26.579Z",
+   "last_checked": "2026-12-25T17:45:04.854Z",
    "fingerprint": "b1a5257f72efccaed9716cbb72cfcb1ac33b9d2bdb42df48a34fb181790ec063",
    "last_result": "unchanged",
    "last_changed": "2026-12-16T18:41:17.770Z",
@@ -60,7 +60,7 @@
    "county": "carroll",
    "venue": "WMC Alumni Hall",
    "city": "Westminster",
-   "last_checked": "2026-12-24T17:43:27.436Z",
+   "last_checked": "2026-12-25T17:45:05.497Z",
    "fingerprint": "fb0228b9677bd833ee5bbf7b16fb8d2f5a588ba35b377fa19df91417df7aa1cd",
    "last_result": "unchanged",
    "last_changed": "2026-12-16T18:41:25.300Z",
@@ -73,10 +73,10 @@
    "county": "howard",
    "venue": "Jim Rouse Theatre",
    "city": "Columbia",
-   "last_checked": "2026-12-24T17:43:28.823Z",
-   "fingerprint": "99f135a9798cdf6948003fa2630cdd8551195d4e96381d7d3e864dde1098454d",
-   "last_result": "unchanged",
-   "last_changed": "2026-12-23T17:54:22.026Z",
+   "last_checked": "2026-12-25T17:45:06.003Z",
+   "fingerprint": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+   "last_result": "0 production(s) on page",
+   "last_changed": "2026-12-25T17:45:06.003Z",
    "misses": 0
   },
   "https://www.vagabondplayers.org": {
@@ -86,10 +86,10 @@
    "county": "baltimore-city",
    "venue": "Vagabond Players",
    "city": "Baltimore",
-   "last_checked": "2026-12-24T17:43:29.441Z",
-   "fingerprint": "c4ce9852e751179b0b1d4ed406bda02bf91ea8ed2e8a6657dd21a6a91d0f9571",
-   "last_result": "unchanged",
-   "last_changed": "2026-12-21T20:14:59.263Z",
+   "last_checked": "2026-12-25T17:45:09.463Z",
+   "fingerprint": "0d3e3d7d20ed54e8cf63ca686e32816220b3b66024a302e26b9e50e43f17ae9a",
+   "last_result": "1 production(s) on page",
+   "last_changed": "2026-12-25T17:45:09.463Z",
    "misses": 0
   },
   "https://arena-players-incorporated.ticketbud.com": {
@@ -99,7 +99,7 @@
    "county": "baltimore-city",
    "venue": "Arena Players",
    "city": "Baltimore",
-   "last_checked": "2026-12-24T17:43:29.892Z",
+   "last_checked": "2026-12-25T17:45:14.631Z",
    "fingerprint": "7af5ad536ad52051323493c80ee7dbc224306139e37795e62abee68bd079c0e8",
    "last_result": "unchanged",
    "last_changed": "2026-12-16T18:42:27.150Z",
@@ -112,7 +112,7 @@
    "county": "prince-georges",
    "venue": "Greenbelt Arts Center",
    "city": "Greenbelt",
-   "last_checked": "2026-12-24T17:43:30.480Z",
+   "last_checked": "2026-12-25T17:45:15.158Z",
    "fingerprint": "ce14ece61fe6282a059ce108880bf6f8034e4c41f730b6aef2f9c3e26a915c0f",
    "last_result": "unchanged",
    "last_changed": "2026-12-21T20:15:03.464Z",
@@ -125,7 +125,7 @@
    "county": "prince-georges",
    "venue": "Greenbelt Arts Center",
    "city": "Greenbelt",
-   "last_checked": "2026-12-24T17:43:33.795Z",
+   "last_checked": "2026-12-25T17:45:18.427Z",
    "fingerprint": "d49df8329f431036400965ba98b7a71a29745f37ee6a13eac4185ba959eb0309",
    "last_result": "unchanged",
    "last_changed": "2026-12-16T18:43:00.412Z",
@@ -138,7 +138,7 @@
    "county": "charles",
    "venue": "Port Tobacco Players Theater",
    "city": "La Plata",
-   "last_checked": "2026-12-24T17:43:34.168Z",
+   "last_checked": "2026-12-25T17:45:18.734Z",
    "fingerprint": "39a0496a92cf8acff73088b4f96d42cca71ce708a9a06f2b2c08abba8914022c",
    "last_result": "unchanged",
    "last_changed": "2026-12-21T20:15:17.946Z",
@@ -151,7 +151,7 @@
    "county": "wicomico",
    "venue": "Holloway Hall, Jackson Family Auditorium",
    "city": "Salisbury",
-   "last_checked": "2026-12-24T17:43:34.406Z",
+   "last_checked": "2026-12-25T17:45:19.319Z",
    "fingerprint": "3cfe84338013140a84547c6582c6740a7eedac8dbb649fa30d4a77fbaff3abea",
    "last_result": "unchanged",
    "last_changed": "2026-12-16T18:43:10.016Z",
@@ -168,7 +168,7 @@
    "county": "montgomery",
    "venue": "Theatre Arts Arena, Montgomery College Rockville Campus",
    "city": "Rockville",
-   "last_checked": "2026-12-24T17:43:34.945Z",
+   "last_checked": "2026-12-25T17:45:20.077Z",
    "misses": 0,
    "fingerprint": "e8077b5d69a840c13227cf8ecaecf6cc89fad05c7c51f9efb5cd3223bc035659",
    "last_result": "unchanged",
@@ -184,7 +184,7 @@
    "county": "montgomery",
    "venue": "Robert E. Parilla Performing Arts Center",
    "city": "Rockville",
-   "last_checked": "2026-12-24T17:43:37.854Z",
+   "last_checked": "2026-12-25T17:45:22.909Z",
    "misses": 0,
    "fingerprint": "71bb10b8ae62ec1b03d4f6e316d647a0bb8f499c72454c9da3ff800bc70b9048",
    "last_result": "unchanged",
@@ -200,7 +200,7 @@
    "county": "frederick",
    "venue": "The Performing Arts Factory",
    "city": "Frederick",
-   "last_checked": "2026-12-24T17:43:38.295Z",
+   "last_checked": "2026-12-25T17:45:23.501Z",
    "misses": 0,
    "fingerprint": "9d2341d6be1c362de3993dee314a0c48313550a4bacb25a939682a8e0e3bd327",
    "last_result": "unchanged",
@@ -216,10 +216,10 @@
    "county": "frederick",
    "venue": "Weinberg Center for the Arts",
    "city": "Frederick",
-   "last_checked": "2026-12-24T17:43:53.872Z",
+   "last_checked": "2026-12-25T17:45:39.089Z",
    "misses": 0,
    "fingerprint": "7ab7fe838d60ec0b71ac2ae3000174c878f9355d4fc9e77d920bb54c8e70ef88",
-   "last_result": "2 production(s) on page",
+   "last_result": "unchanged",
    "last_changed": "2026-12-24T17:43:53.872Z"
   },
   "https://www.marylandyouthballet.org/performances": {
@@ -232,7 +232,7 @@
    "county": "montgomery",
    "venue": "Montgomery College Cultural Arts Center",
    "city": "Silver Spring",
-   "last_checked": "2026-12-24T17:44:10.469Z",
+   "last_checked": "2026-12-25T17:45:39.902Z",
    "misses": 0,
    "fingerprint": "66530f706ea36677f42a03cb46c8f74901b0cc35487e7a23ec500c5f649a0ea7",
    "last_result": "unchanged",
@@ -248,7 +248,7 @@
    "county": "howard",
    "venue": "Silhouette Stages",
    "city": "Columbia",
-   "last_checked": "2026-12-24T17:44:10.906Z",
+   "last_checked": "2026-12-25T17:45:40.098Z",
    "misses": 0,
    "fingerprint": "70c6654932fd58648c9bfedc88c27af6df65d120ade205c40b6d1e6a4dccff8e",
    "last_result": "unchanged",
@@ -264,7 +264,7 @@
    "county": "anne-arundel",
    "venue": "Colonial Players Theater",
    "city": "Annapolis",
-   "last_checked": "2026-12-24T17:44:11.340Z",
+   "last_checked": "2026-12-25T17:45:40.791Z",
    "misses": 0,
    "fingerprint": "095d684415d49975de4ddc20af98ab4e4f42d3586e5429ecdd9374f02f0c5e1f",
    "last_result": "unchanged",
@@ -278,7 +278,7 @@
    "county": "baltimore-city",
    "venue": "Iron Crow Theatre",
    "city": "Baltimore",
-   "last_checked": "2026-12-24T17:44:11.592Z",
+   "last_checked": "2026-12-25T17:45:41.281Z",
    "misses": 0,
    "fingerprint": "7ba8597c0eadc7c93afaac1f603f33140f3f67437343709ff9d2d6acf6701489",
    "last_result": "unchanged",
@@ -294,7 +294,7 @@
    "county": "st-marys",
    "venue": "Three Notch Theatre",
    "city": "Lexington Park",
-   "last_checked": "2026-12-24T17:44:11.903Z",
+   "last_checked": "2026-12-25T17:45:41.759Z",
    "misses": 0,
    "fingerprint": "635f5c8722bbe665d8a6d96d9d2cfb9df7c27e92381e8675b004b4b23157e2b9",
    "last_result": "unchanged",
@@ -308,7 +308,7 @@
    "county": "st-marys",
    "venue": "Three Notch Theatre",
    "city": "Lexington Park",
-   "last_checked": "2026-12-24T17:44:12.331Z",
+   "last_checked": "2026-12-25T17:45:42.293Z",
    "misses": 0,
    "fingerprint": "44c10d3f2f39d8808c9ec32c5b236f9e5b2020cea5ae63f5b38549c0c57fd0c0",
    "last_result": "unchanged",
@@ -324,11 +324,11 @@
    "county": "st-marys",
    "venue": "Great Mills High School",
    "city": "Great Mills",
-   "last_checked": "2026-12-24T17:44:12.952Z",
+   "last_checked": "2026-12-25T17:45:43.222Z",
    "misses": 0,
-   "fingerprint": "ffe342b1bb9983b000a5e7479b48a621308646e36b80462ab5aaa1d8a9a2f510",
+   "fingerprint": "18d1f1340ee48891e374dde965366c499f75944e0a2b32890e3b696973bff95f",
    "last_result": "1 production(s) on page",
-   "last_changed": "2026-12-24T17:44:12.952Z"
+   "last_changed": "2026-12-25T17:45:43.222Z"
   },
   "https://app.arts-people.com/index.php?ticketing=supa": {
    "url": "https://app.arts-people.com/index.php?ticketing=supa",
@@ -338,7 +338,7 @@
    "county": "wicomico",
    "venue": "Holloway Hall, Jackson Family Auditorium",
    "city": "Salisbury",
-   "last_checked": "2026-12-24T17:44:16.742Z",
+   "last_checked": "2026-12-25T17:45:45.823Z",
    "misses": 0,
    "fingerprint": "ad37bfbded5c3fb7a4434b05e9d7aa5a152003bf1bcb6cad457823bace998487",
    "last_result": "unchanged",
@@ -354,7 +354,7 @@
    "county": "talbot",
    "venue": "St. Mark's United Methodist Church",
    "city": "Easton",
-   "last_checked": "2026-12-24T17:44:16.930Z",
+   "last_checked": "2026-12-25T17:45:46.014Z",
    "misses": 0,
    "fingerprint": "f98366a62ac60793ef931ffcb83aef92f48c8039c200805869ccc771b2a378fb",
    "last_result": "unchanged",
@@ -368,7 +368,7 @@
    "county": "wicomico",
    "venue": "",
    "city": "Salisbury",
-   "last_checked": "2026-12-24T17:44:17.709Z",
+   "last_checked": "2026-12-25T17:45:46.563Z",
    "misses": 0,
    "fingerprint": "821c200d4853548e1dccc45390cfe40de7a30c5497cff15398ce777e45813be1",
    "last_result": "unchanged",
@@ -386,7 +386,7 @@
    "city": "Baltimore",
    "fingerprint": "1d77b62e1923b8adac310424e3667c30d8b624f15ba639e67e6100ec76b1c061",
    "last_changed": "2026-12-21T20:15:23.688Z",
-   "last_checked": "2026-12-24T17:44:21.774Z",
+   "last_checked": "2026-12-25T17:45:50.701Z",
    "last_result": "fetch failed",
    "misses": 0
   },
@@ -400,7 +400,7 @@
    "city": "Westminster",
    "fingerprint": "38f52fbb337cbdd629f5d042c94b9cc3ae65c16d4a165897ef94b3ad062c2b19",
    "last_changed": "2026-12-19T15:55:08.076Z",
-   "last_checked": "2026-12-24T17:44:22.434Z",
+   "last_checked": "2026-12-25T17:45:51.292Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -412,7 +412,7 @@
    "county": "baltimore-county",
    "venue": "St. Demetrios Greek Orthodox Church",
    "city": "Parkville, MD",
-   "last_checked": "2026-12-24T17:44:37.636Z",
+   "last_checked": "2026-12-25T17:46:06.373Z",
    "last_result": "HTTP 403",
    "misses": 0
   },
@@ -426,7 +426,7 @@
    "city": "Ellicott City",
    "fingerprint": "19cc2ba91a1046fc404880be081ebfc7e41fcddfc8208e8fb39d10253188c741",
    "last_changed": "2026-12-16T18:51:51.346Z",
-   "last_checked": "2026-12-24T17:44:53.426Z",
+   "last_checked": "2026-12-25T17:46:22.311Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -438,7 +438,7 @@
    "county": "washington",
    "venue": "The Maryland Theatre",
    "city": "Hagerstown",
-   "last_checked": "2026-12-24T17:44:53.881Z",
+   "last_checked": "2026-12-25T17:46:22.419Z",
    "last_result": "blocked by robots.txt",
    "misses": 0
   },
@@ -452,10 +452,10 @@
    "county": "howard",
    "venue": "Jim Rouse Theatre",
    "city": "Columbia",
-   "fingerprint": "f0110c17c02ec190c1f90aea972440f5bcfdc24ba8afc0afdfca0014bee0fdd2",
-   "last_changed": "2026-12-23T17:55:58.551Z",
-   "last_checked": "2026-12-24T17:44:54.090Z",
-   "last_result": "unchanged",
+   "fingerprint": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+   "last_changed": "2026-12-25T17:46:22.611Z",
+   "last_checked": "2026-12-25T17:46:22.611Z",
+   "last_result": "0 production(s) on page",
    "misses": 0
   },
   "https://theatreproject.org/broadway-in-baltimore": {
@@ -470,7 +470,7 @@
    "city": "Baltimore",
    "fingerprint": "c0c34e091c817231df6181dd833bb85c71f94b28b0d8fe649bfdd5e35d91a540",
    "last_changed": "2026-12-21T20:16:06.318Z",
-   "last_checked": "2026-12-24T17:44:57.594Z",
+   "last_checked": "2026-12-25T17:46:27.298Z",
    "last_result": "fetch failed",
    "misses": 0
   },
@@ -484,7 +484,7 @@
    "city": "Oxford",
    "fingerprint": "72091d4d0185a84ff1ccff20e3107aa03c29e81b78a73cab9a27a83e81792e8f",
    "last_changed": "2026-12-18T16:49:34.681Z",
-   "last_checked": "2026-12-24T17:44:57.766Z",
+   "last_checked": "2026-12-25T17:46:27.501Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -500,7 +500,7 @@
    "city": "Edgewood",
    "fingerprint": "1936de5f585e8bfbdee1d26de71294600d338c2da6abf81b0788f21685e4f0eb",
    "last_changed": "2026-12-22T18:02:51.105Z",
-   "last_checked": "2026-12-24T17:44:59.776Z",
+   "last_checked": "2026-12-25T17:46:27.709Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -514,7 +514,7 @@
    "city": "Silver Spring, MD",
    "fingerprint": "7072037549499ab9e048d5ba4c79fbb60e906ec485422af872ea70a5fd306a00",
    "last_changed": "2026-12-16T18:43:36.713Z",
-   "last_checked": "2026-12-24T17:45:00.981Z",
+   "last_checked": "2026-12-25T17:46:28.838Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -532,7 +532,7 @@
    "city": "Havre de Grace",
    "fingerprint": "26881c2418887c17977325a43b4d3c189ccf917726eba1a20733ffd76c79ab8a",
    "last_changed": "2026-12-20T16:10:05.013Z",
-   "last_checked": "2026-12-24T17:45:01.135Z",
+   "last_checked": "2026-12-25T17:46:28.975Z",
    "last_result": "unchanged",
    "shared_venue_page": true,
    "misses": 0
@@ -549,10 +549,10 @@
    "county": "prince-georges",
    "venue": "Bowie Center for the Performing Arts",
    "city": "Bowie",
-   "fingerprint": "3bdf74831665cc66f55d319055e95152c1ee507d84470787e74be38a5c6d1f20",
-   "last_changed": "2026-12-24T17:45:01.288Z",
-   "last_checked": "2026-12-24T17:45:01.288Z",
-   "last_result": "3 production(s) on page",
+   "fingerprint": "e79dbb4a52188ac74bf3f179f3b834fa87cfe5c22b6b1bee0dda49ee82bd0755",
+   "last_changed": "2026-12-25T17:46:29.079Z",
+   "last_checked": "2026-12-25T17:46:29.079Z",
+   "last_result": "4 production(s) on page",
    "shared_venue_page": true,
    "misses": 0
   },
@@ -566,10 +566,10 @@
    "county": "howard",
    "venue": "Wilde Lake Interfaith Center",
    "city": "Columbia",
-   "fingerprint": "c3982804b1cc0dae72f0d34e31b61bf1aa22f1ca3ed70a5105b914a2bf0c4416",
-   "last_changed": "2026-12-23T17:56:29.590Z",
-   "last_checked": "2026-12-24T17:45:09.297Z",
-   "last_result": "unchanged",
+   "fingerprint": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+   "last_changed": "2026-12-25T17:46:51.944Z",
+   "last_checked": "2026-12-25T17:46:51.944Z",
+   "last_result": "0 production(s) on page",
    "misses": 0
   },
   "https://theatreproject.org/good-grief-show": {
@@ -584,7 +584,7 @@
    "city": "Baltimore",
    "fingerprint": "bdde0bebfe5725f9527c70258458bacadeb1d0d9a2edcf5bdbc39e51a270c730",
    "last_changed": "2026-12-21T20:16:33.486Z",
-   "last_checked": "2026-12-24T17:45:12.802Z",
+   "last_checked": "2026-12-25T17:46:56.429Z",
    "last_result": "fetch failed",
    "misses": 0
   },
@@ -596,7 +596,7 @@
    "county": "frederick",
    "venue": "Urbana High School Auditorium",
    "city": "Ijamsville, MD",
-   "last_checked": "2026-12-24T17:45:28.038Z",
+   "last_checked": "2026-12-25T17:47:11.499Z",
    "last_result": "HTTP 403",
    "misses": 0
   },
@@ -608,7 +608,7 @@
    "county": "frederick",
    "venue": "Oakdale High School Auditorium",
    "city": "Ijamsville, MD",
-   "last_checked": "2026-12-24T17:45:43.260Z",
+   "last_checked": "2026-12-25T17:47:26.576Z",
    "last_result": "HTTP 403",
    "misses": 0
   },
@@ -624,7 +624,7 @@
    "city": "Baltimore",
    "fingerprint": "6b8d76a8ddb46bde22e752b69e48fd456674816a865fccca31954adb11a5a798",
    "last_changed": "2026-12-18T16:48:32.510Z",
-   "last_checked": "2026-12-24T17:45:43.588Z",
+   "last_checked": "2026-12-25T17:47:27.012Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -640,7 +640,7 @@
    "city": "Edgewood",
    "fingerprint": "daeb91e9ca0fd0a514d0c62707bcd0c9be2da5e8adda8df63f427ef2f209b787",
    "last_changed": "2026-12-22T18:03:30.956Z",
-   "last_checked": "2026-12-24T17:45:45.598Z",
+   "last_checked": "2026-12-25T17:47:29.051Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -656,7 +656,7 @@
    "city": "Rockville",
    "fingerprint": "179ab8f8407c7dfcc65446dbec4f45710c99226027ec84fce6f7b9b44ccddc29",
    "last_changed": "2026-12-17T17:14:56.457Z",
-   "last_checked": "2026-12-24T17:46:00.835Z",
+   "last_checked": "2026-12-25T17:47:44.448Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -668,7 +668,7 @@
    "county": "harford",
    "venue": "Chesapeake Theater - HCC",
    "city": "Bel Air, MD",
-   "last_checked": "2026-12-24T17:46:01.268Z",
+   "last_checked": "2026-12-25T17:47:44.838Z",
    "last_result": "blocked by robots.txt",
    "shared_venue_page": true,
    "misses": 0
@@ -683,7 +683,7 @@
    "city": "Columbia",
    "fingerprint": "401181b7aada1d9f90b91fd9f13216b178d0f1553efd82e23ace2de3cb68b97e",
    "last_changed": "2026-12-16T18:52:33.950Z",
-   "last_checked": "2026-12-24T17:46:16.758Z",
+   "last_checked": "2026-12-25T17:48:00.449Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -699,7 +699,7 @@
    "city": "Baltimore",
    "fingerprint": "53063a6b31869c18b6fd7901d9d0ac87e59a7fcac639e03115d38a36d5fb342a",
    "last_changed": "2026-12-21T20:17:44.240Z",
-   "last_checked": "2026-12-24T17:46:20.263Z",
+   "last_checked": "2026-12-25T17:48:03.955Z",
    "last_result": "fetch failed",
    "misses": 0
   },
@@ -715,10 +715,10 @@
    "county": "harford",
    "venue": "Havre de Grace Opera House (The Cultural Center at the Opera House)",
    "city": "Havre de Grace",
-   "fingerprint": "59469922d48ea8d39c31efb89e662b5f7ca82a50b0f66025d4e433ec6fd1e706",
-   "last_changed": "2026-12-24T17:46:20.436Z",
-   "last_checked": "2026-12-24T17:46:20.436Z",
-   "last_result": "3 production(s) on page",
+   "fingerprint": "62646e9b883520890ec3bc7edcfa9d0c3e501732239e3e0f0dd6d91a833a86eb",
+   "last_changed": "2026-12-25T17:48:04.050Z",
+   "last_checked": "2026-12-25T17:48:04.050Z",
+   "last_result": "1 production(s) on page",
    "shared_venue_page": true,
    "misses": 0
   },
@@ -734,7 +734,7 @@
    "city": "Baltimore",
    "fingerprint": "72d794efe56af8480a95b5bb0428be63f16c6a831806f2084146755483b603bc",
    "last_changed": "2026-12-21T20:17:50.852Z",
-   "last_checked": "2026-12-24T17:46:35.071Z",
+   "last_checked": "2026-12-25T17:48:13.998Z",
    "last_result": "fetch failed",
    "misses": 0
   },
@@ -748,10 +748,10 @@
    "county": "howard",
    "venue": "Jim Rouse Theatre",
    "city": "Columbia",
-   "fingerprint": "92423aa104eaecec16305f047084191ce345428abeba09af284530a287938168",
-   "last_changed": "2026-12-23T17:57:46.740Z",
-   "last_checked": "2026-12-24T17:46:35.358Z",
-   "last_result": "unchanged",
+   "fingerprint": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+   "last_changed": "2026-12-25T17:48:14.193Z",
+   "last_checked": "2026-12-25T17:48:14.193Z",
+   "last_result": "0 production(s) on page",
    "misses": 0
   },
   "https://theatreproject.org/sandbox-opera-showcase": {
@@ -766,7 +766,7 @@
    "city": "Baltimore",
    "fingerprint": "6a9a8a37a2323f89edd6114e63abfdbbdf1e3a437489235d7325431201761ddd",
    "last_changed": "2026-12-21T20:18:03.550Z",
-   "last_checked": "2026-12-24T17:46:41.071Z",
+   "last_checked": "2026-12-25T17:48:20.000Z",
    "last_result": "fetch failed",
    "misses": 0
   },
@@ -780,10 +780,10 @@
    "county": "howard",
    "venue": "Jim Rouse Theatre",
    "city": "Columbia",
-   "fingerprint": "5784aff2d2afbb26d853bd2e978b0530b0110eda7ec39c9cc1578af2b0f3d10b",
-   "last_changed": "2026-12-23T17:57:53.212Z",
-   "last_checked": "2026-12-24T17:46:42.600Z",
-   "last_result": "unchanged",
+   "fingerprint": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+   "last_changed": "2026-12-25T17:48:20.194Z",
+   "last_checked": "2026-12-25T17:48:20.194Z",
+   "last_result": "0 production(s) on page",
    "misses": 0
   },
   "https://hcpss.booktix.com/dept/rhhs": {
@@ -796,7 +796,7 @@
    "city": "Clarksville",
    "fingerprint": "0eec32de4b8a460fcfdbbb0d8794d2299df21e4cc64e02f76887319c4be6e942",
    "last_changed": "2026-12-16T18:52:52.401Z",
-   "last_checked": "2026-12-24T17:46:43.070Z",
+   "last_checked": "2026-12-25T17:48:21.922Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -810,10 +810,10 @@
    "county": "howard",
    "venue": "Wilde Lake Interfaith Center",
    "city": "Columbia",
-   "fingerprint": "e91981818dee17fab78e4bdec12b3f52bcec047570cfd3cdbc67c3db08a18d33",
-   "last_changed": "2026-12-23T17:58:12.713Z",
-   "last_checked": "2026-12-24T17:46:45.083Z",
-   "last_result": "unchanged",
+   "fingerprint": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+   "last_changed": "2026-12-25T17:48:23.064Z",
+   "last_checked": "2026-12-25T17:48:23.064Z",
+   "last_result": "0 production(s) on page",
    "misses": 0
   },
   "https://theatreproject.org/theodora": {
@@ -828,7 +828,7 @@
    "city": "Baltimore",
    "fingerprint": "846192c6a1d07e17b920eca0cf5976f645a09fda30a8e4cad6e698753f1707d3",
    "last_changed": "2026-12-21T20:18:16.932Z",
-   "last_checked": "2026-12-24T17:46:48.589Z",
+   "last_checked": "2026-12-25T17:48:27.481Z",
    "last_result": "fetch failed",
    "misses": 0
   },
@@ -844,7 +844,7 @@
    "city": "Baltimore",
    "fingerprint": "7230543edf2312502f78341cabc562972d9018800498a59e16b0aefddae82a9c",
    "last_changed": "2026-12-21T20:18:23.422Z",
-   "last_checked": "2026-12-24T17:46:54.593Z",
+   "last_checked": "2026-12-25T17:48:33.482Z",
    "last_result": "fetch failed",
    "misses": 0
   },
@@ -860,7 +860,7 @@
    "city": "Catonsville",
    "fingerprint": "1c3dd6698603eb56dc6073d6b9f73f1dde18c30ab9f743bc6ade2902ff87bf5c",
    "last_changed": "2026-12-19T15:57:54.702Z",
-   "last_checked": "2026-12-24T17:46:55.191Z",
+   "last_checked": "2026-12-25T17:48:34.069Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -872,10 +872,10 @@
    "county": "washington",
    "venue": "The Maryland Theatre",
    "city": "Hagerstown, MD",
-   "fingerprint": "d50c392ed453fac59ec1d0dc49234d9edaac1f7e7f9904c54152fd6cfa41e0c5",
-   "last_changed": "2026-12-22T18:04:22.209Z",
-   "last_checked": "2026-12-24T17:46:55.341Z",
-   "last_result": "unchanged",
+   "fingerprint": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+   "last_changed": "2026-12-25T17:48:34.435Z",
+   "last_checked": "2026-12-25T17:48:34.435Z",
+   "last_result": "0 production(s) on page",
    "shared_venue_page": true,
    "misses": 0
   },
@@ -889,7 +889,7 @@
    "city": "Whiteford, MD",
    "fingerprint": "849bdf70cc7ce847da764bddb6a4d5eaeb9fe0b11652b07478740dd5e9fc1939",
    "last_changed": "2026-12-16T18:45:01.535Z",
-   "last_checked": "2026-12-24T17:46:56.138Z",
+   "last_checked": "2026-12-25T17:48:37.130Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -901,13 +901,15 @@
    "county": "baltimore-city",
    "venue": "Chesapeake Shakespeare Company Theatre",
    "city": "Baltimore, MD",
-   "last_checked": "2026-12-24T17:46:56.608Z",
+   "last_checked": "2026-12-25T17:48:37.254Z",
    "last_result": "blocked by robots.txt",
    "misses": 0
   },
   "https://tickets.olneytheatre.org/overview": {
    "url": "https://tickets.olneytheatre.org/",
-   "fallbacks": [],
+   "fallbacks": [
+    "https://tickets.olneytheatre.org/"
+   ],
    "origin": "listed",
    "organization": "Olney Theatre Center",
    "county": "montgomery",
@@ -915,7 +917,7 @@
    "city": "Olney, MD",
    "fingerprint": "55f2a518ea2c03cc692d362b2da64fb953b91345cc46b1a552f79b687cabe516",
    "last_changed": "2026-12-16T18:45:08.473Z",
-   "last_checked": "2026-12-24T17:47:00.355Z",
+   "last_checked": "2026-12-25T17:48:38.297Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -927,15 +929,17 @@
    "county": "montgomery",
    "venue": "The Arts Barn",
    "city": "Gaithersburg, MD",
-   "fingerprint": "c36cf85770710e12a98db4c20255ff558522ca7459018e3b41708bca4955f278",
-   "last_changed": "2026-12-24T17:47:00.566Z",
-   "last_checked": "2026-12-24T17:47:00.566Z",
+   "fingerprint": "cf65d528266f42685f46724774362fab18763edb7de4465cc13c4cc2fa2dc196",
+   "last_changed": "2026-12-25T17:48:38.531Z",
+   "last_checked": "2026-12-25T17:48:38.531Z",
    "last_result": "0 production(s) on page",
    "misses": 0
   },
   "https://www.montgomeryschoolsmd.org/schools/ridgeviewms/news-index/alice-in-wonderland": {
    "url": "https://www.montgomeryschoolsmd.org/",
-   "fallbacks": [],
+   "fallbacks": [
+    "https://www.montgomeryschoolsmd.org/"
+   ],
    "origin": "listed",
    "organization": "Ridgeview Middle School Theater Department",
    "county": "montgomery",
@@ -943,7 +947,7 @@
    "city": "Rockville, MD",
    "fingerprint": "891fd7594a350eb9fa38aa902ca302497b3a7d7a7e86b3d182797f2d1a581b3d",
    "last_changed": "2026-12-16T18:45:38.805Z",
-   "last_checked": "2026-12-24T17:47:06.943Z",
+   "last_checked": "2026-12-25T17:48:40.035Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -957,7 +961,7 @@
    "city": "Bowie, MD",
    "fingerprint": "bbc10e7605311fc9de1075a9929f82dc91d81e190c1cdbcc468c54d5b51250e7",
    "last_changed": "2026-12-16T18:45:40.394Z",
-   "last_checked": "2026-12-24T17:47:07.265Z",
+   "last_checked": "2026-12-25T17:48:40.198Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -971,15 +975,13 @@
    "city": "Westminster, MD",
    "fingerprint": "4dce1ba0d927706ceb2e8e8bbb26f0a5cbbab26198ce6e888e6196033fe7b58b",
    "last_changed": "2026-12-16T18:45:43.759Z",
-   "last_checked": "2026-12-24T17:47:07.992Z",
+   "last_checked": "2026-12-25T17:48:41.241Z",
    "last_result": "unchanged",
    "misses": 0
   },
   "https://youhavenoidea.org/tickets": {
    "url": "https://youhavenoidea.org/",
-   "fallbacks": [
-    "https://youhavenoidea.org/"
-   ],
+   "fallbacks": [],
    "origin": "listed",
    "organization": "YouHaveNoIdea.Org",
    "county": "baltimore-city",
@@ -987,7 +989,7 @@
    "city": "Baltimore, MD",
    "fingerprint": "a0961dcde7c90592675b68a9b7c052a7a0b7b92602196ccad3a4aa33c60e4908",
    "last_changed": "2026-12-17T17:15:45.502Z",
-   "last_checked": "2026-12-24T17:47:08.178Z",
+   "last_checked": "2026-12-25T17:48:44.622Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -999,7 +1001,7 @@
    "county": "calvert",
    "venue": "Calvert High School",
    "city": "Prince Frederick, MD",
-   "last_checked": "2026-12-24T17:47:23.400Z",
+   "last_checked": "2026-12-25T17:48:59.705Z",
    "last_result": "HTTP 403",
    "misses": 0
   },
@@ -1013,7 +1015,7 @@
    "city": "Rockville, MD",
    "fingerprint": "e4300a6ae24e6ac62365f0957a740a5831f96ca6f705ffb8032344da546dcfd5",
    "last_changed": "2026-12-16T18:46:01.766Z",
-   "last_checked": "2026-12-24T17:47:23.544Z",
+   "last_checked": "2026-12-25T17:49:00.120Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -1027,13 +1029,17 @@
    "city": "Baltimore, MD",
    "fingerprint": "fa6764f8f7877db52bda64e12aa5fbe019dff8020a6ce91b3a4596f308483619",
    "last_changed": "2026-12-16T18:46:05.655Z",
-   "last_checked": "2026-12-24T17:47:24.669Z",
+   "last_checked": "2026-12-25T17:49:01.287Z",
    "last_result": "unchanged",
    "misses": 0
   },
   "https://bsfa.org/events": {
    "url": "https://bsfa.org/",
-   "fallbacks": [],
+   "fallbacks": [
+    "https://bsfa.org/event/",
+    "https://bsfa.org/events/",
+    "https://bsfa.org/"
+   ],
    "origin": "listed",
    "organization": "Baltimore School for the Arts",
    "county": "baltimore-city",
@@ -1041,8 +1047,8 @@
    "city": "Baltimore",
    "fingerprint": "917d8fccde8b13c0ead282e306881ca476b5b30ab9b312f1528ace67731c9ec0",
    "last_changed": "2026-12-24T17:47:34.054Z",
-   "last_checked": "2026-12-24T17:47:34.054Z",
-   "last_result": "1 production(s) on page",
+   "last_checked": "2026-12-25T17:49:01.656Z",
+   "last_result": "unchanged",
    "misses": 0
   },
   "https://www.tickettailor.com/events/pasadenatheatrecompany1": {
@@ -1055,7 +1061,7 @@
    "city": "Odenton, MD",
    "fingerprint": "b73930a4541dd19b90106b77f937e7a6fecf0871aaf5dd3e0ffe616f67f4ca2a",
    "last_changed": "2026-12-16T18:46:23.422Z",
-   "last_checked": "2026-12-24T17:47:43.779Z",
+   "last_checked": "2026-12-25T17:49:02.137Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -1069,7 +1075,7 @@
    "city": "Bel Air, MD",
    "fingerprint": "e67d02b9aebd65d7d8b3c649876067087e4777f85a95f917807ce4004565591c",
    "last_changed": "2026-12-16T18:46:25.660Z",
-   "last_checked": "2026-12-24T17:47:44.739Z",
+   "last_checked": "2026-12-25T17:49:04.357Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -1083,7 +1089,7 @@
    "city": "Salisbury, MD",
    "fingerprint": "9ca5bef9fa3256dcf1ffbad42255957030ed5dd7331a7ea308f6c41da72ca8a5",
    "last_changed": "2026-12-16T18:46:27.199Z",
-   "last_checked": "2026-12-24T17:47:45.451Z",
+   "last_checked": "2026-12-25T17:49:05.321Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -1097,7 +1103,7 @@
    "city": "Rockville, MD",
    "fingerprint": "4375b209753c02039c6cb11d2d6839b6a2f98928ae07e0247d3d9116ae31a614",
    "last_changed": "2026-12-16T18:46:34.221Z",
-   "last_checked": "2026-12-24T17:47:46.500Z",
+   "last_checked": "2026-12-25T17:49:06.073Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -1111,7 +1117,7 @@
    "city": "Annapolis, MD",
    "fingerprint": "cc52053e64e314948f6851e82af7df0e49c768f202e66f6dd8d860df9355a7ea",
    "last_changed": "2026-12-16T18:46:37.259Z",
-   "last_checked": "2026-12-24T17:47:47.987Z",
+   "last_checked": "2026-12-25T17:49:07.481Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -1125,10 +1131,10 @@
    "county": "washington",
    "venue": "The Maryland Theatre",
    "city": "Hagerstown",
-   "fingerprint": "1e191cb6eb48c3e366d0a88cb72ce6323831a38f739d1c98672a95c5280cee3d",
-   "last_changed": "2026-12-22T18:05:04.541Z",
-   "last_checked": "2026-12-24T17:47:48.194Z",
-   "last_result": "unchanged",
+   "fingerprint": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+   "last_changed": "2026-12-25T17:49:07.757Z",
+   "last_checked": "2026-12-25T17:49:07.757Z",
+   "last_result": "0 production(s) on page",
    "misses": 0
   },
   "https://www.harfordmusicandarts.com/hmaaevents": {
@@ -1143,7 +1149,7 @@
    "city": "Edgewood, MD",
    "fingerprint": "20acfdf39cda78d432dddb4a3b5716609b68f169efc4d10efdb78c7661d96ee3",
    "last_changed": "2026-12-22T18:05:13.451Z",
-   "last_checked": "2026-12-24T17:47:48.520Z",
+   "last_checked": "2026-12-25T17:49:11.530Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -1157,7 +1163,7 @@
    "city": "Eldersburg, MD",
    "fingerprint": "555430f4088002038519993e3f982bb6a7bfc84a43f0494a87f2e65882b819d1",
    "last_changed": "2026-12-16T18:47:09.525Z",
-   "last_checked": "2026-12-24T17:48:04.190Z",
+   "last_checked": "2026-12-25T17:49:27.648Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -1173,7 +1179,7 @@
    "city": "Baltimore, MD",
    "fingerprint": "7858ab99948d8ac4bb5080c98adb84a07d6ced7d1b888f1a1bbf2aaa7d735f1e",
    "last_changed": "2026-12-19T15:59:23.181Z",
-   "last_checked": "2026-12-24T17:48:04.672Z",
+   "last_checked": "2026-12-25T17:49:28.246Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -1187,7 +1193,7 @@
    "city": "Towson, MD",
    "fingerprint": "db5caf06a5bd5995b7df854dc10f2fbbfabf410a7a0842583b79d36ff92137c0",
    "last_changed": "2026-12-16T18:47:13.999Z",
-   "last_checked": "2026-12-24T17:48:04.981Z",
+   "last_checked": "2026-12-25T17:49:28.752Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -1201,7 +1207,7 @@
    "city": "Frederick, MD",
    "fingerprint": "834527cab62c935858e76b2ab126e4102f0b9c778adbd66f0f94d1cdb0347d4f",
    "last_changed": "2026-12-16T18:47:15.124Z",
-   "last_checked": "2026-12-24T17:48:05.233Z",
+   "last_checked": "2026-12-25T17:49:28.951Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -1213,7 +1219,7 @@
    "county": "queen-annes",
    "venue": "Queen Anne's County High School",
    "city": "Centreville, MD",
-   "last_checked": "2026-12-24T17:48:20.436Z",
+   "last_checked": "2026-12-25T17:49:44.027Z",
    "last_result": "HTTP 403",
    "misses": 0
   },
@@ -1227,7 +1233,7 @@
    "city": "Havre De Grace, MD",
    "fingerprint": "681dd380a3b3191bb8548b3e84314fc788f41a1af354af9a7c412d4de1696814",
    "last_changed": "2026-12-16T18:47:32.618Z",
-   "last_checked": "2026-12-24T17:48:21.172Z",
+   "last_checked": "2026-12-25T17:49:44.812Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -1243,7 +1249,7 @@
    "city": "Baltimore",
    "fingerprint": "01637bc91db4b16dae03e4257eb9b99e4753d0f89387397ccd87a0eb9ee35418",
    "last_changed": "2026-12-21T20:20:41.096Z",
-   "last_checked": "2026-12-24T17:48:24.675Z",
+   "last_checked": "2026-12-25T17:49:48.316Z",
    "last_result": "fetch failed",
    "misses": 0
   },
@@ -1257,7 +1263,7 @@
    "city": "Greenbelt",
    "fingerprint": "f76bf7fc9ec49a1824eb0bb8ddfed88ecc495e81dc0d8a14591a28a680c5b591",
    "last_changed": "2026-12-17T17:17:15.534Z",
-   "last_checked": "2026-12-24T17:48:24.979Z",
+   "last_checked": "2026-12-25T17:49:48.504Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -1271,7 +1277,7 @@
    "city": "Baltimore, MD",
    "fingerprint": "21a57f675ab22edafc3cd219b199bd1aea1fe564c27216a1da09384caa90f96e",
    "last_changed": "2026-12-16T18:47:50.204Z",
-   "last_checked": "2026-12-24T17:48:40.663Z",
+   "last_checked": "2026-12-25T17:50:04.698Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -1285,7 +1291,7 @@
    "city": "Kensington, MD",
    "fingerprint": "d4c497ca2625794ff12207b4e31f3525344033c85a01d20be86d0c94d42eec6e",
    "last_changed": "2026-12-22T18:06:10.302Z",
-   "last_checked": "2026-12-24T17:48:41.053Z",
+   "last_checked": "2026-12-25T17:50:04.857Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -1299,7 +1305,7 @@
    "city": "Fallston,MD",
    "fingerprint": "35aee10dd615fb1d66a1b8d220d8222a80a9be955998c76285496fc25a6f21f8",
    "last_changed": "2026-12-16T18:47:59.511Z",
-   "last_checked": "2026-12-24T17:48:41.835Z",
+   "last_checked": "2026-12-25T17:50:06.017Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -1311,7 +1317,7 @@
    "county": "carroll",
    "venue": "Century High School ",
    "city": "Eldersburg, MD",
-   "last_checked": "2026-12-24T17:48:57.047Z",
+   "last_checked": "2026-12-25T17:50:21.117Z",
    "last_result": "HTTP 403",
    "misses": 0
   },
@@ -1325,7 +1331,7 @@
    "city": "Bowie, MD",
    "fingerprint": "e01d75960d2c649ab41a5fd45518819a6741a70927808c3a3fd31e1770f2347b",
    "last_changed": "2026-12-19T16:00:25.527Z",
-   "last_checked": "2026-12-24T17:48:57.276Z",
+   "last_checked": "2026-12-25T17:50:21.339Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -1339,7 +1345,7 @@
    "county": "carroll",
    "venue": "Maverick Theater",
    "city": "Manchester, MD",
-   "last_checked": "2026-12-24T17:49:30.574Z",
+   "last_checked": "2026-12-25T17:50:54.642Z",
    "last_result": "HTTP 403",
    "misses": 0
   },
@@ -1351,7 +1357,7 @@
    "county": "anne-arundel",
    "venue": "Price Auditorium",
    "city": "Severna Park, MD",
-   "last_checked": "2026-12-24T17:49:45.814Z",
+   "last_checked": "2026-12-25T17:51:09.721Z",
    "last_result": "HTTP 403",
    "misses": 0
   },
@@ -1365,7 +1371,7 @@
    "city": "Joppatowne, MD",
    "fingerprint": "673abeb1fdc2b4f256fc924157997426f040b5b1c5cb5006de8e59dbae922939",
    "last_changed": "2026-12-16T18:49:09.105Z",
-   "last_checked": "2026-12-24T17:49:46.293Z",
+   "last_checked": "2026-12-25T17:51:10.284Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -1381,8 +1387,8 @@
    "city": "Millersville, MD",
    "fingerprint": "340bcaf44e30abc2efb0dc82bcb7596b9d7f70dd960ce39aefb516ca9f6cfe91",
    "last_changed": "2026-12-19T16:01:21.802Z",
-   "last_checked": "2026-12-24T17:50:15.266Z",
-   "last_result": "fetch failed",
+   "last_checked": "2026-12-25T17:51:10.967Z",
+   "last_result": "unchanged",
    "misses": 0
   },
   "https://onthestage.tickets/show/third-wall-productions": {
@@ -1395,7 +1401,7 @@
    "city": "Baltimore, MD",
    "fingerprint": "da7c0b820bca241d81140037e4005a0f2d0ec71e0c74ede3880a83541f1ee547",
    "last_changed": "2026-12-16T18:49:21.828Z",
-   "last_checked": "2026-12-24T17:50:15.766Z",
+   "last_checked": "2026-12-25T17:51:11.257Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -1409,7 +1415,7 @@
    "city": "Westminster",
    "fingerprint": "6dcb0f2f80e7e2bb2fb110c7609fe32aa6519f9f22360b835d16033429a9c13a",
    "last_changed": "2026-12-22T18:07:50.935Z",
-   "last_checked": "2026-12-24T17:50:18.449Z",
+   "last_checked": "2026-12-25T17:51:14.215Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -1423,7 +1429,7 @@
    "city": "Bel Air, MD",
    "fingerprint": "c08c3f7b1acd5823d54347389113895953849470de2f6727bbb42d8a51aac98b",
    "last_changed": "2026-12-16T18:49:28.745Z",
-   "last_checked": "2026-12-24T17:50:19.039Z",
+   "last_checked": "2026-12-25T17:51:14.847Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -1437,7 +1443,7 @@
    "city": "Towson, MD",
    "fingerprint": "72d08b1723938ef04409441fe7f009310ed0a2bce2319aed9116d2e879c68c62",
    "last_changed": "2026-12-16T18:49:30.600Z",
-   "last_checked": "2026-12-24T17:50:20.007Z",
+   "last_checked": "2026-12-25T17:51:16.074Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -1453,7 +1459,7 @@
    "city": "Bel Air, MD",
    "fingerprint": "4636ef60343c479d5d415b7b46e16e57114f04ee2d7cd8517f85401dd99b9fe7",
    "last_changed": "2026-12-18T16:53:01.248Z",
-   "last_checked": "2026-12-24T17:50:20.464Z",
+   "last_checked": "2026-12-25T17:51:16.484Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -1469,8 +1475,8 @@
    "city": "La Plata",
    "fingerprint": "98d45eb0f158da3a3d9355f668769ab4481af0c7cd66407106869c22b8b5ef4f",
    "last_changed": "2026-12-19T16:01:59.268Z",
-   "last_checked": "2026-12-24T17:50:20.644Z",
-   "last_result": "unchanged",
+   "last_checked": "2026-12-25T17:51:45.051Z",
+   "last_result": "fetch failed",
    "misses": 0
   },
   "https://churchhilltheatre.org/shows": {
@@ -1487,7 +1493,7 @@
    "city": "Church Hill, MD",
    "fingerprint": "951f0480659d696610c7ae4a869b88275df548fd969f4c32240363e094cc032e",
    "last_changed": "2026-12-16T18:49:38.450Z",
-   "last_checked": "2026-12-24T17:50:21.931Z",
+   "last_checked": "2026-12-25T17:51:46.013Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -1501,7 +1507,7 @@
    "city": "Aberdeen, MD",
    "fingerprint": "b7419c6213b3ece893a1ac819aab1efc909dc717dad1a7ad91fb5f0ab2d906d7",
    "last_changed": "2026-12-16T18:49:40.111Z",
-   "last_checked": "2026-12-24T17:50:22.815Z",
+   "last_checked": "2026-12-25T17:51:46.966Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -1515,7 +1521,7 @@
    "city": "Thurmont, MD",
    "fingerprint": "834527cab62c935858e76b2ab126e4102f0b9c778adbd66f0f94d1cdb0347d4f",
    "last_changed": "2026-12-16T18:49:40.958Z",
-   "last_checked": "2026-12-24T17:50:23.241Z",
+   "last_checked": "2026-12-25T17:51:47.156Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -1529,7 +1535,7 @@
    "city": "Towson, MD",
    "fingerprint": "baff7fa368cef05d37379288c8a6d667337350218bfbb6f871efe18ae8ddc06c",
    "last_changed": "2026-12-16T18:49:42.663Z",
-   "last_checked": "2026-12-24T17:50:23.749Z",
+   "last_checked": "2026-12-25T17:51:47.962Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -1543,7 +1549,7 @@
    "city": "Union  Bridge, MD",
    "fingerprint": "f950b707efc32544c6ccd0a8dbbebde2059b42de7a38ee88204ba64a6b3ebb31",
    "last_changed": "2026-12-16T18:49:43.549Z",
-   "last_checked": "2026-12-24T17:50:24.335Z",
+   "last_checked": "2026-12-25T17:51:48.320Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -1557,7 +1563,7 @@
    "city": "Frederick, MD",
    "fingerprint": "834527cab62c935858e76b2ab126e4102f0b9c778adbd66f0f94d1cdb0347d4f",
    "last_changed": "2026-12-16T18:49:44.915Z",
-   "last_checked": "2026-12-24T17:50:26.056Z",
+   "last_checked": "2026-12-25T17:51:50.133Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -1571,7 +1577,7 @@
    "city": "Bel Air, MD",
    "fingerprint": "a615368d5d5e54b90a518cc6933a18d2403f3fa2e02c49a7ed55a06852d7defd",
    "last_changed": "2026-12-16T18:49:46.613Z",
-   "last_checked": "2026-12-24T17:50:26.587Z",
+   "last_checked": "2026-12-25T17:51:50.670Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -1583,7 +1589,7 @@
    "county": "howard",
    "venue": "Guilford Park High School Theatre",
    "city": "Jessup, MD",
-   "last_checked": "2026-12-24T17:50:41.657Z",
+   "last_checked": "2026-12-25T17:52:05.728Z",
    "last_result": "HTTP 403",
    "misses": 0
   },
@@ -1601,8 +1607,8 @@
    "city": "Edgewood, MD",
    "fingerprint": "c3841f2c7cc25212ec5dc181eba411267b227dea5f9825ce6bdff89bf56d0ae1",
    "last_changed": "2026-12-16T18:50:03.126Z",
-   "last_checked": "2026-12-24T17:50:51.013Z",
-   "last_result": "HTTP 500",
+   "last_checked": "2026-12-25T17:52:07.080Z",
+   "last_result": "unchanged",
    "misses": 0
   },
   "https://www.starlighttheatricals.com": {
@@ -1615,7 +1621,7 @@
    "city": "Whiteford, MD",
    "fingerprint": "b1dca92e3a7a67990e10f7b327542f556acf9420d00b7c1c13727399c2d6e662",
    "last_changed": "2026-12-16T18:50:04.425Z",
-   "last_checked": "2026-12-24T17:50:51.401Z",
+   "last_checked": "2026-12-25T17:52:07.233Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -1627,14 +1633,16 @@
    "county": "cecil",
    "venue": "Milburn Stone Theatre",
    "city": "North East, MD",
-   "last_checked": "2026-12-24T17:50:51.846Z",
+   "last_checked": "2026-12-25T17:52:07.630Z",
    "last_result": "blocked by robots.txt",
    "shared_venue_page": true,
    "misses": 0
   },
   "https://www.mountdesalesacademy.org/cinderella": {
    "url": "https://www.mountdesalesacademy.org/",
-   "fallbacks": [],
+   "fallbacks": [
+    "https://www.mountdesalesacademy.org/"
+   ],
    "origin": "listed",
    "organization": "Mount de Sales Academy Performing Arts Department",
    "county": "baltimore-county",
@@ -1642,7 +1650,7 @@
    "city": "Catonsville, MD",
    "fingerprint": "822258b5046c42f4af718070f5ba09d14a6af797b58f1b04b78582f0ce4cb0a4",
    "last_changed": "2026-12-19T16:02:26.957Z",
-   "last_checked": "2026-12-24T17:50:54.927Z",
+   "last_checked": "2026-12-25T17:52:07.904Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -1656,7 +1664,7 @@
    "city": "Fulton, MD",
    "fingerprint": "6cb812b2c9e012abaa41a0dea5900e5000b9ba83786180311b896f1e1dc4f679",
    "last_changed": "2026-12-16T18:51:19.205Z",
-   "last_checked": "2026-12-24T17:50:55.400Z",
+   "last_checked": "2026-12-25T17:52:09.334Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -1668,7 +1676,7 @@
    "county": "anne-arundel",
    "venue": "Jack and Nancy Becker Center for the Performing Arts",
    "city": "Crownsville, MD",
-   "last_checked": "2026-12-24T17:51:10.639Z",
+   "last_checked": "2026-12-25T17:52:24.422Z",
    "last_result": "HTTP 403",
    "misses": 0
   },
@@ -1680,7 +1688,7 @@
    "county": "baltimore-county",
    "venue": "Lecture Hall",
    "city": "Baltimore, MD",
-   "last_checked": "2026-12-24T17:51:10.958Z",
+   "last_checked": "2026-12-25T17:52:24.731Z",
    "last_result": "blocked by robots.txt",
    "shared_venue_page": true,
    "misses": 0
@@ -1695,7 +1703,7 @@
    "city": "Ellicott City, MD",
    "fingerprint": "aacce122d05a000ee7735af9b2fda48060aab5dce14d0fd047c635d9b93996fe",
    "last_changed": "2026-12-21T20:23:08.902Z",
-   "last_checked": "2026-12-24T17:51:11.400Z",
+   "last_checked": "2026-12-25T17:52:25.527Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -1709,7 +1717,7 @@
    "city": "Union Bridge, MD",
    "fingerprint": "722b001164a4c194e4b3c4b430fdcc96ed9d1309fb39708278515d4b593b637f",
    "last_changed": "2026-12-16T18:52:07.923Z",
-   "last_checked": "2026-12-24T17:51:12.043Z",
+   "last_checked": "2026-12-25T17:52:26.045Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -1721,7 +1729,7 @@
    "county": "prince-georges",
    "venue": "Bowie Center for the Performing Arts",
    "city": "Bowie, MD",
-   "last_checked": "2026-12-24T17:51:27.233Z",
+   "last_checked": "2026-12-25T17:52:41.124Z",
    "last_result": "HTTP 403",
    "misses": 0
   },
@@ -1735,7 +1743,7 @@
    "city": "Columbia, MD",
    "fingerprint": "e6ed0cce4e3d54297795db5a5a7afc34379cf89ea9fc0555639fd220d36e9db3",
    "last_changed": "2026-12-16T18:52:31.151Z",
-   "last_checked": "2026-12-24T17:51:27.678Z",
+   "last_checked": "2026-12-25T17:52:41.925Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -1749,7 +1757,7 @@
    "city": "Joppatowne, MD",
    "fingerprint": "6417c2363d84c0546e46e1a580cbfc6b3dcc13f11b0bb435bc62404dd3ab963a",
    "last_changed": "2026-12-16T18:52:39.591Z",
-   "last_checked": "2026-12-24T17:51:28.127Z",
+   "last_checked": "2026-12-25T17:52:42.451Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -1763,7 +1771,7 @@
    "city": "Bel Air, MD",
    "fingerprint": "ac2067555e313c3bc0ed0dc64d4eaccc44afb102512528c2e9eba2745f377dde",
    "last_changed": "2026-12-16T18:52:43.811Z",
-   "last_checked": "2026-12-24T17:51:30.905Z",
+   "last_checked": "2026-12-25T17:52:45.228Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -1777,7 +1785,7 @@
    "city": "Marriottsville, MD",
    "fingerprint": "d862fb19bede871273238f34ee9cb7027fba7c58502a19a740b713a1c6bb0b09",
    "last_changed": "2026-12-16T18:52:45.720Z",
-   "last_checked": "2026-12-24T17:51:31.320Z",
+   "last_checked": "2026-12-25T17:52:46.020Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -1791,7 +1799,7 @@
    "city": "Bel Air, MD",
    "fingerprint": "ec7042cdd21ac694d5c07b31bcde84b612c3f424cb6e7ef7a42836f372073d29",
    "last_changed": "2026-12-16T18:52:49.513Z",
-   "last_checked": "2026-12-24T17:51:32.587Z",
+   "last_checked": "2026-12-25T17:52:47.313Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -1805,7 +1813,7 @@
    "city": "Rising Sun, MD",
    "fingerprint": "b5fc1c359445fae80b75e1410a7e48199d8b216289639e581a3904c02eae57df",
    "last_changed": "2026-12-16T18:52:51.393Z",
-   "last_checked": "2026-12-24T17:51:33.340Z",
+   "last_checked": "2026-12-25T17:52:48.115Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -1817,7 +1825,7 @@
    "county": "anne-arundel",
    "venue": "Crofton High School Auditorium",
    "city": "Gambrils, MD",
-   "last_checked": "2026-12-24T17:51:48.551Z",
+   "last_checked": "2026-12-25T17:53:03.192Z",
    "last_result": "HTTP 403",
    "misses": 0
   },
@@ -1829,7 +1837,7 @@
    "county": "anne-arundel",
    "venue": "Chesapeake High School",
    "city": "Pasadena, MD",
-   "last_checked": "2026-12-24T17:52:03.745Z",
+   "last_checked": "2026-12-25T17:53:18.268Z",
    "last_result": "HTTP 403",
    "misses": 0
   },
@@ -1843,7 +1851,7 @@
    "city": "Hydes, MD",
    "fingerprint": "e56875c911fd54b369855c3d34030f0990da5b9c39b8bc147895878b9911059e",
    "last_changed": "2026-12-17T17:20:35.670Z",
-   "last_checked": "2026-12-24T17:52:04.786Z",
+   "last_checked": "2026-12-25T17:53:19.309Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -1855,9 +1863,9 @@
    "county": "harford",
    "venue": "The Warehouse Theatre @ E Street",
    "city": "Edgewood, MD",
-   "fingerprint": "048092dba525e813cc39b3966e10bb4f1dc73dd127aaf0e7ba2c6d6e5275f739",
-   "last_changed": "2026-12-24T17:52:05.251Z",
-   "last_checked": "2026-12-24T17:52:05.251Z",
+   "fingerprint": "e453c4ad5a385f5762e61d01d212e9d2a22832d48363a86426abfb7e698cc5ac",
+   "last_changed": "2026-12-25T17:53:19.748Z",
+   "last_checked": "2026-12-25T17:53:19.748Z",
    "last_result": "0 production(s) on page",
    "misses": 0
   },
@@ -1871,7 +1879,7 @@
    "city": "Pikesville, MD",
    "fingerprint": "834527cab62c935858e76b2ab126e4102f0b9c778adbd66f0f94d1cdb0347d4f",
    "last_changed": "2026-12-17T15:05:31.968Z",
-   "last_checked": "2026-12-24T17:52:07.278Z",
+   "last_checked": "2026-12-25T17:53:21.090Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -1885,7 +1893,7 @@
    "city": "Bel Air, MD",
    "fingerprint": "13431bca5e1ae3b744505773b6b1f14aa275e32f829587b7feb2d18360bad01d",
    "last_changed": "2026-12-17T15:05:34.066Z",
-   "last_checked": "2026-12-24T17:52:08.041Z",
+   "last_checked": "2026-12-25T17:53:21.997Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -1899,7 +1907,7 @@
    "city": "Bel Air, MD",
    "fingerprint": "cb4d7fd73b541a14b59939456e39457741037d47ca871b15e4e2b37a9c9c1d05",
    "last_changed": "2026-12-17T15:05:37.167Z",
-   "last_checked": "2026-12-24T17:52:11.034Z",
+   "last_checked": "2026-12-25T17:53:24.875Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -1913,7 +1921,7 @@
    "city": "Havre De Grace, MD",
    "fingerprint": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
    "last_changed": "2026-12-17T15:05:38.376Z",
-   "last_checked": "2026-12-24T17:52:11.279Z",
+   "last_checked": "2026-12-25T17:53:24.893Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -1927,7 +1935,7 @@
    "city": "Brooklyn Park, MD",
    "fingerprint": "b861be28f7118ab724b883d218c7220877b8d82c72219e75ea26dd53e34c066a",
    "last_changed": "2026-12-17T15:05:39.879Z",
-   "last_checked": "2026-12-24T17:52:12.645Z",
+   "last_checked": "2026-12-25T17:53:25.498Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -1941,7 +1949,7 @@
    "county": "washington",
    "venue": "Kellam Auditorium",
    "city": "Hagerston, MD",
-   "last_checked": "2026-12-24T17:52:45.979Z",
+   "last_checked": "2026-12-25T17:53:58.873Z",
    "last_result": "HTTP 403",
    "misses": 0
   },
@@ -1955,7 +1963,7 @@
    "city": "Sykesville, MD",
    "fingerprint": "b0a78a20554cdb189e0c66e6c44abfa3ea8818abfabd243433dbc1b9c2ad2fb1",
    "last_changed": "2026-12-17T15:06:29.306Z",
-   "last_checked": "2026-12-24T17:53:01.681Z",
+   "last_checked": "2026-12-25T17:54:14.989Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -1967,7 +1975,7 @@
    "county": "baltimore-county",
    "venue": "Calvert Hall Auditorium",
    "city": "Towson, MD",
-   "last_checked": "2026-12-24T17:53:01.978Z",
+   "last_checked": "2026-12-25T17:54:15.189Z",
    "last_result": "blocked by robots.txt",
    "misses": 0
   },
@@ -1981,7 +1989,7 @@
    "city": "Rising Sun, MD",
    "fingerprint": "6fac5b307edf344d828a02c8b1711060cbdb37b04630677b4e758bc81de85186",
    "last_changed": "2026-12-17T15:06:31.382Z",
-   "last_checked": "2026-12-24T17:53:02.800Z",
+   "last_checked": "2026-12-25T17:54:15.860Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -1997,7 +2005,7 @@
    "city": "Baltimore",
    "fingerprint": "1bdfc4304d274b913f50e089211c2bf622eb48a9d0d93424e1a8a0ce37356342",
    "last_changed": "2026-12-18T16:55:46.203Z",
-   "last_checked": "2026-12-24T17:53:03.062Z",
+   "last_checked": "2026-12-25T17:54:16.092Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -2013,7 +2021,7 @@
    "city": "Easton",
    "fingerprint": "698bd9ee17beb37992a86bbf3b5ec3b784f6e49264fa4d712ce419870a11d4de",
    "last_changed": "2026-12-18T16:55:47.386Z",
-   "last_checked": "2026-12-24T17:53:03.292Z",
+   "last_checked": "2026-12-25T17:54:16.227Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -2027,7 +2035,7 @@
    "city": "Greenbelt",
    "fingerprint": "e6aadde44ffc706517941cba6a07ebe743da71f7e9cc87099dadb2270e0920c3",
    "last_changed": "2026-12-20T16:18:16.456Z",
-   "last_checked": "2026-12-24T17:53:03.787Z",
+   "last_checked": "2026-12-25T17:54:16.349Z",
    "last_result": "unchanged",
    "misses": 0
   },
@@ -2043,7 +2051,7 @@
    "city": "Baltimore",
    "fingerprint": "2c8b735fdec298f7af715d6be846b9d955dc6594d09cc5ce78d8b3ef322e06f6",
    "last_changed": "2026-12-21T20:24:59.215Z",
-   "last_checked": "2026-12-24T17:53:07.292Z",
+   "last_checked": "2026-12-25T17:54:19.853Z",
    "last_result": "fetch failed",
    "misses": 0
   },
@@ -2059,7 +2067,7 @@
    "city": "Pocomoke City",
    "fingerprint": "a11d829d6c8a7c0e976c0f5f053f0684b2f8082c6feee503a02e18d5d7636ebb",
    "last_changed": "2026-12-20T16:18:29.106Z",
-   "last_checked": "2026-12-24T17:53:07.526Z",
+   "last_checked": "2026-12-25T17:54:19.993Z",
    "last_result": "unchanged",
    "misses": 0
   }
